@@ -1,0 +1,235 @@
+---
+title: Making Sense of Uber Driver Account Statements
+author: Tom Slee
+date: 2026-12-09
+draft: false
+categories:
+  - Uber Data
+abstract-title: Picking apart trip records
+lightbox: true
+toc: true
+toc-title: Contents
+toc-location: left
+reference-location: margin
+# citation-location: margin
+# cap-location: margin
+title-block-banner: true
+reading-time: true
+number-sections: true
+number-depth: 2
+callout-appearance: simple
+# bibliography: ./references.bib
+fig-cap-location: bottom
+image: ./img/trip_sankey_2025.png
+comments:
+  hypothesis: true
+format:
+  html:
+    title-block-banner: DarkCyan
+    crossrefs-hover: false
+  pdf:
+    documentclass: scrartcl
+    papersize: letter
+    toc: true
+    number-sections: true
+    colorlinks: true
+    mainfont: "XCharter"
+    fontsize: 12pt
+    linestretch: 1.1
+    keep-tex: true
+    template-partials:
+      - ../../title.tex
+    geometry:
+      - top=30mm
+      - left=30mm
+      - heightrounded
+    include-in-header:
+      text: |
+          \newfontfamily\sectionfont[Color=MidnightBlue]{RobotoCondensed-Regular}
+          \newfontfamily\subsectionfont[Color=MidnightBlue]{RobotoCondensed-Regular}
+          \newfontfamily\subsubsectionfont[Color=MidnightBlue]{RobotoCondensed-Regular}
+          \addtokomafont{section}{\sectionfont}
+          \addtokomafont{subsection}{\subsectionfont}
+          \addtokomafont{subsubsection}{\subsubsectionfont}
+          \usepackage{mdframed}
+---
+
+Uber ridehail and delivery drivers can request a copy of their complete account history from Uber, and they should receive a zip file containing several folders, each with several spreadsheets.
+
+It turns out you can learn a lot from these account histories, even though they are confusing at first.
+This is the first of a series of posts that unpicks the details, and I hope to paint a picture of how Uber has paid its drivers over the years, what we can learn about Uber's "take", why the variation in the take is a bigger deal than the average, how Uber is using its market power to implement "surveillance pricing" and more.
+But this post is just dipping our toes in the complexity, and getting a start in understanding the trip records.
+
+Two of the spreadsheets, in the Driver folder of the zip file, are particularly important for Uber ridehail drivers.
+
+- *driver_payments-0.csv* ("Payments") contains payment records for each trip.
+  Each trip has a set of line items, one on each row.
+
+- *driver_lifetime_trips-0.csv* ("Trips") contains summary information about each trip as a single row.
+
+There is also a *driver_app_analytics-0.csv* which includes geolocation for the driver over the previous month or so, which I won't use here but which will make a return in later posts.
+
+*(If you are an Uber driver and you would be prepared to get your account history from Uber and share it with me, I'll give you a report to make sense of where the money from your trips has gone.
+Also, your data would make a valuable addition to solving some of the puzzles set out here.
+I'd keep it confidential, although I would give you credit as a project contributor if you want.
+Please email me at info\@tomslee.net.
+)*
+
+# Making sense of a 2016 trip {#trip-2016}
+
+@tbl-2016-raw shows a typical record from the Payments file for a trip in 2016.
+It reflects Uber's business at the time.
+I'm going to walk through it in a probably-unnecessarily-boring way to pick out what matters from these account statements.
+
+::: {#tbl-2016-raw}
+  | Category             | Classification             | Local Amount |
+  | :------------------- | :------------------------- | -----------: |
+  | driver_payment_fares | transport.fare.base        |       \$2.50 |
+  | driver_payment_fares | transport.fare.distance    |       \$6.67 |
+  | driver_payment_fares | transport.fare.time        |       \$3.78 |
+  | driver_payment_fares | transport.fare.surge       |       \$4.03 |
+  | safe_rides_fee       | transport.fare.booking_fee |       \$1.50 |
+  | commission           | intermediary.commission    |      -\$3.35 |
+
+  : Driver payment record for a typical Uber trip in 2016.
+    This trip includes a "surge" payment.
+:::
+
+Each line item has a category and a (finer-grained) classification, and a "Local Amount", which in this case is in Canadian dollars.
+The driver_payment_fares line items work similarly to a traditional taxi fare, with a base fare, a distance rate (per mile) and a time rate (per minute).
+Uber also applied "surge" pricing to some trips, and this trip includes that additional amount.
+This way of calculating fares (base + time + distance) is often called a "rate card" fare, so this trip has a rate card fare of \$11.97, a booking fee of \$1.50, and a surge addition of \$3.99.
+Uber takes a commission, sometimes called a "take rate" of 18%, which appears as a deduction (negative amount).
+
+(Aside 1: Here it looks like the booking fee goes to the driver (the value is positive).
+In later years there is a matching negative entry, showing that it gets deducted by Uber.
+I don't know for sure whether the lack of a matching negative entry in the early days is the result of immaturity and mistakes, but I think it is.
+That is, I think the booking fee has always gone to Uber.
+From March 2019 to May 2021 there is no booking fee entry at all, but I'm sure one was charged.
+So let's put this down as a mistake and say that the money actually goes to Uber.)
+
+(Aside 2: Talking of the booking fee, Uber's early framing of this as a "safe rides fee", whatever that ever meant, is still present in the category *safe_rides_fee*.
+Databases often keep the remnants of their history in field names and other structures.
+Uber later dropped the idea that this was a payment specifically to provide safety and just called it a booking fee.
+In recent years it has changed again, but that's a story for another post.)
+
+To make sense of this statement, it helps to match the trip with its entry in the Trips file.
+This is not so easy, because while Payments includes a *trip_uuid* unique identifier for each trip, Trips does not.
+Here is the kind of thing the row contains for this trip.
+Recent driver account statements contain about 70 columns.
+
+  | Column                    | Value                  |
+  | ------------------------- | ---------------------- |
+  | currency_code             | CAD                    |
+  | global_product_name       | UberX                  |
+  | request_timestamp_local   | 2016-05-06 11:30:43-04 |
+  | begintrip_timestamp_local | 2016-05-06 11:37:38-04 |
+  | dropoff_timestamp_local   | 2016-05-06 11:54:37-04 |
+  | trip_distance_miles       | 4.2851124655           |
+  | trip_duration_seconds     | 1134                   |
+  | status                    | completed              |
+  | original_fare_local       | 14.39                  |
+  | base_fare_local           | 2.5                    |
+  | license_plate             | \<redacted\>           |
+  | vehicle_uuid              | \<redacted\>           |
+  | product_name_raw          | UberX                  |
+
+  : Some of the more relevant fields in the Trips file.
+
+But the lack of a trip UUID is not too much of a problem.
+It turns out that you can match most trips by their start time, and @fig-2016-record is a display of the Payments file with what matches it in the Trips file.
+We can now understand a bit more about this trip.
+
+The Original Fare is what the passenger paid.
+It looks like this left the driver with earnings of \$14.29 but this is a bit misleading because, as we have said, the booking fee probably went to Uber.
+So for this trip, assuming I interpret the booking fee correctly, the passenger paid \$18.48, the driver took \$13.63 (74% of the fare), and Uber took \$4.85 (26% of the fare).
+
+The Trips file also includes the actual duration and distance of the trip, so we can work out that the rate card amounts for this trip were \$0.81/km (\$1.29/mile) and \$0.18/minute, in Canadian dollars, which were fixed for a long time.
+
+![Driver records for a 2016 trip, with selected entries from the trips file (left) matched against line items from the payments file (right).](img/trip_record_2016.png){#fig-2016-record fig-alt="Driver records for a 2016 trip, with selected entries from the trips file (left) matched against line items from the payments file (right)."}
+
+@fig-sankey-2016 shows a third view of the same trip.
+Think of money flowing from the left side of the diagram (the passenger) through to the right side (Uber or the driver).
+The money is shown as a percentage of the fare.
+
+![A "Sankey diagram" of the flow of money in a 2016 trip, according to the Uber account statements. The money flows from the passenger (at left) to Uber and the driver (at right).](img/trip_sankey_2016.png){#fig-sankey-2016 fig-alt="A \"Sankey diagram\" of the flow of money in a 2016 trip, according to the Uber account statements. The money flows from the passenger (at left) to Uber and the driver (at right)."}
+
+That doesn't seem too bad does it?
+But things have got a lot more messy since those early days.
+
+# How account statements have changed {#account-changes}
+
+The account history for a typical trip in 2016 includes four or five line items, but Uber's business has become more complicated over the years, and Uber itself has added more and more complexity to its payment schemes.
+
+@fig-line-item-count shows how the number of line items per trip has exploded, so that recent trips are difficult to decipher, and it is not easy to know where the money goes.
+From the driver samples I have looked at, which are all based in Ontario, I've seen 17 different categories and 85 different classifications in 2026 alone.
+
+![The number of line items for each trip has increased from five to twenty in the last decade.](img/line_item_count.png){#fig-line-item-count fig-alt="The average number of line items per trip, plotted for each month."}
+
+# Making sense of a 2025 trip {#trip-2025}
+
+@tbl-2025 shows the account statement for (an anonymized version of) a Toronto trip in 2025.
+Instead of the four or five line items we saw in 2016, this trip has eighteen distinct line items.
+
+::: {#tbl-2025}
+  | Category                  | Classification                                                  | Local Amount       |
+  | :-----------------        | :------------------------------------                           | -----------------: |
+  | driver_payment_fares      | transport.fare.base                                             |             \$2.95 |
+  | driver_payment_fares      | transport.fare.distance                                         |             \$1.74 |
+  | driver_payment_fares      | transport.fare.time                                             |             \$4.88 |
+  | driver_payment_fares      | transport.fare.csp_adjustment                                   |             \$0.70 |
+  | driver_payment_fares      | transport.fare.ufp_adj                                          |             \$0.90 |
+  | driver_payment_fares      | transport.fare.adjustment                                       |            -\$0.88 |
+  | existing_driver_incentive | intermediary.fare.marketplace_adjustment_incentive              |             \$0.51 |
+  | airport_and_city_fee      | transport.fare.charges.toronto_accessibility_recovery_surcharge |             \$0.10 |
+  | airport_and_city_fee      | transport.fare.charges.toronto_accessibility_recovery_surcharge |            -\$0.10 |
+  | airport_and_city_fee      | transport.fare.charges.toronto_recovery_surcharge               |             \$0.35 |
+  | airport_and_city_fee      | transport.fare.charges.toronto_recovery_surcharge               |            -\$0.35 |
+  | commission                | intermediary.commission                                         |            -\$2.21 |
+  | commission                | intermediary.fare.ufp_service_adj                               |            -\$0.90 |
+  | tax                       | transport.hst.tax                                               |             \$1.51 |
+  | tax                       | intermediary.charges.passthrough.tax.vat                        |            -\$0.17 |
+  | tax                       | intermediary.commission.tax.vat                                 |            -\$0.34 |
+  | safe_rides_fee            | transport.fare.booking_fee                                      |             \$0.84 |
+  | safe_rides_fee            | transport.fare.booking_fee                                      |            -\$0.84 |
+
+Driver Payment records for a 2025 trip.
+:::
+
+Once Uber became officially allowed as a transit service, Ontario trips became subject to Harmonized Sales Tax (HST), which appears as a credit to the driver, in addition to which there are two other tax entries, which appear as debits.
+The city now places two fees that appear under the *airport_and_city_fee* category, in matching credit (+) and debit(-) entries.
+Finally, there are several new "adjustment" entries to the *driver_payment_fares* category.
+Uber does not provide any explanation at the level of line items, of what each of these entries represents.
+
+@fig-2016-record organizes the line items to make sense of the trip, matching up with entries from the Trips file where possible, to create a financial picture of the trip.
+
+![Driver records for a 2025 trip, with selected entries from the trips file (left) matched against line items from the payments file (right).](img/trip_record_2025.png){#fig-2025-record fig-alt="Driver records for a 2025 trip, with selected entries from the trips file (left) matched against line items from the payments file (right)."}
+
+The Original Fare that the passenger pays includes the taxes and the HST, for a total of \$13.09.
+Some of the fees and taxes are then deducted by Uber, which is responsible for paying them, but the driver is responsible for paying hST on the fare and so this stays in the driver's account.
+Here I have added a line that does not appear in the Payments file with negative HST, as it is needed to make other entries match.
+You can see that the booking fee (which seems much smaller than in 2016, but we'll return to that some other time) is now entered twice, once in the original fare and then as a deduction, showing that Uber takes it.
+A closer inspection shows that some of the other items seem to be related: the *transport.fare.ufp_adj* line item is \$0.90 and the *intermediary.fare.ufp_service_adj* entry is -\$0.90, but that is also a story for a later trip.
+
+The Trips file on the left serves as validation of the \$13.09 fare paid by the passenger, the \$7.69 fare collected by the driver (after paying HST).
+Then there are two small deductions by Uber (tax on commission and city charges) before we see the Driver Earnings of \$7.18.
+
+@fig-sankey-2025 may make the overall effect of these entries a bit more clear.
+
+![A "Sankey diagram" of the flow of money in a 2025 trip, according to the Uber account statements. The money flows from the passenger (at left) to Uber and the driver (at right).](img/trip_sankey_2025.png){#fig-sankey-2025 fig-alt="A \"Sankey diagram\" of the flow of money in a 2025 trip, according to the Uber account statements. The money flows from the passenger (at left) to Uber and the driver and taxation (at right)."}
+
+Of the passenger fare, 70% goes initially to the driver, with the remainder going to Uber.
+In this case, Uber tops up the driver fare with a small incentive (the *existing_driver_incentive* category).
+The driver then pays the HST and Uber makes its tax and fee payments, leaving the distribution at right.
+
+We'll get more into this later, but here's one thing to notice.
+Uber regularly claims that its "take" is about 25%, and that's probably Uber's revenue as a fraction of the whole fare.
+Len Sherman, in his [post](https://len-sherman.medium.com/ubers-long-and-winding-road-to-50-take-rates-1aaf4a574ae0) arguing that Uber's take rate is approaching 50%, is almost certainly arguing that the taxes and fees are just part of Uber's operating expenses and so should be counted, just like fuel is part of the driver earnings: that would make Uber's take 45% for this trip.
+The Ontario rules say that it's up to the driver to pay the HST, and my preference would be to exclude taxes and fees altogether, which would make Uber's take 32.4% of the "net fare".
+But let's put that to one side for now: I'll unpick the "Uber's take" story much more in the next post, which I hope will go up in a couple of days.
+
+# And more complexity...
+
+These two trips highlight some of the complexity involved in making sense of Uber driver accounts over the years.
+There are inconsistencies, many more changes over time, and sometimes two different schemes being used at the same time.
+We shall see more of these in later posts.
