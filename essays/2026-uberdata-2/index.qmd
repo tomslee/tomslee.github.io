@@ -80,6 +80,11 @@ Drivers who joined the platform later experienced a higher commission of 25%.
 In October 2024 Uber introduced "upfront fares for drivers" which decoupled driver pay from the passenger fare, and with this they revised the commission rates, charging different rates for central Toronto, pickups at Pearson airport, and the remainder of the city.
 Since then Uber has periodically changed the base commission rate for each of these geographies.
 
+(Complication alert: as Uber's payment scheme has got more complicated, the question "percentage of what?"
+has become relevant.
+For later reference, the commission is calculated based on the passenger fare excluding airport and city fees, tips, taxes and some — but not all — algorithmic trip adjustments.
+I may spell this out in a later post if there is any interest.)
+
 ![The base commission rate that Uber charges as a service fee, for Toronto and Ottawa.](img/base_commission_lineitem.png){#fig-base-commission}
 
 # Booking fee
