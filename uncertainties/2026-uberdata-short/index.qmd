@@ -1,0 +1,180 @@
+---
+title: "Uber's surveillance pricing is driving its bottom line"
+author: Tom Slee
+date: last-modified
+draft: true
+categories:
+  - Uncertainties
+  - Uber
+description: >
+   Driver account statements show that Uber is charging Toronto passengers fares that differ by 40%, and paying drivers amounts that differ by up to 30% for similar trips.
+abstract-title: Uber is pushing the limits
+image: img/trip_sankey_2025.png
+toc: true
+toc-title: Contents
+# citation-location: margin
+# cap-location: margin
+title-block-banner: true
+reading-time: true
+number-sections: false
+# number-depth: 2
+callout-appearance: simple
+# bibliography: ./references.bib
+fig-cap-location: bottom
+comments:
+  hypothesis: true
+format:
+  html:
+    title-block-banner: DarkCyan
+    toc-location: left
+    reference-location: margin
+    crossrefs-hover: false
+  pdf:
+    documentclass: scrartcl
+    papersize: letter
+    number-sections: false
+    colorlinks: true
+    mainfont: "XCharter"
+    fontsize: 12pt
+    linestretch: 1.1
+    keep-tex: true
+    template-partials:
+      - ../../title.tex
+    geometry:
+      - top=30mm
+      - left=30mm
+      - heightrounded
+    include-in-header:
+      text: |
+          \newfontfamily\sectionfont[Color=MidnightBlue]{RobotoCondensed-Regular}
+          \newfontfamily\subsectionfont[Color=MidnightBlue]{RobotoCondensed-Regular}
+          \newfontfamily\subsubsectionfont[Color=MidnightBlue]{RobotoCondensed-Regular}
+          \addtokomafont{section}{\sectionfont}
+          \addtokomafont{subsection}{\subsectionfont}
+          \addtokomafont{subsubsection}{\subsubsectionfont}
+          \usepackage{mdframed}
+  docx:
+    toc-depth: 2
+    number-sections: true
+    highlight-style: github
+    fig-width: 6.5
+    fig-height: 4
+    fig-dpi: 300
+    reference-doc: ./reference.docx
+---
+
+*-- Uber fares in Toronto differ by up to 40% even for similar trips. –*
+
+On a spring evening in downtown Toronto, a passenger paid \$4.80 for a 2.4 km trip[^1]. Fifteen minutes later, another passenger paid \$7.15 for an almost identical trip: over 40% more. The driver of the first trip earned \$3.20 while the driver for the second trip was paid \$4.92 (52% difference). Uber took almost four times as much from the second trip as from the first.
+
+[^1]: The values are changed slightly to protect driver privacy, but not enough to affect the conclusions.
+
+Or consider two trips with the same start and end point (within 150 m). In this case the passenger fare was similar (\$6.49 v s \$6.99), but the driver for the first trip was paid \$5.24 and the driver for the second trip was paid 25% less: only \$3.88.
+
+These trips are not exceptions. In the table below, each row shows a group of similar trips, and the columns show the median fare and the range (from 10th to 90th percentile) of the amount. The trips are not identical, but are similar enough that the per-kilometre and per-minute amounts don't explain the difference. The ranges of the fare (over 100% for Group 2), of driver earnings, and of Uber's share of the fare are very wide.
+
+| Trip    | Rider pays               | Driver earns            | Uber’s share     |
+|------------------|-------------------|------------------|------------------|
+| Group 1 | \$6.89 (\$5.71–\$7.96)   | \$4.69 (\$3.81–\$5.68)  | 34% (17% to 41%) |
+| Group 2 | \$10.62 (\$8.09–\$18.24) | \$7.05 (\$5.45–\$10.42) | 30% (17% to 48%) |
+| Group 3 | \$11.73 (\$9.92–\$14.92) | \$7.71 (\$7.02–\$10.13) | 30% (17% to 49%) |
+
+- Group 1: 1-4 km, 5-10 min trips, downtown, weekday afternoons
+- Group 2: 3-6 km trips, outside downtown, weekday mornings
+- Group 3: 7-10 km, 10-15 min trips, outside downtown, weekday mornings
+
+# Unbundling the trip
+
+So what's going on?
+
+Uber has two goals for its ridehail services: increase the money it makes from each trip, and increase the number of trips. This creates a problem: increase the fare to take more money per trip, and there will be fewer trips, lower the fare to encourage more trips and there is less money per trip.
+
+The answer, for Uber but not for the rest of us, is to use an algorithm that sets fares based on detailed information about each individual trip. Uber sets a high fare when the rider will pay, and a lower fare when the trip might not otherwise happen. The same goes for the driver side of the business: Uber pays the driver more if needed to fulfill a request, but less when they can.
+
+A small number of Uber drivers requested their account data from Uber and generously shared those records with us. They show how Uber has unbundled the idea of a trip, setting fares and driver earnings differently for essentially similar trips. Uber denies using personal information in its pricing, but if Uber's information about times, places, destinations and so on is precise enough, Uber can still set prices based on individual circumstances in ways that drivers and passengers have no way of predicting, effectively implementing surveillance pricing without "personally-identifiable information".
+
+Previous stories in the media have focused on changes in Uber's average take, or changes in the average fare a passenger pays. In Toronto, at least, the average fare has not increased significantly. Instead, Uber is using the *variation* in fares and driver payments to maximize its earnings. In economists' language they are testing out the rider and driver "willingness to pay" in order to capture as much of the "consumer surplus" as possible from each trip.
+
+# From rate cards to surveillance pricing
+
+This report walks through the different components that make up an Uber fare. Individual trip data is slightly tweaked to keep the accounts anonymous, but not enough to change any conclusions.
+
+There are several layers to Uber's algorithms.
+
+A few years ago, Uber used a taxi-like "rate card" across all of Toronto: each trip was charged with a base fare, a per-kilometre rate, a per-minute rate, and occasional surge pricing. Uber took a booking fee and a fixed percentage of the fare as "commission", and the rest, after HST and city fees, went to the driver. Each of these appears in the account statements that drivers have shared with us.
+
+@fig-revenue-fare-toronto-2021-2026 shows how much this has changed. In 2021 Uber's revenue from each trip was a fixed percentage of the fare paid by the passenger and so the graph of revenue against fare is a straight line. In 2026 Uber's revenue varies widely, for trips of the same fare.
+
+![Uber's revenue from each trip, for 2021 and 2026, from driver account statements. Each dot is a separate trip. The net fare excludes taxes and city fees. In 2021 Uber's revenue was a fixed percentage of the net fare.; by 2026 Uber's revenue varies widely, trip-by-trip.](img/revenue_fare_toronto_2021_2026.png){#fig-revenue-fare-toronto-2021-2026 fig-alt="Uber's revenue from each trip, for 2021 and 2026. In 2021 Uber's revenue was a fixed percentage of the net fare. In 2026 Uber's revenue varies widely, trip-by-trip."}
+
+# Zones
+
+Starting in March 2025, Uber changed from one rate card to three. The rate card for downtown Toronto was set differently to that for the rest of the city, and trips to Pearson Airport were given their own rate card. Uber takes a different commission for each "zone", and the base, per-kilometre, and per-minute rates are different too. Uber has continued to experiment with these over time, as shown in @fig-zones. This marks the first stage in pricing trips differently depending on their specifics.
+
+![Uber's rate card components have changed over time, with three separate zones that use different values.](img/zones.png){#fig-zones fig-alt="Uber's rate card components have changed over time, with three separate zones that use different values."}
+
+The booking fee, which used to be fixed, is now more for longer trips.
+
+# Time-of-week
+
+Also starting in early 2025, Uber started changing fares depending on the time of day and the day of the week. In many cases this "time-of-week schedule" lowers the price compared to the rate card. Here we call the rate card + the time-of-week schedule the "standard fare" for a trip.
+
+Uber has experimented with the values for this part of their pricing algorithm, but here we focus on the most recent data we have, which runs from March 2026 through at least to September.
+
+@fig-time-of-week shows how almost all trips in a given zone and at a given window of time share a common change to the fare. Trips to Pearson airport do not show this line item in the driver account statements.
+
+![The time-of-week adjustment to a passenger fare since March 2026, by zone and by day of the week. Each dot is a separate trip on a driver account statement.](img/time-of-week.png){#fig-time-of-week fig-alt="The time-of-week adjustment to a passenger fare since March 2026, by zone and by day of the week. Each dot is a separate trip on a driver account statement."}
+
+# Trip-level adjustments
+
+The pairs of trips listed at the beginning of this report are each in the same part of the city and the same time of day, and the differences in distance and duration are small. The changes listed above do not explain the differences. Instead, the major portion of these variations comes from two additional "levers" (Uber's term) that the company uses to adjust passenger fares and driver earnings up and down independently, trip by trip. Each lever shows up as one or more identifiable line items in the driver account statements.
+
+In the time since the introduction of "upfront fares for drivers", Uber is using these levers to set fares and earnings (and hence its own take) on individual trips, with the result that each of these shows a wide range. Again, the company continues to experiment: here we focus on the most recent version we can see in the driver accounts.
+
+## The passenger lever
+
+@fig-passenger-lever-size shows that Uber is running two current models of its passenger lever. Most trips have a line item *rsp_lever* which is either a 20% surcharge or a 20% discount. About one trip in twelve has another, perhaps experimental, lever applied, as shown.
+
+The passenger lever is a transfer between Uber and the passenger. It does not affect the driver earnings amount (although it does, of course, affect the *share* of the trip fare that the driver gets).
+
+Even passengers who have somehow worked out what the rules are for the zones and the time of week have no way to know whether they are going to be charged a 20% surcharge or receive a 20% discount. This is the major cause of the variation that was discussed at the beginning of the article. While Uber often claims that its prices are set on "market conditions", investigations using the City of Toronto's open data show no way of reliably predicting whether a trip is going to receive a surcharge or a discount. (An exception is trips to and from Pearson airport, for which almost all trips are surcharged. The small sample size means we cannot give an exact figure, but it seems like over 90%.) Trips starting in central Toronto are more likely to see the surcharge, but many still see a discount. There is no detectable time-of-week pattern.
+
+Is it legitimate to charge trips that are essentially the same fares that are 40% different? We would argue no.
+
+![The passenger lever, from July 2026 to the most recent trips we have. Most trips have a line item "rsp_lever" with an adjustment of plus-or-minus 20%, but for about one trip in twelve, Uber is using a different scheme, which appears with line item rider_px_lever.](img/passenger_lever_size_2026_07.png){#fig-passenger-lever-size}
+
+## The driver lever
+
+Just as the passenger lever is invisible to the driver at trip time, so the driver lever does not affect the passenger fare: it is a transfer between the driver and Uber, after the standard fare is applied.
+
+@fig-driver-lever shows the driver lever since July 1, 2026, which appears in driver account statements as "transport.fare.dop", and its variation over time. At first glance, it looks like the driver lever is set on a schedule, similar to the time-of-week schedule, but this is misleading. About half the trips (the ones on the horizontal line) are set such that the driver receives a "floor" payment, which is 85% of what they would get under the rate card fare, using the rate card (including Uber's commission) for that zone. The rate card fare is calculated without the time-of-week adjustment for this purpose. If the time-of-week adjustment lowers the fare by 15% then the minimum driver lever adjustment is zero. If the time-of-week adjustment increases the fare (on weekend evenings) then the minimum driver lever adjustment is more than a 15% deduction.
+
+![The driver lever since July 2026 appears as a line item "transfer.fare.dop" in driver account statements.](img/driver_lever.png){#fig-driver-lever fig-alt="The driver lever since July 2026 appears as a line item \"transfer.fare.dop\" in driver account statements. "}
+
+For the other half of the trips, the driver lever is such that the driver receives more than the floor. The only factor influencing the driver lever that we have been able to identify is how far the driver is from the pickup spot. @fig-driver-lever-pickup shows that for trips a long way from the driver, Uber adds to the driver's earnings through the driver lever. This "longer time to pickup" accounts for about a quarter of the pay above the 85% "floor", leaving three quarters unexplained.
+
+![Uber's share of the fare, plotted against the time to the pickup location. For trips that start a long way from the driver, Uber adds to the driver's earnings through the driver lever.](img/driver_lever_pickup.png){#fig-driver-lever-pickup}
+
+# Driver pay
+
+The focus of this report is on Uber's use of algorithms to tune fares and earnings to maximize its income: the variation in fares and earnings, rather than the averages. Nevertheless, while the current sample of driver account statements is too small to make definitive claims, it does let us see how the earnings per trip of these drivers has changed over time.
+
+@fig-earnings shows how these drivers' earnings per trip have changed over time. The chart shows how much drivers are taking compared to what they would have earned from the same set of trips using the pre-upfront rate card. Driver earnings per hour also depend on idle time, of course, and that is not included here. The graph does not adjust for inflation:: if it did, then the fall would be steeper.
+
+Driver earnings increased in the short window after the formal and highly-publicized introduction of upfront fares for drivers in October 2024. After a few months Uber introduced the time-of-week schedule and the first version of trip-level adjustments, and since then earnings have in general been falling.
+
+![Driver earnings (with and without extras such as Boost+ bonuses) over time. The pay is shown relative to what the pre-upfront city-wide rate card would have paid for the same trips. These earnings exclude tips and HST. The vertical lines show the introduction of Upfront Fares (Oct 2024), and two subsequent changes by Uber.](img/earnings.png){#fig-earnings}
+
+@fig-earnings-components shows how the different components discussed in this report contribute to the changes in driver earnings.
+
+![The different components of Uber's pricing scheme and how they contribute to driver earnings.](img/earnings_components.png){#fig-earnings-components}
+
+# Conclusions
+
+In its pursuit of both more trips and more money-per-trip, Uber is using algorithmic surveillance pricing to test out the rider's willingness to pay and the driver's minimum earnings before they walk away. These efforts have not, in Toronto at least, made a big difference to the average fare, and although driver earnings have fallen, that is not the only effect of this strategy. Algorithmic pricing, which can best be used by a market leader in conditions where customers (meaning riders or drivers) have few options, has enabled Uber to vary the price they charge and the amount that they pay drivers, so as to capture as much of the "consumer surplus" as possible.
+
+Uber's response to charges of algorithmic pricing has been, in the past, that they are doing so to address "market conditions" such as driver or rider shortages and surpluses. If this were the case, then there would be a correlation between driver and passenger levers. @fig-driver-rider shows that there is no such correlation.
+
+The company's continuing experiments, drawing on experience in other markets, present a real threat to competition and to transit services in Toronto. Drivers in particular face a lottery with some wins, some losses, but no chance of getting ahead. The City faces the possibility of Uber using pricing strategy to undercut TTC fares when it suits, increasing fares at other times and places to replenish its bottom line.
+
+![There is no correlation between the driver lever (x axis) and the passenger lever (y axis). Each dot represents a trip since July 2026.](img/driver_rider.png){#fig-driver-rider}

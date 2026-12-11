@@ -1,12 +1,14 @@
 ---
-title: Where does the money go from an Uber fare?
-author: Tom Slee
-date: 2026-11-15
-draft: true
+title: "Uber's Algorithms Part II: Where The Money Goes, On Average"
+uthor:
+  - Tom Slee
+  - Earla Phillips
+date: 2026-12-10
+draft: false
 categories:
   - Uber Data
-abstract-title: What is "take rate" anyway?
-image: header.jpg
+abstract-title: From Uber account statements to average fares, take rates and earnings
+image: ./img/header.png
 lightbox: true
 toc: true
 toc-title: Contents
@@ -53,12 +55,31 @@ format:
           \usepackage{mdframed}
 ---
 
-One of the perennial topics in ridehail systems is how much Uber (and others, but let's face it mainly Uber) takes from each fare.
-Uber refers to its share of the fare as a commission, as a service fee, and as a "take rate".
-Here we use the word "take" to refer to all the money that goes to Uber.
+# Summary
 
-The driver account statements show that the topic is a bit more complex than it seems.
-Let's look at some of the measures of Uber's take.
+An analysis of Uber driver account histories tells us that...
+
+- Adjusting for inflation, average fares for Uber trips have come down from over \$2/km until mid-2021 to about \$1.50 per kilometre now, before HST and taxes.
+  See @fig-rider-per-km.
+- By reducing the fares, Uber leaves less money to share between itself and the driver.
+  Driver earnings per trip have fallen by about 15% in recent years.
+  (Driver earnings also depend on how much of each hour is spent without a trip.
+  That is beyond the scope of this essay, but see [this chart](https://tomslee.net/ridehail-toronto/to_driver.html#fig-summary-utilization) created from the CIty of Toronto Open Data ).
+- In Toronto, Uber's *average* share has not changed much as a fraction of the overall fare during the last five years.
+
+It's not just the average that matters, however.
+Parts III and IV of this series investigate how fares and earnings have become increasingly unpredictable.
+
+# Introduction
+
+The previous essay looked at individual trips in the account statements that drivers can request from Uber.
+Thanks to the generosity of six drivers, I have had access to a data set of over 60,000 trips, from 2016 through to October 2026.
+It's not enough for a "statistical sample" but there's a lot to be learned.
+
+This essay looks at averages.
+How have fares changed?
+How have driver earnings changed?
+And one of the perennial topics in ridehail systems: how much does Uber (and others, but let's face it mainly Uber) take from each fare?
 
 *(If you are an Uber driver and you would be prepared to get your account history from Uber and share it with me, I'll give you a report to make sense of where the money from your trips has gone.
 Also, your data would make a valuable addition to solving some of the puzzles set out here.
@@ -66,58 +87,73 @@ I'd keep it confidential, although I would give you credit as a project contribu
 Please email me at info\@tomslee.net.
 )*
 
-# Base commission
+# Fares
 
-Every driver account statement (see [the previous post](../2026-uberdata-1/index.qmd)) has a line item that is labelled in the Payments file with the category *commission* and the classification *intermediary.commission*, which is a percentage of the fare (without tips, taxes or city fees).
-In more recent account statements the percentage is reported in the Trips file as a *service_fee_local*.
+Let's start with riders and the fares they pay.
+One good reason for doing so is that we can make a comparison with the City of Toronto's open data, which reports fares but does not break them down into line items.
+If the trends in fares don't match up well between the driver account statements and the City's open data, then looking at the driver experience and Uber's experience on the basis of the driver accounts may be a waste of time, and this set of essays may be very short.
 
-The idea of a percentage commission originates from the early days of Uber, when the passenger fare went to the driver (in a "rate card" formula of base fare + distance + time) or to Uber (through the commission and the booking fee).
-Even with a small set of driver accounts we can get a good idea of how base commission has changed over the years.
+Every trip is a bit different, and so there's no one measure of how expensive rides are, but "fare per kilometre" is a good starting point.
+@fig-rider-per-km-open-data shows the fare per kilometre, including taxes and fees but excluding tips, calculated as an average for each quarter from the driver accounts and from the City open data[^1].
+Two things stand out:
 
-@fig-base-commission shows that Uber's commission has varied with time and place.
-For many years Toronto drivers experienced a commission of 20%.
-Drivers who joined the platform later experienced a higher commission of 25%.
-In October 2024 Uber introduced "upfront fares for drivers" which decoupled driver pay from the passenger fare, and with this they revised the commission rates, charging different rates for central Toronto, pickups at Pearson airport, and the remainder of the city.
-Since then Uber has periodically changed the base commission rate for each of these geographies.
+[^1]: The City's open data does not include details about each trip, but does include a Trips data set with various quantities averaged by hour, by ward where the trip starts, and by ward where the trip ends.
+    The open-data line is calculated from the Trips data set as total fares divided by total kilometres for each quarter.
 
-(Complication alert: as Uber's payment scheme has got more complicated, the question "percentage of what?"
-has become relevant.
-For later reference, the commission is calculated based on the passenger fare excluding airport and city fees, tips, taxes and some — but not all — algorithmic trip adjustments.
-I may spell this out in a later post if there is any interest.)
+1. The agreement is good.
+   Despite the small number of drivers, and despite the fact the CIty data includes trips run by Lyft and Hopp, the driver account statements are close to the City averages.
 
-![The base commission rate that Uber charges as a service fee, for Toronto and Ottawa.](img/base_commission_lineitem.png){#fig-base-commission}
+2. The fare has not increased on average.
+   Some reports in other locations claim that Uber has moved to profitability by increasing fares: we are not seeing that in Toronto.
+   The fare here is not adjusted for inflation: it if were, then we would see the effective price coming down over the last six years.
 
-# Booking fee
+![Fare per kilometre, calculated from driver accounts and from the City of Toronto open data. The City data also includes trips run by Lyft and Hopp. Tips are excluded from both lines, but taxes, fees, and special offers are all included. The shaded band (to May 2021) is a window where the drivers’ booking fee was left out of the account statements: here it is added back at \$2.75. The dotted lines mark 8 October 2024 (when upfront fares for drivers was introduced) and 18 March 2026 (which becomes important in a later essay).](img/rider_per_km_open_data.png){#fig-rider-per-km-open-data}
 
-Uber has been inconsistent in its bookkeeping and message regarding the booking fee, which they originally called a "safe rides fee".
-The previous post showed that in early years, the deduction from the driver was not recorded.
-Then from 2019 through mid-2021 (check) the booking fee was not listed at all on driver accounts.
-Since then it has been recorded more reliably as a payment (from the passenger) and then as an equal deduction (transferring the money to Uber).
-The driver, therefore, does not get any of the booking fee.
+Let's check this a little more by breaking down the "pay per kilometre" into trips of different length.
+@fig-rider-per-km-open-data-length compares the driver accounts with the City open data, and again shows that the driver accounts are capturing much of the fare.
 
-@fig-booking-fee shows how the booking fee has changed over the years.
-From mid-2017 through to early 2023 it was a fixed fee of \$2.75.
-Since then, it has changed from a fixed fee to depending on distance.
+![Average fare per kilometre, for trips of different length, as calculated from the City of Toronto open data set and from the driver account data set. As in \@fig-rider-per-km-open-data, the fare includes taxes and fees but does not include tips.](img/rider_per_km_open_data_length.png){#fig-rider-per-km-open-data-length}
 
-![The booking fee charged by Uber, over the years.](img/booking_fee.png){#fig-booking-fee fig-alt="The booking fee charged by Uber, over the years."}
+@fig-rider-per-km, based on driver accounts, separates the taxes and fees from the overall fare (left panel) and then adjusts for inflation (right panel).
+It shows that through to mid-2021 there was over \$2 per kilometre to split between Uber and the driver, while that amount now is down to about \$1.50 per kilometre.
+In short, Uber has been pushing to expand the number of trips in Toronto, which recently passed Chicago in terms of trips per day, and continues to grow.
+There's more to say about this decision by Uber, but we will return to it later.
 
-@fig-booking-fee-distance shows in more detail how the booking fee has become a function of distance.
-The name itself is now a misnomer: a "booking fee" suggests a fixed fee for handling a transaction, but now it's just one more dial on Uber's pricing algorithm.
+![Average fare per kilometre over time with and without taxes and fees, with and without inflation. The inflation-adjusted panel on the right is built from Statistics Canada Consumer Price Index ([table 18-10-0004-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401)). The shaded band (to May 2021) is a window where the drivers’ booking fee was left out of the account statements: here it is added back at \$2.75.](img/rider_per_km.png){#fig-rider-per-km}
 
-![The booking fee has become dependent on the trip distance.](img/booking_fee_distance.png){#fig-booking-fee-distance fig-alt="The booking fee has become dependent on the trip distance."}
+# Driver earnings per trip
 
-# Where does the money go?
+@fig-earnings shows how drivers' earnings per trip have changed over time.
+Driver earnings *per hour* also depend on idle time, of course, and that is not included here.
 
-The base commission and the booking fee were the two major components of Uber's take until the introduction of upfront fares for drivers, in October 2024 (fully implemented in February 2025).
-Since then it has become an increasingly complex function, no longer just a fixed percentage.
-Various line items (presented in the previous post, and to be analyzed in more detail in following posts) add and subtract from Uber's take, from the driver pay, and from the passenger fare.
-While the specifics of those adjustments matter a lot, here we just look at the net result.
+Again, there is no one measure of earnings: this graph shows how much drivers are taking compared to what they would have earned from the same set of trips using the pre-upfront pay rate card (more on that "pre-upfront pay rate card" in [Part 3](../2026-uberdata-3/index.qmd)).
+The "extras" line includes surge, wait time, Boost+ and other line items on the driver account statement, while the lower line is without these bonus and occasional payments.
+Tips are not included.
 
-@fig-sankey-2026 shows how the customer fare has flowed through the system, for a handful of drivers in 2026.
+The right panel shows the earnings adjusted for inflation.
+It shows a pay cut of 15 to 20% over the last four years.
+
+Driver earnings increased in the short window after the formal and highly-publicized introduction of upfront fares for drivers in October 2024.
+After a few months Uber changed the algorithms it uses for pricing (more on that in Parts 3 and 4) and since then earnings have in general been falling.
+
+![Driver earnings (with and without extras such as Boost+ bonuses) over time. The pay is shown relative to what the pre-upfront city-wide rate card would have paid for the same trips. These earnings exclude tips and HST. The vertical lines show the introduction of Upfront Fares (Oct 2024), and two subsequent changes by Uber.](img/earnings.png){#fig-earnings}
+
+@fig-earnings-long extends the earnings-per-trip graph for the single driver in the sample whose record goes back further than 2023.
+Any data for a single driver is only suggestive, but if borne out by others it would suggest that the recent trend is part of a continuing fall in driver pay.
+
+![Earnings per trip over time, compared to what would have been earned under the old rate card, for the one driver in the sample whose records go back to 2016. The lines are](img/earnings_long.png){#fig-earnings-long}
+
+# Uber's share
+
+As we saw in [Part I](../2026-uberdata-1/index.qmd), Uber's accounting has become increasingly complex, and Uber no longer takes just a fixed percentage of the trip fare.
+Parts III and IV will look at how Uber has fine-tuned what it takes from different trips, and how various line items add and subtract from Uber's take, from the driver pay, and from the passenger fare.
+The specifics of those adjustments matter a lot, but here we just look at the net result.
+
+@fig-sankey-2026 shows how the customer fare has flowed through the system, for 8,000 trips driven by five drivers in 2026.
 The numbers in the diagram are not exact, but the overall shape of the flow should be reliable.
 Let's walk through it.
 
-Of the fare paid by the passenger, Uber takes an initial cut of 38.7% (including the base commission and the booking fee), but passes some of that back to drivers in the form of incentives for selected trips.
+Of the fare paid by the rider, Uber takes an initial cut of 38.7% (including the base commission and the booking fee), but passes some of that back to drivers in the form of incentives for selected trips.
 It is the responsibility of the driver to pay the harmonized sales tax (13% of the passenger fare) and Uber has to pay some city fees (typically \$0.40 per trip) and there is a charge of \$6.75 (?)
 for trips that start or end at Pearson airport.
 
@@ -130,7 +166,18 @@ Let's postpone asking "what is the right amount" for a moment and look at some d
 
 @fig-uber-share-gross-net and @tbl-share-by-year, show how Uber's take has changed over time, using different measures, for trips in Toronto.
 
-![Uber's take over time, for a small set of Toronto drivers, as a share of net fare and of gross bookings.](img/uber-share-gross-net.png){#fig-uber-share-gross-net}
+- *Share of gross bookings.* The numbers shown in the figure are one way to calculate a take rate.
+  The fare is split between the driver, Uber, and third-parties (cities and airports and taxes), and for the trips here Uber's take rate is 25.9%, with the driver taking just over half of the fare (54.6%).
+  This maps reasonably well to Uber's claimed take rate.
+
+- *Share of net fare.* Another approach is to leave the taxes and fees out of the calculation, which leaves Uber with about a third (32%) and the drivers with two-thirds (68%) of the total.
+
+- *All but the driver's share.* From the driver's point of view, the fraction of the passenger fare they get has shrunk from about 80% in 2016, to around 65% or 70% after Uber became part of the normal economy with sales taxes and other obligations, to about 55% now.
+  Calculated this way, Uber's take is everything but the driver's 54.6%, which is 45.4% of the total, which is similar to the figure spelled out by Len Sherman.
+
+  @fig-take-monthly shows each of these measures over time, and @tbl-share-by-year gives numerical values for the net fare and gross bookings measures.
+
+  ![Uber's average share of the fare, for each month, from the driver accounts. The three lines show the different measures of "Uber's share": see the text for more discussion.](img/take_monthly.png){#fig-take-monthly}
 
 ::: {#tbl-share-by-year}
   | Year   | Percent of net fare   | Percent of gross bookings   | All but earnings   |
@@ -146,16 +193,9 @@ Let's postpone asking "what is the right amount" for a moment and look at some d
 
 Uber's share of the net fare, of gross bookings, and of everything but the driver's earnings.
 The numbers are for a small sample of drivers in Toronto and Ottawa, averaged over each year.
+The grey band is the time when booking fees were not recorded, but we have added it back at \$2.75.
+The dotted lines show the onset of different algorithmic pricing models: their importance becomes more clear in Parts III and IV.
 :::
-
-- *Share of gross bookings.* The numbers shown in the figure are one way to calculate a take rate.
-  The customer fare is split between the driver, Uber, and third-parties (cities and airports and taxes), and for the trips here Uber's take rate is 25.9%, with the driver taking just over half of the fare (54.6%).
-  This maps reasonably well to Uber's claimed take rate.
-
-- *Share of net fare.* Another approach is to leave the taxes and fees out of the calculation, which leaves Uber with about a third (32%) and the drivers with two-thirds (68%) of the total.
-
-- *What the driver sees.* From the driver's point of view, the fraction of the passenger fare they get has shrunk from about 80% in 2016, to around 65% or 70% after Uber became part of the normal economy with sales taxes and other obligations, to about 55% now.
-  Calculated this way, Uber's take is everything but the driver's 54.6%, which is 45.4% of the total, which is similar to the figure spelled out by Len Sherman.
 
 Perhaps we should not get too caught up in the proper definition of take rate?
 Instead, we can make a couple of fairly clear observations:
@@ -176,4 +216,4 @@ The end result is that, despite an airport surcharge passthrough fee of \$5.67 (
 
 ![Where the money goes, for a single trip in 2025 with pickup at Pearson International Airport.](img/trip_sankey_2025_airport.png){#fig-sankey-airport}
 
-But further discussion of these topics must wait for later posts...
+But further discussion of these topics must wait for later essays...
