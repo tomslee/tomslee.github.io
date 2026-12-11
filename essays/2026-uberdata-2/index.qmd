@@ -1,6 +1,6 @@
 ---
 title: "Uber's Algorithms Part II: Where The Money Goes, On Average"
-uthor:
+author:
   - Tom Slee
   - Earla Phillips
 date: 2026-12-10
@@ -180,16 +180,16 @@ Let's postpone asking "what is the right amount" for a moment and look at some d
   ![Uber's average share of the fare, for each month, from the driver accounts. The three lines show the different measures of "Uber's share": see the text for more discussion.](img/take_monthly.png){#fig-take-monthly}
 
 ::: {#tbl-share-by-year}
-  | Year   | Percent of net fare   | Percent of gross bookings   | All but earnings   |
-  | ------ | --------------------: | --------------------------: | -----------------: |
-  | 2019   |                  19.7 |                        17.1 |               30.3 |
-  | 2020   |                  21.8 |                        18.7 |               32.9 |
-  | 2021   |                  37.5 |                        31.2 |               48.0 |
-  | 2022   |                  37.9 |                        31.2 |               48.9 |
-  | 2023   |                  37.5 |                        31.0 |               48.3 |
-  | 2024   |                  33.9 |                        30.7 |               40.1 |
-  | 2025   |                  35.3 |                        28.7 |               47.4 |
-  | 2026   |                  33.3 |                        26.7 |               46.5 |
+  | Year | Percent of net fare | Percent of gross bookings | All but earnings |
+  | ---- | ------------------: | ------------------------: | ---------------: |
+  | 2019 |                19.7 |                      17.1 |             30.3 |
+  | 2020 |                21.8 |                      18.7 |             32.9 |
+  | 2021 |                37.5 |                      31.2 |             48.0 |
+  | 2022 |                37.9 |                      31.2 |             48.9 |
+  | 2023 |                37.5 |                      31.0 |             48.3 |
+  | 2024 |                33.9 |                      30.7 |             40.1 |
+  | 2025 |                35.3 |                      28.7 |             47.4 |
+  | 2026 |                33.3 |                      26.7 |             46.5 |
 
 Uber's share of the net fare, of gross bookings, and of everything but the driver's earnings.
 The numbers are for a small sample of drivers in Toronto and Ottawa, averaged over each year.
