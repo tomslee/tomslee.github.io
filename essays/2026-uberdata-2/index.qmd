@@ -3,17 +3,31 @@ title: "Uber's Algorithms Part II: Where The Money Goes, On Average"
 author:
   - Tom Slee
   - Earla Phillips
-date: 2026-12-10
-draft: false
+date: last-modified
+draft: true
 categories:
   - Uber Data
-abstract-title: From Uber account statements to average fares, take rates and earnings
+abstract-title: Summary
+abstract: |
+  An analysis of Ontario Uber driver account histories which shows that...
+
+  * Adjusting for inflation, average fares for Uber trips have come down from over \$2/km until mid-2021 to about \$1.50 per kilometre now, before HST and taxes.
+  See @fig-rider-per-km.
+  * By reducing the fares, Uber leaves less money to share between itself and the driver.
+  Driver earnings per trip have fallen by about 15% in recent years.
+  (Driver earnings also depend on how much of each hour is spent without a trip.
+  That is beyond the scope of this essay, but see [this chart](https://tomslee.net/ridehail-toronto/to_driver.html#fig-summary-utilization) created from the City of Toronto Open Data ).
+  * In Toronto, Uber's *average* share has not changed much as a fraction of the overall fare during the last five years.
+
+  It's not just the average that matters, however.
+  Parts III and IV of this series investigate how fares and earnings have become increasingly unpredictable.
+description: >
+  Part II of IV: a first look at average fares, driver earnings, and Uber's share, for trips in Toronto.
 image: ./img/header.png
 lightbox: true
 toc: true
 toc-title: Contents
 toc-location: left
-reference-location: margin
 # citation-location: margin
 # cap-location: margin
 title-block-banner: true
@@ -28,6 +42,8 @@ comments:
 format:
   html:
     title-block-banner: DarkCyan
+    crossrefs-hover: false
+    reference-location: margin
   pdf:
     documentclass: scrartcl
     papersize: letter
@@ -54,21 +70,6 @@ format:
           \addtokomafont{subsubsection}{\subsubsectionfont}
           \usepackage{mdframed}
 ---
-
-# Summary
-
-An analysis of Uber driver account histories tells us that...
-
-- Adjusting for inflation, average fares for Uber trips have come down from over \$2/km until mid-2021 to about \$1.50 per kilometre now, before HST and taxes.
-  See @fig-rider-per-km.
-- By reducing the fares, Uber leaves less money to share between itself and the driver.
-  Driver earnings per trip have fallen by about 15% in recent years.
-  (Driver earnings also depend on how much of each hour is spent without a trip.
-  That is beyond the scope of this essay, but see [this chart](https://tomslee.net/ridehail-toronto/to_driver.html#fig-summary-utilization) created from the CIty of Toronto Open Data ).
-- In Toronto, Uber's *average* share has not changed much as a fraction of the overall fare during the last five years.
-
-It's not just the average that matters, however.
-Parts III and IV of this series investigate how fares and earnings have become increasingly unpredictable.
 
 # Introduction
 
