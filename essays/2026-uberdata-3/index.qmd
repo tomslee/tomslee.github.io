@@ -8,10 +8,10 @@ draft: true
 categories:
   - Uber Data
 description: "Part III of IV: Tracking Uber's embrace of algorithmic pricing"
-abstract-title: summary
+abstract-title: Summary
 abstract: |
     Uber's taxi-inspired "rate card" model of pricing has been gradually replaced by an algorithmic model, which prices trips individually. This is the first of two essays that unpicks how Uber's pricing has changed. It describes the unbundling of the 'rate card' into time- and place-specific rates, and sets the stage for Part IV, which describes the more dramatic trip-level changes that Uber has applied.
-image: ./img/header.jpg
+image: ./img/header.png
 lightbox: true
 toc: true
 toc-title: Contents
@@ -61,34 +61,17 @@ format:
 
 # Introduction
 
-If you take a trip on the TTC or many other public transit systems, you pay a flat fare.
-That is, the fare is the same no matter where your starts, where it ends, or what day of the week it is.
-Some cities may have zones with different fares for different zones, and you can buy monthly passes, but roughly speaking a trip is a trip is a trip.
+If you take a trip on the TTC or many other public transit systems, you pay a flat fare. That is, the fare is the same no matter where your starts, where it ends, or what day of the week it is. Some cities may have zones with different fares for different zones, and you can buy monthly passes, but roughly speaking a trip is a trip is a trip.
 
-Taxis have operated differently.
-Instead of a fixed fare, most taxi fares are set by a rate card: a simple formula with a fixed minimum fare, a distance rate and a time rate.
-Still, there is a single formula that applies to pretty much all trips.
-The same goes for drivers: they get paid according to a straightforward formula.
-Roughly speaking, a trip is still a trip is a trip.
+Taxis have operated differently. Instead of a fixed fare, most taxi fares are set by a rate card: a simple formula with a fixed minimum fare, a distance rate and a time rate. Still, there is a single formula that applies to pretty much all trips. The same goes for drivers: they get paid according to a straightforward formula. Roughly speaking, a trip is still a trip is a trip.
 
-Uber also started out with rate card fares, with a simple formula for its own commission, as we saw in [Part I](../2026-uberdata-1/index.qmd).
-A trip was a trip.
-But over the last few years Uber has unbundled the idea of a trip.
-Depending on a myriad of factors, each trip is charged differently, drivers are paid in ways that don't follow the passenger fare, and opaque algorithms with unstated optimization goals adjust each trips finances up and down.
-A trip is no longer a trip.
-A trip one minute is different from a trip two minutes later, or from a trip 100 metres away.
+Uber also started out with rate card fares, with a simple formula for its own commission, as we saw in [Part I](../2026-uberdata-1/index.qmd). A trip was a trip. But over the last few years Uber has unbundled the idea of a trip. Depending on a myriad of factors, each trip is charged differently, drivers are paid in ways that don't follow the passenger fare, and opaque algorithms with unstated optimization goals adjust each trips finances up and down. A trip is no longer a trip. A trip one minute is different from a trip two minutes later, or from a trip 100 metres away.
 
-One goal of this series of essays was to try to understand how Uber has gone about setting passenger fares and driver pay.
-It is still very much a work in progress, and there are many questions I've not been able to answer.
-Still, what I'll do in this and in Part IV is set out some of the steps Uber has taken to unbundle trips as it moves from rate card pricing to algorithmic pricing.
+One goal of this series of essays was to try to understand how Uber has gone about setting passenger fares and driver pay. It is still very much a work in progress, and there are many questions I've not been able to answer. Still, what I'll do in this and in Part IV is set out some of the steps Uber has taken to unbundle trips as it moves from rate card pricing to algorithmic pricing.
 
 Part IV gets into the trip-by-trip algorithmic pricing, but that doesn't make sense without first looking at how Uber has changed its "rate card" formulae over the years, so that's what we cover here.
 
-*(If you are an Uber driver and you would be prepared to get your account history from Uber and share it with me, I'll give you a report to make sense of where the money from your trips has gone.
-Also, your data would make a valuable addition to solving some of the puzzles set out here.
-I'd keep it confidential, although I would give you credit as a project contributor if you want.
-Please email me at info\@tomslee.net.
-)*
+*(If you are an Uber driver and you would be prepared to get your account history from Uber and share it with me, I'll give you a report to make sense of where the money from your trips has gone. Also, your data would make a valuable addition to solving some of the puzzles set out here. I'd keep it confidential, although I would give you credit as a project contributor if you want. Please email me at info\@tomslee.net. )*
 
 # Unbundling the trip (space) {#trip-2016}
 
@@ -102,80 +85,60 @@ A thing I missed was that "the rate card" and "the commission" can themselves be
 
 ## Base commission
 
-Every driver account statement has a line item that is labelled in the Payments file with the category *commission* and the classification *intermediary.commission* (see [Part 1](../2026-uberdata-1/index.qmd)).
-The value is the amount of the fare (without tips, taxes or city fees) that Uber takes as "base commission" or service fee.
-In more recent account statements Uber also reports the percentage, as the *service_fee_local* field in the Trips file.
+Every driver account statement has a line item that is labelled in the Payments file with the category *commission* and the classification *intermediary.commission* (see [Part 1](../2026-uberdata-1/index.qmd)). The value is the amount of the fare (without tips, taxes or city fees) that Uber takes as "base commission" or service fee. In more recent account statements Uber also reports the percentage, as the *service_fee_local* field in the Trips file.
 
-The idea of a percentage commission originates from the early days of Uber, when the passenger fare went to the driver (in a “rate card” formula of base fare + distance + time) or to Uber (through the commission and the booking fee).
-Even with a small set of driver accounts we can get a good idea of how base commission has changed over the years.
+The idea of a percentage commission originates from the early days of Uber, when the passenger fare went to the driver (in a “rate card” formula of base fare + distance + time) or to Uber (through the commission and the booking fee). Even with a small set of driver accounts we can get a good idea of how base commission has changed over the years.
 
-@fig-base-commission shows that Uber’s commission has varied with time and place.
-For many years Toronto drivers experienced a commission of 20%.
-Drivers who joined the platform later experienced a higher commission of 25%.
-In October 2024 Uber introduced “upfront fares for drivers” which decoupled driver pay from the passenger fare, and with this they revised the commission rates, charging different rates for central Toronto, pickups at Pearson airport, and the remainder of the city.
-Since then Uber has periodically changed the base commission rate for each of these geographies[^1].
+@fig-base-commission shows that Uber’s commission has varied with time and place. For many years Toronto drivers experienced a commission of 20%. Drivers who joined the platform later experienced a higher commission of 25%. In October 2024 Uber introduced “upfront fares for drivers” which decoupled driver pay from the passenger fare, and with this they revised the commission rates, charging different rates for central Toronto, pickups at Pearson airport, and the remainder of the city. Since then Uber has periodically changed the base commission rate for each of these geographies[^1].
 
 [^1]: When I first saw this graph I thought "Wow, Uber's commission has increased in big steps", but as we shall see, that was too simple a picture.
 
-(*Complication alert:* as Uber’s payment scheme has got more complicated, the question “percentage of what?” has become relevant.
-For later reference, the commission is calculated based on the passenger fare excluding airport and city fees, tips, taxes and some — but not all — algorithmic trip adjustments.
-I may spell this out in a later post if there is any interest.)
+(*Complication alert:* as Uber’s payment scheme has got more complicated, the question “percentage of what?” has become relevant. For later reference, the commission is calculated based on the passenger fare excluding airport and city fees, tips, taxes and some — but not all — algorithmic trip adjustments. I may spell this out in a later post if there is any interest.)
 
 ![The base commission that Uber charges as a service fee, for Toronto and Ottawa. Each dot is a separate trip.](img/base_commission_lineitem.png){#fig-base-commission}
 
 ## Booking fee
 
-Uber has been inconsistent in its bookkeeping and message regarding the booking fee, which they originally called a “safe rides fee”.
-The previous post showed that in early years, the deduction from the driver was not recorded.
-Then from 2018 through mid-2021 (check) the booking fee was not listed at all on driver accounts.
-Since then it has been recorded more reliably as a payment (from the passenger) and then as an equal deduction (transferring the money to Uber).
-The driver, therefore, does not get any of the booking fee.
+Uber has been inconsistent in its bookkeeping and message regarding the booking fee, which they originally called a “safe rides fee”. The previous post showed that in early years, the deduction from the driver was not recorded. Then from 2018 through mid-2021 (check) the booking fee was not listed at all on driver accounts. Since then it has been recorded more reliably as a payment (from the passenger) and then as an equal deduction (transferring the money to Uber). The driver, therefore, does not get any of the booking fee.
 
-@fig-booking-fee shows how the booking fee has changed over the years.
-From mid-2018 through to early 2023 it was a fixed fee of \$2.75.
-Since then, it has changed from a fixed fee to depending on distance.
+@fig-booking-fee shows how the booking fee has changed over the years. From mid-2018 through to early 2023 it was a fixed fee of \$2.75. Since then, it has changed from a fixed fee to depending on distance.
 
 ![The booking fee, originally called "safe rides fee" charged by Uber over the years. Each dot is a separate trip.](img/booking_fee.png){#fig-booking-fee}
 
-@fig-booking-fee-distance shows in more detail how the booking fee has become a function of distance.
-The name itself is now a misnomer: a “booking fee” suggests a fixed fee for handling a transaction, but now it’s just one more dial on Uber’s pricing algorithm.
+@fig-booking-fee-distance shows in more detail how the booking fee has become a function of distance. The name itself is now a misnomer: a “booking fee” suggests a fixed fee for handling a transaction, but now it’s just one more dial on Uber’s pricing algorithm.
 
 ![The booking fee has become a function of distance, with a maximum and minimum value. Long trips are charged far more than short trips. Each dot is a separate trip.](img/booking_fee_distance.png){#fig-booking-fee-distance}
 
 ## Rate card zones
 
-It's not just the commission rate and booking fee that have been unbundled.
-\@tbl-rate-card shows the different rate cards that have been applied to fares in Toronto since the introduction of upfront fares for drivers in October 2024.
-@fig-rate-cards shows the same information graphically.
+It's not just the commission rate and booking fee that have been unbundled. \@tbl-rate-card shows the different rate cards that have been applied to fares in Toronto since the introduction of upfront fares for drivers in October 2024. @fig-rate-cards shows the same information graphically.
 
 We use "zone" to identify an area with its own rate card, but this is not an Uber term.
 
-Splitting Toronto into zones with their own rate cards was not a one-time event.
-Like other aspects of algorithmic pricing that we will see, Uber has continued to adjust the values, increasing them here, decreasing them there.
+Splitting Toronto into zones with their own rate cards was not a one-time event. Like other aspects of algorithmic pricing that we will see, Uber has continued to adjust the values, increasing them here, decreasing them there.
 
-One big change that Uber made, and promoted publicly as a "rebalancing", was to reduce the per-kilometre rates and increase the per-minute rate, which had the effect of higher prices for short, slow downtown trips and lower prices for longer highway trips (at least, those not caught in Highway 401 or Gardner Express congestion).
-@fig-rate-cards shows the rebalancing and the subsequent tweaks that Uber has made to its scheme.
+One big change that Uber made, and promoted publicly as a "rebalancing", was to reduce the per-kilometre rates and increase the per-minute rate, which had the effect of higher prices for short, slow downtown trips and lower prices for longer highway trips (at least, those not caught in Highway 401 or Gardner Express congestion). @fig-rate-cards shows the rebalancing and the subsequent tweaks that Uber has made to its scheme.
 
 ::: {#tbl-rate-card}
-  | Zone          | From         | To           | Base   | Per km   | Per min   | Commission   |
-  | :------------ | :----------- | :----------- | -----: | -------: | --------: | -----------: |
-  | All Toronto   | 2024-07-01   | 2024-10-07   |   3.17 |     0.81 |      0.18 |        25.0% |
-  |               | 2024-10-08   | 2024-12-08   |   2.96 |     0.48 |      0.39 |        25.2% |
-  |               | 2024-12-09   | 2025-03-20   |   3.04 |     0.49 |      0.39 |        25.8% |
-  | Central       | 2025-03-21   | 2025-03-31   |   3.08 |     0.50 |      0.39 |        26.3% |
-  |               | 2025-04-01   | 2026-02-02   |   2.95 |     0.48 |      0.37 |        23.0% |
-  |               | 2026-02-03   | 2026-02-22   |   2.95 |     0.48 |      0.37 |        21.4% |
-  |               | 2026-02-23   | 2026-05-11   |   2.79 |     0.45 |      0.35 |        17.1% |
-  |               | 2026-05-12   | 2026-06-07   |   2.79 |     0.45 |      0.35 |        15.1% |
-  |               | 2026-06-08   | 2026-09-19   |   2.75 |     0.48 |      0.37 |        16.4% |
-  |               | 2026-09-20   |              |   3.00 |     0.48 |      0.37 |        15.2% |
-  | Outside       | 2025-03-21   | 2025-03-31   |   3.35 |     0.54 |      0.43 |        32.1% |
-  |               | 2025-04-01   | 2026-02-02   |   3.23 |     0.52 |      0.41 |        29.5% |
-  |               | 2026-02-03   | 2026-02-22   |   3.23 |     0.52 |      0.41 |        30.9% |
-  |               | 2026-02-23   |              |   3.05 |     0.49 |      0.39 |        27.1% |
-  | Airport       | 2024-10-31   | 2024-12-09   |   2.96 |     0.48 |      0.39 |        19.1% |
-  | pickup        | 2024-12-10   | 2026-02-24   |   3.04 |     0.49 |      0.39 |        19.1% |
-  |               | 2026-02-25   |              |   2.87 |     0.46 |      0.37 |        14.3% |
+| Zone        | From       | To         | Base | Per km | Per min | Commission |
+|:------------|:-----------|:-----------|-----:|-------:|--------:|-----------:|
+| All Toronto | 2024-07-01 | 2024-10-07 | 3.17 |   0.81 |    0.18 |      25.0% |
+|             | 2024-10-08 | 2024-12-08 | 2.96 |   0.48 |    0.39 |      25.2% |
+|             | 2024-12-09 | 2025-03-20 | 3.04 |   0.49 |    0.39 |      25.8% |
+| Central     | 2025-03-21 | 2025-03-31 | 3.08 |   0.50 |    0.39 |      26.3% |
+|             | 2025-04-01 | 2026-02-02 | 2.95 |   0.48 |    0.37 |      23.0% |
+|             | 2026-02-03 | 2026-02-22 | 2.95 |   0.48 |    0.37 |      21.4% |
+|             | 2026-02-23 | 2026-05-11 | 2.79 |   0.45 |    0.35 |      17.1% |
+|             | 2026-05-12 | 2026-06-07 | 2.79 |   0.45 |    0.35 |      15.1% |
+|             | 2026-06-08 | 2026-09-19 | 2.75 |   0.48 |    0.37 |      16.4% |
+|             | 2026-09-20 |            | 3.00 |   0.48 |    0.37 |      15.2% |
+| Outside     | 2025-03-21 | 2025-03-31 | 3.35 |   0.54 |    0.43 |      32.1% |
+|             | 2025-04-01 | 2026-02-02 | 3.23 |   0.52 |    0.41 |      29.5% |
+|             | 2026-02-03 | 2026-02-22 | 3.23 |   0.52 |    0.41 |      30.9% |
+|             | 2026-02-23 |            | 3.05 |   0.49 |    0.39 |      27.1% |
+| Airport     | 2024-10-31 | 2024-12-09 | 2.96 |   0.48 |    0.39 |      19.1% |
+| pickup      | 2024-12-10 | 2026-02-24 | 3.04 |   0.49 |    0.39 |      19.1% |
+|             | 2026-02-25 |            | 2.87 |   0.46 |    0.37 |      14.3% |
 
 The components of the rate card fare and Uber's base commission observed in a small sample of Toronto driver trips.
 :::
@@ -184,34 +147,24 @@ The components of the rate card fare and Uber's base commission observed in a sm
 
 ## Tracing the boundary
 
-Using the location records for the most recent 30 days included with driver account statements (mentioned briefly in [Part 1](../2026-uberdata-1/index.qmd)) we can trace out an approximate boundary between the Central and Outside zones.
-@fig-zone-boundary is our best guess: the central zone is roughly the old City of Toronto and the old City of York south of about Eglinton Avenue, from about Jane Street in the west to Victoria Park Avenue in the east, and south to the lake.
+Using the location records for the most recent 30 days included with driver account statements (mentioned briefly in [Part 1](../2026-uberdata-1/index.qmd)) we can trace out an approximate boundary between the Central and Outside zones. @fig-zone-boundary is our best guess: the central zone is roughly the old City of Toronto and the old City of York south of about Eglinton Avenue, from about Jane Street in the west to Victoria Park Avenue in the east, and south to the lake.
 
 ![The approximate boundary where rate cards differ. Here we call them the "central zone" and an "outside zone".](img/zone_boundary.png){#fig-zone-boundary fig-alt="The approximate boundary where rate cards differ. Here we call them the \"central zone\" and an \"outside zone\"."}
 
 # Unbundling the trip (time)
 
-While the base, duration, distance, and commission rate are kept constant across the time of day and day of week, Uber has added a time-of-week schedule on top of these elements to its fare for each zone.
-We use "rate card fare" or "meter fare" to imply the base, duration, and distance components, and "standard fare" to identify the meter fare plus the time-of-week schedule.
+While the base, duration, distance, and commission rate are kept constant across the time of day and day of week, Uber has added a time-of-week schedule on top of these elements to its fare for each zone. We use "rate card fare" or "meter fare" to imply the base, duration, and distance components, and "standard fare" to identify the meter fare plus the time-of-week schedule.
 
-Some trips include a line item with classification *transport.fare.csp_adjustment* (Phase 1) or *transport.fare.csp_lever* (Phase 2).
-(I don't know what "csp" stands for, any ideas?).
+Some trips include a line item with classification *transport.fare.csp_adjustment* (Phase 1) or *transport.fare.csp_lever* (Phase 2). (I don't know what "csp" stands for, any ideas?).
 
-@fig-csp-adjustment shows the time-of-week schedule for the central and outside zones.
-Uber treats airport trips separately and they don't have a time-of-week adjustment made.
-It shows that, within a particular window, the adjustment is the same for almost all trips (a few dots not on the lines being outliers), so this is not a trip-by-trip algorithmic adjustment, it's an across the board change to the fare applied to all trips that start in a given zone within a time window..
+@fig-csp-adjustment shows the time-of-week schedule for the central and outside zones. Uber treats airport trips separately and they don't have a time-of-week adjustment made. It shows that, within a particular window, the adjustment is the same for almost all trips (a few dots not on the lines being outliers), so this is not a trip-by-trip algorithmic adjustment, it's an across the board change to the fare applied to all trips that start in a given zone within a time window..
 
-The time-of-week adjustment has values that are a whole percent of the (pre-tax) rate card fare.
-During 2025 there was a fare amount (sorry) of experimentation, but since March 2026 it had settled down to the pattern shown in @fig-csp-adjustment: either a weekday schedule or a weekend schedule (with the Thursday and Friday schedule differing from the Monday to Wednesday only in the evening), with the city centre having a separate set of values to the remainder of the city.
+The time-of-week adjustment has values that are a whole percent of the (pre-tax) rate card fare. During 2025 there was a fare amount (sorry) of experimentation, but since March 2026 it had settled down to the pattern shown in @fig-csp-adjustment: either a weekday schedule or a weekend schedule (with the Thursday and Friday schedule differing from the Monday to Wednesday only in the evening), with the city centre having a separate set of values to the remainder of the city.
 
-Many of the time-of-week adjustments are deductions, with the main difference being overnight on weekends.
-Does this mean Uber is being somehow generous to customers?
-No, it's only a deduction relative to some rate card that it is also adjusting.
-But at the same time it is a reminder not to assume all algorithmic adjustments are price increases.
+Many of the time-of-week adjustments are deductions, with the main difference being overnight on weekends. Does this mean Uber is being somehow generous to customers? No, it's only a deduction relative to some rate card that it is also adjusting. But at the same time it is a reminder not to assume all algorithmic adjustments are price increases.
 
 ![Variation in the *transport.fare.csp_adjustment* line item (shared lever) with day of the week, hour of the day, and zone (central Toronto or outside the centre). Airport trips and reserved trips do not show time-of-week schedule adjustments. Each dot is a separate trip.](img/csp_adjustment.png){#fig-csp-adjustment}
 
 # What's Next?
 
-By itself, this unbundling of the rate card gives us an incomplete picture.
-It seems necessary to go through these steps as an important part of the picture, but we postpone any real discussion until Part IV, which looks at Uber's experimentation with trip-by-trip algorithmic fares.
+By itself, this unbundling of the rate card gives us an incomplete picture. It seems necessary to go through these steps as an important part of the picture, but we postpone any real discussion until Part IV, which looks at Uber's experimentation with trip-by-trip algorithmic fares.

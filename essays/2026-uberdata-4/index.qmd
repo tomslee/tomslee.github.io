@@ -1,5 +1,5 @@
 ---
-title: Algorithmic Adjustments in Uber Driver Account Statements
+title: "Uber's Algorithms Part IV: How Uber Charges Different Prices for the Same Trip"
 author:
   - Tom Slee
   - Earla Phillips
@@ -13,7 +13,7 @@ abstract: |
     The conclusion is that Uber is pursuing money both by increasing fares where it can and by offering discounts where it might be needed to get a trip to take place.
 description: |
     Part IV of IV: Finally, this series gets to trip-by-trip algorithmic pricing.
-image: header.jpg
+image: ./img/header.png
 lightbox: true
 toc: true
 toc-title: Contents
@@ -81,7 +81,8 @@ A few years ago, there was taxi-like "rate card" across Toronto, with a base far
 Uber took a booking fee and a fixed percentage of the fare as "commission", and the rest, after HST and city fees, went to the driver.
 
 No longer.
-Now there is a [separate rate card](/posts/2025-uberdata-3/index/qmd "When a Trip Became Not Just a Trip") (including a distinct commission rate) for two zones: downtown Toronto and the rest of the city.
+
+Now there is a [separate rate card](../2026-uberdata-3/index.qmd) (including a distinct commission rate) for two zones: downtown Toronto and the rest of the city.
 Trips to the airport have their own rate card.
 And on top of that there is a scheduled fare adjustment that changes fares depending on the time of day and the day of the week, which is different for each zone.
 The booking fee, which used to be fixed, is now more for longer trips.
@@ -118,7 +119,7 @@ It's not just the rate card and time-of-week amounts that have changed.
 @fig-price-scatter-facet shows how algorithmic pricing has affected the variability in the money Uber makes for each trip.
 It's a complicated diagram, so let's walk through it.
 
-![The move of Uber's share of each trip away from a predictable amount, to a trip-by-trip algorithmically determined amount. Each dot is a separate trip.](img/price_scatter_facet.png){#fig-price-scatter-facet alt="The move of Uber's share of each trip away from a predictable amount, to a trip-by-trip algorithmically determined amount"}
+![The move of Uber's share of each trip away from a predictable amount, to a trip-by-trip algorithmically determined amount](img/price_scatter_facet.png){#fig-price-scatter-facet}
 
 Start with 2015 the plot at top left.
 Every green dot represents a trip, with the net fare (without taxes and fees) on the x axis and Uber's revenue on the y axis.
@@ -215,9 +216,8 @@ In earlier account statement is appears differently, but the model is the same.
 The driver lever looks, on the surface, like a scheduled adjustment, similar to the time-of-week fare adjustment in the previous post.
 However, this is misleading.
 Since early 2026 Uber has set a "floor" for earnings at 85% of the share the driver would get under the simple rate-card (that is, the fare based on base + distance + duration, but without the time-of-week fair adjustment)
-$$
-  E \ge 0.85M(1-r_
-$$ {#eq-floor}
+
+E >= 0.85M(1 - r)
 
 where M is the meter or rate-card fare, and r is Uber's commission rate.
 (During 2025 there was no such floor, and low-paying trips led to visible complaints by drivers.
