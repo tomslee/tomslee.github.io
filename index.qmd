@@ -3,6 +3,10 @@
 listing:
   contents:
     - essays
+    - "!essays/2026-uberdata-1/index.qmd"
+    - "!essays/2026-uberdata-2/index.qmd"
+    - "!essays/2026-uberdata-3/index.qmd"
+    - "!essays/2026-uberdata-4/index.qmd"
     - uncertainties/qcintro/**
     - uncertainties/ridehail-simulation/**
     - posts
