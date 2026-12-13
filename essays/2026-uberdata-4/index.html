@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Tom Slee">
+<meta name="author" content="Earla Phillips">
+<meta name="dcterms.date" content="2026-12-13">
+<meta name="description" content="Part 4 of 4: Finally, this series gets to trip-by-trip algorithmic pricing.">
+
+<title>Uber’s Algorithms Part 4: How Uber Charges Different Prices for the Same Trip – Tom Slee</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../logo.png" rel="icon" type="image/png">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-35ec73b779c18004cd8ed79c7312c640.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script async="" src="https://hypothes.is/embed.js"></script>
+<script>
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    document.body.classList.add('hypothesis-enabled');
+  });
+</script>
+<style>
+
+      .quarto-title-block .quarto-title-banner {
+        background: DarkCyan;
+      }
+</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+<meta property="og:title" content="Uber’s Algorithms Part 4: How Uber Charges Different Prices for the Same Trip – Tom Slee">
+<meta property="og:description" content="Part 4 of 4: Finally, this series gets to trip-by-trip algorithmic pricing.">
+<meta property="og:image" content="https://tomslee.net/essays/2026-uberdata-4/img/header.png">
+<meta property="og:site_name" content="Tom Slee">
+</head>
+
+<body class="floating nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Tom Slee</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <span class="nav-link">
+<span class="menu-text">Writing</span>
+    </span>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text"></span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-">    
+        <li>
+    <a class="dropdown-item" href="../../essays.html">
+ <span class="dropdown-text">Essays</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../uncertainties.html">
+ <span class="dropdown-text">Uncertainties</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../blog.html">
+ <span class="dropdown-text">Whimsley (blog archive)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-ridehail" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Ridehail</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-ridehail">    
+        <li>
+    <a class="dropdown-item" href="../../ridehail/">
+ <span class="dropdown-text">Ridehail Lab</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../ridehail-toronto/">
+ <span class="dropdown-text">Ridehail Charts</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/tomslee"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="../../index.xml"> <i class="bi bi-rss" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default toc-left page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">Uber’s Algorithms Part 4: How Uber Charges Different Prices for the Same Trip</h1>
+                  <div>
+        <div class="description">
+          <p>Part 4 of 4: Finally, this series gets to trip-by-trip algorithmic pricing.</p>
+        </div>
+      </div>
+                          <div class="quarto-categories">
+                <div class="quarto-category">Uber Data</div>
+              </div>
+                  </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      <div>
+      <div class="quarto-title-meta-heading">Authors</div>
+      <div class="quarto-title-meta-contents">
+               <p>Tom Slee </p>
+               <p>Earla Phillips </p>
+            </div>
+    </div>
+      
+      <div>
+      <div class="quarto-title-meta-heading">Published</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">December 13, 2026</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  <div>
+    <div class="abstract">
+      <div class="block-title">Summary</div>
+      <p>Driver accounts show that Uber charges fares for essentially identical trips that vary by up to 40%, and that driver earnings vary over a similar range but with a different pattern. The conclusion is that Uber is pursuing money both by increasing fares where it can and by offering discounts where it might be needed to get a trip to take place.</p>
+    </div>
+  </div>
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Contents</h2>
+   
+  <ul>
+  <li><a href="#different-fares-for-very-similar-trips" id="toc-different-fares-for-very-similar-trips" class="nav-link active" data-scroll-target="#different-fares-for-very-similar-trips"><span class="header-section-number">1</span> Different fares for very similar trips</a></li>
+  <li><a href="#algorithmic-adjustments" id="toc-algorithmic-adjustments" class="nav-link" data-scroll-target="#algorithmic-adjustments"><span class="header-section-number">2</span> Algorithmic adjustments</a></li>
+  <li><a href="#the-rider-lever" id="toc-the-rider-lever" class="nav-link" data-scroll-target="#the-rider-lever"><span class="header-section-number">3</span> The rider lever</a>
+  <ul class="collapse">
+  <li><a href="#the-capitol-forum-report" id="toc-the-capitol-forum-report" class="nav-link" data-scroll-target="#the-capitol-forum-report"><span class="header-section-number">3.1</span> The Capitol Forum report</a></li>
+  </ul></li>
+  <li><a href="#the-driver-lever" id="toc-the-driver-lever" class="nav-link" data-scroll-target="#the-driver-lever"><span class="header-section-number">4</span> The driver lever</a></li>
+  <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion"><span class="header-section-number">5</span> Discussion</a></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="index.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    </div>
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+
+
+
+
+<p><em>(If you are an Uber driver and you would be prepared to get your account history from Uber and share it with me, I’ll give you a report to make sense of where the money from your trips has gone. Also, your data would make a valuable addition to solving some of the puzzles set out here. I’ll keep it confidential, although I would give you credit as a project contributor if you want. Please email me at info@tomslee.net. )</em></p>
+<section id="different-fares-for-very-similar-trips" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Different fares for very similar trips</h1>
+<p>On a weekday night last spring, the fare for one 1.4 km trip in Toronto was $4.90[^1] while an almost identical trip fifteen minutes later cost $7.24. The erratic pricing is not limited to the rider: the driver earned $3.29 for the first trip and got paid $5.01 for the second, while Uber took $0.61 in the first trip and $2.23 in the second.</p>
+<p>Or consider two trips with the same start and end point (within 149m), and with a similar fare ($6.49 v s $6.99). This looks fairly consistent, but the driver was paid $5.24 for the first trip and only $3.88 for the second.</p>
+<p>So what’s going on? <a href="../2026-uberdata-3/">Part 3</a> of this series showed that Uber has unbundled its rate card, and now uses different “rate cards” for broad zones within the city of Toronto, and that it sets a “standard fare” that depends on the time of day and the day of the week.</p>
+<p>But the unbundling of the rate card is not the main reason behind the differences in the pairs of trips above. Those trips are each in the same part of town and the same time of day, and the differences in distance and duration are small. Instead, the major portion of these variations comes from two additional “levers” (Uber’s term) that the company uses to adjust passenger fares and driver earnings up and down independently.</p>
+<p>And it’s not just a few trips that are affected. The table below shows that groups of similar trips have big ranges for the fare, the driver earning, and Uber’s share. In the table, Group 1 trips are downtown trips (1 to 4 km, 5 to 10 minutes, weekday afternoons), Group 2 represents 3-6 km trips outside downtown, on a weekday morning, and Group 3 holds trips that are 7-10 km and 10-15 minutes, outside downtown on a weekday morning.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 26%">
+<col style="width: 24%">
+<col style="width: 24%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Trip</th>
+<th>Rider pays</th>
+<th>Driver earns</th>
+<th>Uber’s share</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Group 1</td>
+<td>$6.89 ($5.71–$7.96)</td>
+<td>$4.69 ($3.81–$5.68)</td>
+<td>34% (17% to 41%)</td>
+</tr>
+<tr class="even">
+<td>Group 2</td>
+<td>$10.62 ($8.09–$18.24)</td>
+<td>$7.05 ($5.45–$10.42)</td>
+<td>30% (17% to 48%)</td>
+</tr>
+<tr class="odd">
+<td>Group 3</td>
+<td>$11.73 ($9.92–$14.92)</td>
+<td>$7.71 ($7.02–$10.13)</td>
+<td>30% (17% to 49%)</td>
+</tr>
+</tbody>
+</table>
+<p>The trips are not identical, but are similar enough that the per-kilometre and per-minute amounts don’t explain the difference. The range of the fare (over 99% for Group 2), of driver earnings, and of Uber’s share of the fare are very wide.</p>
+<p>Whether you are a driver or a passenger, an Uber trip is now like booking a hotel online. Uber has built an opaque and baroque system, with the ability to tweak fares, driver earnings, and their own share of the money, at several levels of granularity. This report delves into the details.</p>
+</section>
+<section id="algorithmic-adjustments" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Algorithmic adjustments</h1>
+<p><a href="#fig-price-scatter-facet" class="quarto-xref">Figure&nbsp;1</a> shows how algorithmic pricing has affected the variability in the money Uber makes for each trip. It’s a complicated diagram, so let’s walk through it.</p>
+<div id="fig-price-scatter-facet" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-price-scatter-facet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="img/price_scatter_facet.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: The move of Uber’s share of each trip away from a predictable amount, to a trip-by-trip algorithmically determined amount"><img src="img/price_scatter_facet.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-price-scatter-facet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The move of Uber’s share of each trip away from a predictable amount, to a trip-by-trip algorithmically determined amount
+</figcaption>
+</figure>
+</div>
+<p>Start with 2015 the plot at top left. Every green dot represents a trip, with the net fare (without taxes and fees) on the x axis and Uber’s revenue on the y axis. A single “rate card” model should give a straight line that hits the y axis at the fixed booking fee (about $2.50), and then increases as Uber takes a regular fraction of each dollar that the passenger pays. And that’s pretty much what we see. It might not be obvious, but a dotted black line is drawn to show the calculated rate card, and the dots all cluster very close to the line.</p>
+<p>In 2016 the dots form two parallel lines, and this represents the first half of the year (at one booking fee) and the second half of the year at an increased booking fee. This new rate card remains in effect for almost all trips through to 2022.</p>
+<p>Most of the 2015 to 2022 trips come from a single long-time driver. New drivers in the sample start in 2022, and Uber takes a bigger commission from these new drivers, leading to the faint steeper line.</p>
+<p>In 2023 most of the trips are carried out by these new drivers, and the steeper line is more pronounced.</p>
+<p>Towards the end of 2024 the upfront fare for drivers is introduced, and all of a sudden there are many dots that appear above and below the rate card line. This scatter becomes broader in 2025 and 2026. Uber takes more than the rate card from some trips, and less than the rate card from others.</p>
+<p>Uber’s take rate, which is the average line through these points, has not changed much between 2023 and 2026, as we saw in <a href="../2026-uberdata-2/">Part 2</a>, but that doesn’t mean nothing happened.</p>
+<p>If the unbundled “standard fare” was the whole story for the fare, then we would expect to see a set of lines in recent years, corresponding to different zones and times of the week. There’s nothing obvious here, and that’s because the standard fare is not the complete story. There are trip-specific factors that also play a role in what the rider pays and what the driver (and Uber) takes, and these are the subject of the next post.</p>
+<p>What seems to be happening here is that there are some trips where Uber was leaving money on the table: where the driver would take the request for less, or the passenger would be prepared to pay more, and Uber was just charging the rate card. With algorithmic pricing of individual trips, Uber can increase the fare it charges the passenger or cut the payment it makes to the driver and both will still take the trip. Uber is probing the passenger and driver “willingness to pay” (WTP) amount for each trip.</p>
+<p>There are other trips for which Uber is taking less than the rate card amount. These are trips that passengers may walk away from as “not worth the price” if it were offered at the usual rate card fare, or which drivers may decide are not worth taking. For Uber, any trip that brings in money is better than no trip, so the algorithm spots conditions where this may be the case and provides incentives for drivers or passengers to make it worth their while.</p>
+<p>Both increases and decreases to Uber’s take benefit the company: Uber aims to take all of what economists call the “consumer surplus”. An ideal trip for Uber is one where passengers pay just as much as they are willing to pay, and drivers take just as little as they are willing to put up with.</p>
+<p>There does not seem to be enough information in driver account histories to unpick all the factors that go into Uber’s pricing algorithm, but this essay at least shows the line items that Uber uses to fine tune its pricing.</p>
+<p>Uber uses what it calls “levers” to change the fare that the passenger pays, the amount the driver earns, and hence to the amount that Uber takes from each trip. Each of these levers is applied after the standard fare is calculated and Uber’s regular commission is deducted:</p>
+<ul>
+<li><em>Passenger Lever:</em> This lever adjusts the fare the passenger pays. It it’s an increase, that amount is passed straight through to Uber; if it’s a decrease then Uber’s take is reduced by that amount. Either way, it appears as a pair of line items in the driver’s account statement, one positive (the payment from the passenger), and one negative (Uber’s deduction), to it has no overall effect on the driver’s earnings (although it does affect the share of the fare that goes to the driver). Since July 2026 this lever mostly appears in driver account statements with classification <em>rsp_lever</em>. The Capitol Forum recently released a valuable study <a href="https://thecapitolforum.com/uber-inside-companys-approach-to-estimating-rider-driver-price-sensitivity/"><em>Uber: Inside Company’s Approach to Estimating Rider, Driver Price Sensitivity</em></a>which discusses a concept Uber uses called Rider Session Pricing, and <em>rsp_lever</em> seems to correspond to that. Much more about the Capitol Forum report below.</li>
+<li><em>Driver Lever:</em> This is an adjustment to the sharing between Uber and the driver. It appears either as an additional surcharge paid to Uber by the driver or an incentive that Uber pays to the driver. It does not affect the fare the passenger pays. Since July 2026 this has appeared as a line item <em>transport.fare.dop</em>. The Capitol Forum report mentions an internal concept called Driver Offer Pricing and presumably this is what <em>dop</em> stands for.</li>
+</ul>
+<p>These additional adjustments are not always fare increases or additional deductions from the driver: they can go either way. Algorithmic pricing is often associated with a nudge to higher prices, but Uber is more focused on capturing the available consumer surplus: taking money when possible, but making a trip work at a lower take if that is what it takes. The company is probing the “willingness to pay” (WTP) of passengers, and the “willingness to work” or “reservation wage” of the drivers.</p>
+<p>The presence of line items is only one part of the puzzle of course: we also want to know how Uber decides what values to place on each trip. So far I only have a frustratingly partial answer to this: some broad patterns, but no individual trip characteristics, so this post is mainly descriptive. If you have ideas for how Uber is using these levers, do let me know.</p>
+<p>The accounting for these levers has come in two phases: the line items before and after July 1, 2026 are different, so the story is a bit confusing. We will call these “Phase 1” and “Phase 2”.</p>
+</section>
+<section id="the-rider-lever" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> The rider lever</h1>
+<p>The rider lever changes the rider’s fare without changing the driver’s earnings. When this lever raises the fare, Uber keeps the extra, when the lever decreases the fare, Uber makes up the difference out of its take.</p>
+<p>Technical details: in Phase 1 accounting, the change in the rider fare appears as a line item <em>transport.fare.ufp_adj.</em> There is a matching item that handles Uber’s side of the lever: <em>ufp_service_adj</em> (an increase in service fee) or <em>ufp_incentive</em> (a refund to the driver); in Phase 2, it is <em>rsp_lever</em> and occasionally <em>rider_px_lever</em> (the direction of the lever, from Uber to the rider or from the rider to Uber, has to be deduced from the HST calculation).</p>
+<p><a href="#fig-ufp-adj" class="quarto-xref">Figure&nbsp;2</a> shows how this lever has changed over time. It applies to almost every trip and is usually a fixed positive or negative percentage of the fare (including the shared lever) and since July 2026 it has increased to be often 25% of the fare.</p>
+<p>As with the driver lever, I have not been able to find a rule that determines which trip gets a fare increase and which trip gets a fare cut, except that airport trips almost always see a fare increase. Since July 2026, three quarters of fares that start in central Toronto are usually raised, and only a third of trips outside the centre see an increase, but that’s as far as I’ve been able to go.</p>
+<p>Although the rider lever does not affect the amount of the driver’s earnings, it does affect the driver’s <em>share</em> of the overall fare. For a trip with a positive rider lever, the driver is seeing a smaller share of the overall fare than would otherwise be the case. This might be one reason why drivers are so often disappointed in the earnings they take from airport fares.</p>
+<div id="fig-ufp-adj" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The passenger lever component of the fare. Since 2July 2026 most fares see a fare increase or decrease of 25% that passes between the passenger and Uber. The pattern behind the increase or decrease are not entirely clear.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ufp-adj-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="img/ufp_adj.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: The rider lever component of the fare. Since 2 July 2026 most fares see a fare increase or decrease of 20% that passes between the rider and Uber. The pattern behind the increase or decrease are not entirely clear."><img src="img/ufp_adj.png" class="img-fluid figure-img" alt="The passenger lever component of the fare. Since 2July 2026 most fares see a fare increase or decrease of 25% that passes between the passenger and Uber. The pattern behind the increase or decrease are not entirely clear."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ufp-adj-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: The rider lever component of the fare. Since 2 July 2026 most fares see a fare increase or decrease of 20% that passes between the rider and Uber. The pattern behind the increase or decrease are not entirely clear.
+</figcaption>
+</figure>
+</div>
+<p>Most trips see the <em>rsp_lever</em> line item: a 20% increase or decrease in the fare. About one in twelve trips don’t have that line item: instead they have a line item called rider_px_lever, with a wider range of possible values. Uber seems to be continuing to experiment with different schemes: testing out the willingness to pay of riders. Basically, every rider is a guinea pig.</p>
+<section id="the-capitol-forum-report" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="the-capitol-forum-report"><span class="header-section-number">3.1</span> The Capitol Forum report</h2>
+<p>In the Capitol Forum’s recent <a href="https://thecapitolforum.com/uber-inside-companys-approach-to-estimating-rider-driver-price-sensitivity/">report on Uber’s algorithms</a>, based on internal documents but without driver accounts, a source describes these increases and decreases as “wiggles” and says they “normally don’t raise or lower RSPs or DOPs by more than 10%, and they’re applied to a small subset of all trips”. The RSP lever here is applied to almost all trips and increases or decreases the fare by more than 20%. There is clearly a need for reconciliation between these numbers.</p>
+<p>An Uber spokesperson told the Capitol Forum that “the company conducts price-varying experiments but stressed that those experiments are not based on personalized data”. If personalized data means “personally identifiable information” (name, history) then we have nothing to confirm or refute the idea that personalized data is used. Personal data is not needed to test out driver price elasticity, but A/B testing with real riders and real trips, and no way for the rider to know they are being tested, can do much of the work the company wants.</p>
+</section>
+</section>
+<section id="the-driver-lever" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> The driver lever</h1>
+<p><a href="#fig-dop" class="quarto-xref">Figure&nbsp;3</a> shows the variation in the driver lever since July 2026, which appears in the line item <em>transport.fare.dop</em>. In earlier account statement is appears differently, but the model is the same.</p>
+<p>The driver lever looks, on the surface, like a scheduled adjustment, similar to the time-of-week fare adjustment in the previous post. However, this is misleading. Since early 2026 Uber has set a “floor” for earnings at 85% of the share the driver would get under the simple rate-card (that is, the fare based on base + distance + duration, but without the time-of-week fair adjustment). We can write this as</p>
+<p><span class="math display">\[
+  E \ge 0.85M(1 - r)
+\]</span></p>
+<p>where <span class="math inline">\(E\)</span> is driver earnings, <span class="math inline">\(M\)</span> is the meter or rate-card fare, and <span class="math inline">\(r\)</span> is Uber’s commission rate.</p>
+<p>(During 2025 there was no such floor, and low-paying trips led to visible complaints by drivers. It may be that the media stories and driver reaction to very low-paying trips drove the introduction of this floor.)</p>
+<p>For those times of the week where the time-of-week adjustment lowers the fare a lot, this rule means that Uber will not deduct any further pay from the driver, and the driver lever is set to a minimum of zero. During weekend evenings, when the time-of-week adjustment increases the fare, the driver lever takes away the additional earnings that the driver would otherwise make from this expensive trip.</p>
+<p>About half of all the trips in the sample have a driver lever set such that the driver pay is exactly 85% of the rate-card earnings, and these appear as horizontal bands of trips in <a href="#fig-dop" class="quarto-xref">Figure&nbsp;3</a>. The scattered points above the horizontal bands are set for reasons other than the floor.</p>
+<div id="fig-dop" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dop-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="img/dop.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Daily variation in transport.fare.dop driver lever. Each dot is a separate trip."><img src="img/dop.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dop-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Daily variation in <em>transport.fare.dop</em> driver lever. Each dot is a separate trip.
+</figcaption>
+</figure>
+</div>
+<p>While we have been unable to identify all the factors that Uber uses to set the driver lever, one that does play a role is the distance to the pickup. Uber pays the driver more if the pickup is a long way away than if it is nearby. The extra pay for long pickups is applied in the driver lever: the <em>transport.fare.dop</em> line item after July 2026, and <em>the marketplace_adjustment_incentive</em> / <em>marketplace_adjustment_service_fee</em> pair in the earlier phase. It seems that since July 2026, the driver earns an extra 9.5c per minute up to five minutes away, and 12c per minute beyond that, so just over a dollar for a ten-minute pickup distance.</p>
+<p>Overall, the driver lever lowers the driver earnings for most trips, but there is a spread of about 30% (5th to 95th percentile), so about the same range as the rider but with a different distribution.</p>
+</section>
+<section id="discussion" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Discussion</h1>
+<p>The separate levers have decoupled the driver pay from the rider’s fare. <a href="#fig-passenger-driver" class="quarto-xref">Figure&nbsp;4</a> shows how, before the introduction of algorithmic upfront pay, drivers basically earned more as riders paid more. In the second generation of algorithmic pay, this relationship has been broken. The correlation between driver earnings and rider fare, trip by trip within the groups, has fallen from 0.98 to 0.59.</p>
+<div id="fig-passenger-driver" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-passenger-driver-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="img/rider_vs_driver.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: The relationship between driver earnings and passenger fare, compared to the median of the group, before and after the introduction of upfront fares for drivers."><img src="img/rider_vs_driver.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-passenger-driver-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: The relationship between driver earnings and passenger fare, compared to the median of the group, before and after the introduction of upfront fares for drivers.
+</figcaption>
+</figure>
+</div>
+<p>The introduction of zones and scheduled time-of-week adjustments unbundled the idea of a “trip”, so that a trip at one time and place is treated differently from those in other times and places. There is still an element of standard pricing remaining in those components: if a driver or rider had access to the analysis here they could make a good guess as to the fare (or earnings) for a trip, given the time of day, day of week, starting point, and distance.</p>
+<p>The driver and passenger have no way of knowing what this aspect of the fare (or earnings) will be, and unlike surge pricing, for example, the variation is not exposed to them: there is simply an “upfront” offer. We can see that this means that many fares may differ by 40% (+/-20%) because of the rider lever, that the driver’s earnings may differ by 30% in the same or opposite directions.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/tomslee\.net");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>2023 – 2026, Tom Slee</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+</body></html>

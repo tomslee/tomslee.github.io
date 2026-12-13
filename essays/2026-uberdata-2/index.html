@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Tom Slee">
+<meta name="author" content="Earla Phillips">
+<meta name="dcterms.date" content="2026-12-13">
+<meta name="description" content="Part 2 of 4: a first look at average fares, driver earnings, and Uber’s share, for trips in Toronto.">
+
+<title>Uber’s Algorithms Part 2: Where The Money Goes, On Average – Tom Slee</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../logo.png" rel="icon" type="image/png">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-35ec73b779c18004cd8ed79c7312c640.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script async="" src="https://hypothes.is/embed.js"></script>
+<script>
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    document.body.classList.add('hypothesis-enabled');
+  });
+</script>
+<style>
+
+      .quarto-title-block .quarto-title-banner {
+        background: DarkCyan;
+      }
+</style>
+
+
+<link rel="stylesheet" href="../../styles.css">
+<meta property="og:title" content="Uber’s Algorithms Part 2: Where The Money Goes, On Average – Tom Slee">
+<meta property="og:description" content="Part 2 of 4: a first look at average fares, driver earnings, and Uber’s share, for trips in Toronto.">
+<meta property="og:image" content="https://tomslee.net/essays/2026-uberdata-2/img/header.png">
+<meta property="og:site_name" content="Tom Slee">
+<meta property="og:image:height" content="390">
+<meta property="og:image:width" content="315">
+</head>
+
+<body class="floating nav-fixed slimcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Tom Slee</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <span class="nav-link">
+<span class="menu-text">Writing</span>
+    </span>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text"></span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-">    
+        <li>
+    <a class="dropdown-item" href="../../essays.html">
+ <span class="dropdown-text">Essays</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../uncertainties.html">
+ <span class="dropdown-text">Uncertainties</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../blog.html">
+ <span class="dropdown-text">Whimsley (blog archive)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-ridehail" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Ridehail</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-ridehail">    
+        <li>
+    <a class="dropdown-item" href="../../ridehail/">
+ <span class="dropdown-text">Ridehail Lab</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../ridehail-toronto/">
+ <span class="dropdown-text">Ridehail Charts</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/tomslee"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="../../index.xml"> <i class="bi bi-rss" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default toc-left page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">Uber’s Algorithms Part 2: Where The Money Goes, On Average</h1>
+                  <div>
+        <div class="description">
+          <p>Part 2 of 4: a first look at average fares, driver earnings, and Uber’s share, for trips in Toronto.</p>
+        </div>
+      </div>
+                          <div class="quarto-categories">
+                <div class="quarto-category">Uber Data</div>
+              </div>
+                  </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      <div>
+      <div class="quarto-title-meta-heading">Authors</div>
+      <div class="quarto-title-meta-contents">
+               <p>Tom Slee </p>
+               <p>Earla Phillips </p>
+            </div>
+    </div>
+      
+      <div>
+      <div class="quarto-title-meta-heading">Published</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">December 13, 2026</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  <div>
+    <div class="abstract">
+      <div class="block-title">Summary</div>
+      <p>An analysis of Ontario Uber driver account histories which shows that…</p>
+      <ul>
+      <li>Adjusting for inflation, average fares for Uber trips have come down from over $2/km until mid-2021 to about $1.50 per kilometre now, before HST and taxes. See <a href="#fig-rider-per-km" class="quarto-xref">Figure&nbsp;3</a>.</li>
+      <li>By reducing the fares, Uber leaves less money to share between itself and the driver. Driver earnings per trip have fallen by about 15% in recent years. (Driver earnings also depend on how much of each hour is spent without a trip. That is beyond the scope of this essay, but see <a href="https://tomslee.net/ridehail-toronto/to_driver.html#fig-summary-utilization">this chart</a> created from the City of Toronto Open Data ).</li>
+      <li>In Toronto, Uber’s <em>average</em> share has not changed much as a fraction of the overall fare during the last five years.</li>
+      </ul>
+      <p>It’s not just the average that matters, however. Parts 3 and 4 of this series investigate how fares and earnings have become increasingly unpredictable.</p>
+    </div>
+  </div>
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Contents</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">1</span> Introduction</a></li>
+  <li><a href="#fares" id="toc-fares" class="nav-link" data-scroll-target="#fares"><span class="header-section-number">2</span> Fares</a></li>
+  <li><a href="#driver-earnings-per-trip" id="toc-driver-earnings-per-trip" class="nav-link" data-scroll-target="#driver-earnings-per-trip"><span class="header-section-number">3</span> Driver earnings per trip</a></li>
+  <li><a href="#ubers-share" id="toc-ubers-share" class="nav-link" data-scroll-target="#ubers-share"><span class="header-section-number">4</span> Uber’s share</a></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="index.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    </div>
+<!-- main -->
+<main class="content quarto-banner-title-block page-columns page-full" id="quarto-document-content">
+
+
+
+
+
+<section id="introduction" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Introduction</h1>
+<p>The previous essay looked at individual trips in the account statements that drivers can request from Uber. Thanks to the generosity of six drivers, I have had access to a data set of over 60,000 trips, from 2016 through to October 2026. It’s not enough for a “statistical sample” but there’s a lot to be learned.</p>
+<p>This essay looks at averages. How have fares changed? How have driver earnings changed? And one of the perennial topics in ridehail systems: how much does Uber (and others, but let’s face it mainly Uber) take from each fare?</p>
+<p><em>(If you are an Uber driver and you would be prepared to get your account history from Uber and share it with me, I’ll give you a report to make sense of where the money from your trips has gone. Also, your data would make a valuable addition to solving some of the puzzles set out here. I’d keep it confidential, although I would give you credit as a project contributor if you want. Please email me at info@tomslee.net. )</em></p>
+</section>
+<section id="fares" class="level1 page-columns page-full" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Fares</h1>
+<p>Let’s start with riders and the fares they pay. One good reason for doing so is that we can make a comparison with the City of Toronto’s open data, which reports fares but does not break them down into line items. If the trends in fares don’t match up well between the driver account statements and the City’s open data, then looking at the driver experience and Uber’s experience on the basis of the driver accounts may be a waste of time, and this set of essays may be very short.</p>
+<p>Every trip is a bit different, and so there’s no one measure of how expensive rides are, but “fare per kilometre” is a good starting point. <a href="#fig-rider-per-km-open-data" class="quarto-xref">Figure&nbsp;1</a> shows the fare per kilometre, including taxes and fees but excluding tips, calculated as an average for each quarter from the driver accounts and from the City open data<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>. Two things stand out:</p>
+<div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;The City’s open data does not include details about each trip, but does include a Trips data set with various quantities averaged by hour, by ward where the trip starts, and by ward where the trip ends. The open-data line is calculated from the Trips data set as total fares divided by total kilometres for each quarter.</p></div></div><ol type="1">
+<li><p>The agreement is good. Despite the small number of drivers, and despite the fact the CIty data includes trips run by Lyft and Hopp, the driver account statements are close to the City averages.</p></li>
+<li><p>The fare has not increased on average. Some reports in other locations claim that Uber has moved to profitability by increasing fares: we are not seeing that in Toronto. The fare here is not adjusted for inflation: it if were, then we would see the effective price coming down over the last six years.</p></li>
+</ol>
+<div id="fig-rider-per-km-open-data" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rider-per-km-open-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="img/rider_per_km_open_data.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;1: Fare per kilometre, calculated from driver accounts and from the City of Toronto open data. The City data also includes trips run by Lyft and Hopp. Tips are excluded from both lines, but taxes, fees, and special offers are all included. The shaded band (to May 2021) is a window where the drivers’ booking fee was left out of the account statements: here it is added back at $2.75. The dotted lines mark 8 October 2024 (when upfront fares for drivers was introduced) and 18 March 2026 (which becomes important in a later essay)."><img src="img/rider_per_km_open_data.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rider-per-km-open-data-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Fare per kilometre, calculated from driver accounts and from the City of Toronto open data. The City data also includes trips run by Lyft and Hopp. Tips are excluded from both lines, but taxes, fees, and special offers are all included. The shaded band (to May 2021) is a window where the drivers’ booking fee was left out of the account statements: here it is added back at $2.75. The dotted lines mark 8 October 2024 (when upfront fares for drivers was introduced) and 18 March 2026 (which becomes important in a later essay).
+</figcaption>
+</figure>
+</div>
+<p>Let’s check this a little more by breaking down the “pay per kilometre” into trips of different length. <a href="#fig-rider-per-km-open-data-length" class="quarto-xref">Figure&nbsp;2</a> compares the driver accounts with the City open data, and again shows that the driver accounts are capturing much of the fare.</p>
+<div id="fig-rider-per-km-open-data-length" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rider-per-km-open-data-length-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="img/rider_per_km_open_data_length.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;2: Average fare per kilometre, for trips of different length, as calculated from the City of Toronto open data set and from the driver account data set. As in @fig-rider-per-km-open-data, the fare includes taxes and fees but does not include tips."><img src="img/rider_per_km_open_data_length.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rider-per-km-open-data-length-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Average fare per kilometre, for trips of different length, as calculated from the City of Toronto open data set and from the driver account data set. As in @fig-rider-per-km-open-data, the fare includes taxes and fees but does not include tips.
+</figcaption>
+</figure>
+</div>
+<p><a href="#fig-rider-per-km" class="quarto-xref">Figure&nbsp;3</a>, based on driver accounts, separates the taxes and fees from the overall fare (left panel) and then adjusts for inflation (right panel). It shows that through to mid-2021 there was over $2 per kilometre to split between Uber and the driver, while that amount now is down to about $1.50 per kilometre. In short, Uber has been pushing to expand the number of trips in Toronto, which recently passed Chicago in terms of trips per day, and continues to grow. There’s more to say about this decision by Uber, but we will return to it later.</p>
+<div id="fig-rider-per-km" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rider-per-km-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="img/rider_per_km.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;3: Average fare per kilometre over time with and without taxes and fees, with and without inflation. The inflation-adjusted panel on the right is built from Statistics Canada Consumer Price Index (table 18-10-0004-01). The shaded band (to May 2021) is a window where the drivers’ booking fee was left out of the account statements: here it is added back at $2.75."><img src="img/rider_per_km.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rider-per-km-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Average fare per kilometre over time with and without taxes and fees, with and without inflation. The inflation-adjusted panel on the right is built from Statistics Canada Consumer Price Index (<a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401">table 18-10-0004-01</a>). The shaded band (to May 2021) is a window where the drivers’ booking fee was left out of the account statements: here it is added back at $2.75.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="driver-earnings-per-trip" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Driver earnings per trip</h1>
+<p><a href="#fig-earnings" class="quarto-xref">Figure&nbsp;4</a> shows how drivers’ earnings per trip have changed over time. Driver earnings <em>per hour</em> also depend on idle time, of course, and that is not included here.</p>
+<p>Again, there is no one measure of earnings: this graph shows how much drivers are taking compared to what they would have earned from the same set of trips using the pre-upfront pay rate card (more on that “pre-upfront pay rate card” in <a href="../2026-uberdata-3/">Part 3</a>). The “extras” line includes surge, wait time, Boost+ and other line items on the driver account statement, while the lower line is without these bonus and occasional payments. Tips are not included.</p>
+<p>The right panel shows the earnings adjusted for inflation. It shows a pay cut of 15 to 20% over the last four years.</p>
+<p>Driver earnings increased in the short window after the formal and highly-publicized introduction of upfront fares for drivers in October 2024. After a few months Uber changed the algorithms it uses for pricing (more on that in Parts 3 and 4) and since then earnings have in general been falling.</p>
+<div id="fig-earnings" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-earnings-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="img/earnings.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;4: Driver earnings (with and without extras such as Boost+ bonuses) over time. The pay is shown relative to what the pre-upfront city-wide rate card would have paid for the same trips. These earnings exclude tips and HST. The vertical lines show the introduction of Upfront Fares (Oct 2024), and two subsequent changes by Uber."><img src="img/earnings.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-earnings-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Driver earnings (with and without extras such as Boost+ bonuses) over time. The pay is shown relative to what the pre-upfront city-wide rate card would have paid for the same trips. These earnings exclude tips and HST. The vertical lines show the introduction of Upfront Fares (Oct 2024), and two subsequent changes by Uber.
+</figcaption>
+</figure>
+</div>
+<p><a href="#fig-earnings-long" class="quarto-xref">Figure&nbsp;5</a> extends the earnings-per-trip graph for the single driver in the sample whose record goes back further than 2023. Any data for a single driver is only suggestive, but if borne out by others it would suggest that the recent trend is part of a continuing fall in driver pay.</p>
+<div id="fig-earnings-long" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-earnings-long-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="img/earnings_long.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: Earnings per trip over time, compared to what would have been earned under the old rate card, for the one driver in the sample whose records go back to 2016. The lines are"><img src="img/earnings_long.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-earnings-long-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Earnings per trip over time, compared to what would have been earned under the old rate card, for the one driver in the sample whose records go back to 2016. The lines are
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="ubers-share" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Uber’s share</h1>
+<p>As we saw in <a href="../2026-uberdata-1/">Part 1</a>, Uber’s accounting has become increasingly complex, and Uber no longer takes just a fixed percentage of the trip fare. Parts 3 and 4 will look at how Uber has fine-tuned what it takes from different trips, and how various line items add and subtract from Uber’s take, from the driver pay, and from the passenger fare. The specifics of those adjustments matter a lot, but here we just look at the net result.</p>
+<p><a href="#fig-sankey-2026" class="quarto-xref">Figure&nbsp;6</a> shows how the customer fare has flowed through the system, for 8,000 trips driven by five drivers in 2026. The numbers in the diagram are not exact, but the overall shape of the flow should be reliable. Let’s walk through it.</p>
+<p>Of the fare paid by the rider, Uber takes an initial cut of 38.7% (including the base commission and the booking fee), but passes some of that back to drivers in the form of incentives for selected trips. It is the responsibility of the driver to pay the harmonized sales tax (13% of the passenger fare) and Uber has to pay some city fees (typically $0.40 per trip) and there is a charge of $6.75 (?) for trips that start or end at Pearson airport.</p>
+<div id="fig-sankey-2026" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sankey-2026-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="img/uberdriver_report_2026_0.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;6: "><img src="img/uberdriver_report_2026_0.png" id="fig-sankey-2026" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-sankey-2026-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6
+</figcaption>
+</figure>
+</div>
+<p>The amount that Uber takes from fares has been a topic of continuing dispute. Uber <a href="https://medium.com/uber-under-the-hood/understanding-ubers-share-of-driver-earnings-899d5eb733bd">maintains</a> that its take rate is <a href="https://www.uber.com/us/en/newsroom/uber-comment-consumer-reports/">“around 20% in the U.S. and has remained at that level for years” and that its take has not increased in some time”</a> (see also <a href="https://www.uber.com/us/en/u/weekly-earnings/">Let’s talk about where Uber fares go each week</a>), while <a href="https://len-sherman.medium.com/ubers-long-and-winding-road-to-50-take-rates-1aaf4a574ae0">others</a> have said it is taking increasing amounts, up to 50% of the total.</p>
+<p>Let’s postpone asking “what is the right amount” for a moment and look at some different ways of describing the picture shown in <a href="#fig-sankey-2026" class="quarto-xref">Figure&nbsp;6</a>.</p>
+<p><a href="#fig-take-monthly" class="quarto-xref">Figure&nbsp;7</a> and <a href="#tbl-share-by-year" class="quarto-xref">Table&nbsp;1</a> show how Uber’s take has changed over time, using different measures, for trips in Toronto.</p>
+<ul>
+<li><p><em>Share of gross bookings.</em> The numbers shown in the figure are one way to calculate a take rate. The fare is split between the driver, Uber, and third-parties (cities and airports and taxes), and for the trips here Uber’s take rate is 25.9%, with the driver taking just over half of the fare (54.6%). This maps reasonably well to Uber’s claimed take rate.</p></li>
+<li><p><em>Share of net fare.</em> Another approach is to leave the taxes and fees out of the calculation, which leaves Uber with about a third (32%) and the drivers with two-thirds (68%) of the total.</p></li>
+<li><p><em>All but the driver’s share.</em> From the driver’s point of view, the fraction of the passenger fare they get has shrunk from about 80% in 2016, to around 65% or 70% after Uber became part of the normal economy with sales taxes and other obligations, to about 55% now. Calculated this way, Uber’s take is everything but the driver’s 54.6%, which is 45.4% of the total, which is similar to the figure spelled out by Len Sherman.</p>
+<p><a href="#fig-take-monthly" class="quarto-xref">Figure&nbsp;7</a> shows each of these measures over time, and <a href="#tbl-share-by-year" class="quarto-xref">Table&nbsp;1</a> gives numerical values for the net fare and gross bookings measures.</p>
+<div id="fig-take-monthly" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-take-monthly-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="img/take_monthly.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;7: Uber’s average share of the fare, for each month, from the driver accounts. The three lines show the different measures of “Uber’s share”: see the text for more discussion."><img src="img/take_monthly.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-take-monthly-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7: Uber’s average share of the fare, for each month, from the driver accounts. The three lines show the different measures of “Uber’s share”: see the text for more discussion.
+</figcaption>
+</figure>
+</div></li>
+</ul>
+<div id="tbl-share-by-year" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-share-by-year-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Uber’s share of the net fare, of gross bookings, and of everything but the driver’s earnings. The numbers are for a small sample of drivers in Toronto and Ottawa, averaged over each year. The grey band is the time when booking fees were not recorded, but we have added it back at $2.75. The dotted lines show the onset of different algorithmic pricing models: their importance becomes more clear in Parts 3 and 4.
+</figcaption>
+<div aria-describedby="tbl-share-by-year-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 6%">
+<col style="width: 29%">
+<col style="width: 39%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Year</th>
+<th style="text-align: right;">Percent of net fare</th>
+<th style="text-align: right;">Percent of gross bookings</th>
+<th style="text-align: right;">All but earnings</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2019</td>
+<td style="text-align: right;">19.7</td>
+<td style="text-align: right;">17.1</td>
+<td style="text-align: right;">30.3</td>
+</tr>
+<tr class="even">
+<td>2020</td>
+<td style="text-align: right;">21.8</td>
+<td style="text-align: right;">18.7</td>
+<td style="text-align: right;">32.9</td>
+</tr>
+<tr class="odd">
+<td>2021</td>
+<td style="text-align: right;">37.5</td>
+<td style="text-align: right;">31.2</td>
+<td style="text-align: right;">48.0</td>
+</tr>
+<tr class="even">
+<td>2022</td>
+<td style="text-align: right;">37.9</td>
+<td style="text-align: right;">31.2</td>
+<td style="text-align: right;">48.9</td>
+</tr>
+<tr class="odd">
+<td>2023</td>
+<td style="text-align: right;">37.5</td>
+<td style="text-align: right;">31.0</td>
+<td style="text-align: right;">48.3</td>
+</tr>
+<tr class="even">
+<td>2024</td>
+<td style="text-align: right;">33.9</td>
+<td style="text-align: right;">30.7</td>
+<td style="text-align: right;">40.1</td>
+</tr>
+<tr class="odd">
+<td>2025</td>
+<td style="text-align: right;">35.3</td>
+<td style="text-align: right;">28.7</td>
+<td style="text-align: right;">47.4</td>
+</tr>
+<tr class="even">
+<td>2026</td>
+<td style="text-align: right;">33.3</td>
+<td style="text-align: right;">26.7</td>
+<td style="text-align: right;">46.5</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Perhaps we should not get too caught up in the proper definition of take rate? Instead, we can make a couple of fairly clear observations:</p>
+<ul>
+<li>In its early years of operation, drivers were able to earn a living from Uber because the company was essentially parasitic on the safe and reliable infrastructure on which it relies, and which is paid for by taxes and city fees.</li>
+<li>Starting during the Covid crisis of 2021, Uber increased its share of the fare (in Toronto, at least) to an average of about a third of the net fare, cutting further into driver earnings.</li>
+</ul>
+<p>Of course driver earnings depend not only on the driver’s share of the pie, but also on the size of the pie. And this post has focused on the average, but the average is not the whole story, especially when it comes to algorithmic pricing and upfront fares for drivers.</p>
+<p>For example, <a href="#fig-statement-airport" class="quarto-xref">Figure&nbsp;8</a> and <a href="#fig-sankey-airport" class="quarto-xref">Figure&nbsp;9</a> describe an anonymized 2025 trip with pickup at Pearson airport. Uber takes a lower base commission (18%) for airport trips than for others, but that is compensated for by an additional 3% <em>commission_adjustment</em>, and an “upfront adjustment” to the passenger fare of $4.82. Also, airport trips are longer than most so the distance-based booking fee is a hefty $9.55.</p>
+<p>The end result is that, despite an airport surcharge passthrough fee of $5.67 (which has since increased), Uber claims a higher-than average one-third of the gross bookings as revenue, and the driver gets earnings that are less than half of the gross bookings.</p>
+<div id="fig-statement-airport" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-statement-airport-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="img/trip_statement_2025_airport.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;8: Driver account statement for a single trip in 2025 with pickup at Pearson International Airport."><img src="img/trip_statement_2025_airport.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-statement-airport-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8: Driver account statement for a single trip in 2025 with pickup at Pearson International Airport.
+</figcaption>
+</figure>
+</div>
+<div id="fig-sankey-airport" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sankey-airport-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="img/trip_sankey_2025_airport.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;9: Where the money goes, for a single trip in 2025 with pickup at Pearson International Airport."><img src="img/trip_sankey_2025_airport.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sankey-airport-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9: Where the money goes, for a single trip in 2025 with pickup at Pearson International Airport.
+</figcaption>
+</figure>
+</div>
+<p>But further discussion of these topics must wait for later essays…</p>
+
+
+</section>
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/tomslee\.net");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>2023 – 2026, Tom Slee</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+</body></html>
