@@ -1,10 +1,10 @@
 ---
-title: "Uber's Algorithms Part II: Where The Money Goes, On Average"
+title: "Uber's Algorithms Part 2: Where The Money Goes, On Average"
 author:
   - Tom Slee
   - Earla Phillips
 date: last-modified
-draft: true
+draft: false
 categories:
   - Uber Data
 abstract-title: Summary
@@ -20,9 +20,9 @@ abstract: |
   * In Toronto, Uber's *average* share has not changed much as a fraction of the overall fare during the last five years.
 
   It's not just the average that matters, however.
-  Parts III and IV of this series investigate how fares and earnings have become increasingly unpredictable.
+  Parts 3 and 4 of this series investigate how fares and earnings have become increasingly unpredictable.
 description: >
-  Part II of IV: a first look at average fares, driver earnings, and Uber's share, for trips in Toronto.
+  Part 2 of 4: a first look at average fares, driver earnings, and Uber's share, for trips in Toronto.
 image: ./img/header.png
 lightbox: true
 toc: true
@@ -127,7 +127,7 @@ There's more to say about this decision by Uber, but we will return to it later.
 @fig-earnings shows how drivers' earnings per trip have changed over time.
 Driver earnings *per hour* also depend on idle time, of course, and that is not included here.
 
-Again, there is no one measure of earnings: this graph shows how much drivers are taking compared to what they would have earned from the same set of trips using the pre-upfront pay rate card (more on that "pre-upfront pay rate card" in [Part 3](../2026-uberdata-3/index.qmd)).
+Again, there is no one measure of earnings: this graph shows how much drivers are taking compared to what they would have earned from the same set of trips using the pre-upfront pay rate card (more on that "pre-upfront pay rate card" in [Part 3](../2026-uberdata-3/)).
 The "extras" line includes surge, wait time, Boost+ and other line items on the driver account statement, while the lower line is without these bonus and occasional payments.
 Tips are not included.
 
@@ -146,8 +146,8 @@ Any data for a single driver is only suggestive, but if borne out by others it w
 
 # Uber's share
 
-As we saw in [Part I](../2026-uberdata-1/index.qmd), Uber's accounting has become increasingly complex, and Uber no longer takes just a fixed percentage of the trip fare.
-Parts III and IV will look at how Uber has fine-tuned what it takes from different trips, and how various line items add and subtract from Uber's take, from the driver pay, and from the passenger fare.
+As we saw in [Part 1](../2026-uberdata-1/), Uber's accounting has become increasingly complex, and Uber no longer takes just a fixed percentage of the trip fare.
+Parts 3 and 4 will look at how Uber has fine-tuned what it takes from different trips, and how various line items add and subtract from Uber's take, from the driver pay, and from the passenger fare.
 The specifics of those adjustments matter a lot, but here we just look at the net result.
 
 @fig-sankey-2026 shows how the customer fare has flowed through the system, for 8,000 trips driven by five drivers in 2026.
@@ -165,7 +165,7 @@ Uber [maintains](https://medium.com/uber-under-the-hood/understanding-ubers-shar
 
 Let's postpone asking "what is the right amount" for a moment and look at some different ways of describing the picture shown in @fig-sankey-2026.
 
-@fig-uber-share-gross-net and @tbl-share-by-year, show how Uber's take has changed over time, using different measures, for trips in Toronto.
+@fig-take-monthly and @tbl-share-by-year show how Uber's take has changed over time, using different measures, for trips in Toronto.
 
 - *Share of gross bookings.* The numbers shown in the figure are one way to calculate a take rate.
   The fare is split between the driver, Uber, and third-parties (cities and airports and taxes), and for the trips here Uber's take rate is 25.9%, with the driver taking just over half of the fare (54.6%).
@@ -195,7 +195,7 @@ Let's postpone asking "what is the right amount" for a moment and look at some d
 Uber's share of the net fare, of gross bookings, and of everything but the driver's earnings.
 The numbers are for a small sample of drivers in Toronto and Ottawa, averaged over each year.
 The grey band is the time when booking fees were not recorded, but we have added it back at \$2.75.
-The dotted lines show the onset of different algorithmic pricing models: their importance becomes more clear in Parts III and IV.
+The dotted lines show the onset of different algorithmic pricing models: their importance becomes more clear in Parts 3 and 4.
 :::
 
 Perhaps we should not get too caught up in the proper definition of take rate?

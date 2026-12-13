@@ -1,10 +1,10 @@
 ---
-title: "Uber's Algorithms Part I: Making Sense of Uber Driver Account Statements"
+title: "Uber's Algorithms Part 1: Making Sense of Uber Driver Account Statements"
 author:
   - Tom Slee
   - Earla Phillips
 date: last-modified
-draft: true
+draft: false
 categories:
   - Uber Data
 abstract-title: Summary
@@ -13,10 +13,10 @@ abstract: |
   This first of four parts shows how the account records for an Uber trip have become more complicated over the years, reflecting Uber's increasingly baroque pricing algorithms and business model.
 
   This essay is basically an orientation.
-  The implications of these changes, and what we can learn from these account histories, follow in Parts II, III, and IV.
+  The implications of these changes, and what we can learn from these account histories, follow in Parts 2, 3, and 4.
 
 description: |
-  Part I of IV: Untangling Uber driver account records, by looking at a single trip.
+  Part 1 of 4: Untangling Uber driver account records, by looking at a single trip.
 lightbox: true
 toc: true
 toc-title: Contents

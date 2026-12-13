@@ -1,10 +1,10 @@
 ---
-title: "Uber's Algorithms Part IV: How Uber Charges Different Prices for the Same Trip"
+title: "Uber's Algorithms Part 4: How Uber Charges Different Prices for the Same Trip"
 author:
   - Tom Slee
   - Earla Phillips
 date: last-modified
-draft: true
+draft: false
 categories:
   - Uber Data
 abstract-title: Summary
@@ -12,7 +12,7 @@ abstract: |
     Driver accounts show that Uber charges fares for essentially identical trips that vary by up to 40%, and that driver earnings vary over a similar range but with a different pattern.
     The conclusion is that Uber is pursuing money both by increasing fares where it can and by offering discounts where it might be needed to get a trip to take place.
 description: |
-    Part IV of IV: Finally, this series gets to trip-by-trip algorithmic pricing.
+    Part 4 of 4: Finally, this series gets to trip-by-trip algorithmic pricing.
 image: ./img/header.png
 lightbox: true
 toc: true
@@ -76,7 +76,7 @@ Or consider two trips with the same start and end point (within 149m), and with 
 This looks fairly consistent, but the driver was paid \$5.24 for the first trip and only \$3.88 for the second.
 
 So what's going on?
-[Part III](../2026-uberdata-3) of this series showed that Uber has unbundled its rate card, and now uses different "rate cards" for broad zones within the city of Toronto, and that it sets a "standard fare" that depends on the time of day and the day of the week.
+[Part 3](../2026-uberdata-3/) of this series showed that Uber has unbundled its rate card, and now uses different "rate cards" for broad zones within the city of Toronto, and that it sets a "standard fare" that depends on the time of day and the day of the week.
 
 But the unbundling of the rate card is not the main reason behind the differences in the pairs of trips above.
 Those trips are each in the same part of town and the same time of day, and the differences in distance and duration are small.
@@ -124,7 +124,7 @@ Towards the end of 2024 the upfront fare for drivers is introduced, and all of a
 This scatter becomes broader in 2025 and 2026.
 Uber takes more than the rate card from some trips, and less than the rate card from others.
 
-Uber's take rate, which is the average line through these points, has not changed much between 2023 and 2026, as we saw in [Part II](../2026-uberdata-2/index.qmd), but that doesn't mean nothing happened.
+Uber's take rate, which is the average line through these points, has not changed much between 2023 and 2026, as we saw in [Part 2](../2026-uberdata-2/), but that doesn't mean nothing happened.
 
 If the unbundled "standard fare" was the whole story for the fare, then we would expect to see a set of lines in recent years, corresponding to different zones and times of the week.
 There's nothing obvious here, and that's because the standard fare is not the complete story.

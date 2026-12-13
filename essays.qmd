@@ -1,11 +1,17 @@
 ---
 title: "Essays"
 listing:
-  contents: essays
+  contents:
+    - "essays"
+    - "!essays/2026-uberdata-1/index.qmd"
+    - "!essays/2026-uberdata-2/index.qmd"
+    - "!essays/2026-uberdata-3/index.qmd"
+    - "!essays/2026-uberdata-4/index.qmd"
   type: grid
   sort: "date desc"
   fields: [date, title, author, description, image, reading-time]
   categories: false
 ---
 
-Finished, or nearly so. Some published elsewhere, some not.
+Finished, or nearly so.
+Some published elsewhere, some not.

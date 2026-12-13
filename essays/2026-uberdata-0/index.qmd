@@ -1,0 +1,117 @@
+---
+title: "Uber's Algorithms: A Four-Part Investigation"
+author:
+  - Tom Slee
+  - Earla Phillips
+date: last-modified
+draft: false
+categories:
+  - Uber Data
+abstract-title: Summary
+abstract: |
+  Uber drivers can request a copy of their complete account history from Uber.
+  This four part investigation uses six driver account histories covering over 60,000 trips
+  to explore Uber's algorithmic pricing, but here is an overview of the investigation as a whole, and its main findings.
+description: |
+  Part 0 of 4: A summary of the main findings
+lightbox: true
+toc: true
+toc-title: Contents
+toc-location: left
+# citation-location: margin
+# cap-location: margin
+title-block-banner: true
+reading-time: true
+number-sections: true
+number-depth: 2
+callout-appearance: simple
+# bibliography: ./references.bib
+fig-cap-location: bottom
+image: ./img/header.png
+comments:
+  hypothesis: true
+format:
+  html:
+    title-block-banner: DarkCyan
+    crossrefs-hover: false
+    reference-location: margin
+  pdf:
+    documentclass: scrartcl
+    papersize: letter
+    toc: true
+    number-sections: true
+    colorlinks: true
+    mainfont: "XCharter"
+    fontsize: 12pt
+    linestretch: 1.1
+    keep-tex: true
+    template-partials:
+      - ../../title.tex
+    geometry:
+      - top=30mm
+      - left=30mm
+      - heightrounded
+    include-in-header:
+      text: |
+          \newfontfamily\sectionfont[Color=MidnightBlue]{RobotoCondensed-Regular}
+          \newfontfamily\subsectionfont[Color=MidnightBlue]{RobotoCondensed-Regular}
+          \newfontfamily\subsubsectionfont[Color=MidnightBlue]{RobotoCondensed-Regular}
+          \addtokomafont{section}{\sectionfont}
+          \addtokomafont{subsection}{\subsectionfont}
+          \addtokomafont{subsubsection}{\subsubsectionfont}
+          \usepackage{mdframed}
+---
+
+# Links
+
+- [Part 1](../2026-uberdata-1/)
+- [Part 2](../2026-uberdata-2/)
+- [Part 3](../2026-uberdata-3/)
+- [Part 4](../2026-uberdata-4/)
+
+# Overview and conclusions
+
+The conclusions appear at the end, so let's work backwards from there...
+
+- [Part 4](../2026-uberdata-4/) shows that Uber's algorithmic pricing changes the fares for essentially identical trips in Toronto up or down by 20%, so riders may be paying fares that differ by around 40% for very similar trips.
+  This provides Uber with valuable information about price sensitivity, telling the company how much riders are willing to pay for a particular trip.
+
+- [Part 4](../2026-uberdata-4/) also shows that Uber's algorithms offer drivers pay that varies by around 30% for essentially identical trips.
+  Again, this provides Uber with valuable information about how much they need to pay drivers to keep them accepting trip requests.
+
+- Put together, these claims show that Uber is exercising its market power in Toronto to extract as much money as possible from riders and drivers, seeking to charge as much and pay as little as the market will stand.
+
+- Uber implements its pricing through the use of two "levers" that move fares and driver earnings up or down for individual trips, without disclosing to the rider or driver, in ways that the rider or driver cannot see or anticipate.
+  These levers appear as distinct line items on driver account statements, which we have access to through driver account histories.
+
+- [Part 3](../2026-uberdata-3/) shows that the algorithmic pricing is implemented as adjustments to a "rate card fare" that has itself been unbundled over time.
+  Instead of a simple fare with well-known per-kilometre, per-minute, base fare and commission components across the city, Uber has carved the city into zones: it now sets its standard fare differently for the centre of the city, outside the centre, and for Pearson airport trips.
+  It also sets the fare differently depending on the time of day and day of week.
+  This increasingly variable standard fare is the starting point for trips, on top of which the algorithmic levers in Part 4 add further variation.
+
+- By varying fares and pay, Uber solves two problems for the company.
+  Uber wants to take as much money per trip as possible, but also wants to have as many trips as possible.
+  If Uber had to set a single price, these two would be in tension: a high fare (and low pay) gives Uber more money per trip, but risks turning away both riders and drivers.
+  A low fare and high pay does the opposite.
+  By algorithmically tuning the fare and driver earnings, Uber achieves both goals.
+
+- [Part 2](../2026-uberdata-2/) shows that, over the last several years in Toronto, trips have become cheaper, drivers have earned less per trip, and Uber takes about the same.
+  Other studies have claimed that Uber is increasing its take from each trip, but we don't see that over the last few years in Toronto.
+  Both tactics would be ways for Uber to use its market power to extract value from riders and drivers: algorithmic variation is more complicated to communicate, but it's a more effective strategy for Uber, and a worse outcome for many riders and drivers.
+
+- [Part 2](../2026-uberdata-2/) also shows that the trends in rider fares from the driver account histories match the overall trends that we can see in the City of Toronto's open data.
+  Even though this is not a statistical sample of drivers, the result shows that the 60,000 trips display enough variety to capture many facets of the market.
+
+- But what is a driver account history anyway?
+  And what does an account statement look like?
+  [Part 1](../2026-uberdata-1/) walks through a driver account statement for a 2016 trip and a 2025 trip, showing how the various line items reveal information about trip finances.
+
+# Methodology
+
+The driver account histories are loaded into a DuckDB database.
+The graphs and results are produced by R (tidyverse and ggplot2) and occasionally python code.
+In the early stages, all work was manual.
+More recently, Claude Code was used to carry out many of the experiments whose results are displayed.
+Internal consistency checks as well as manual checks have been used to validate the results.
+None of the text in this investigation comes from AI.
+I (Tom Slee) am responsible for any errors remaining.
