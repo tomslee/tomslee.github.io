@@ -8,7 +8,7 @@
 
 <meta name="author" content="Tom Slee">
 <meta name="author" content="Earla Phillips">
-<meta name="dcterms.date" content="2026-12-13">
+<meta name="dcterms.date" content="2026-12-14">
 <meta name="description" content="Part 3 of 4: Tracking Uber’s embrace of algorithmic pricing">
 
 <title>Uber’s Algorithms Part 3: When a Trip Is Not Just a Trip – Tom Slee</title>
@@ -80,6 +80,11 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script type="application/json" class="js-hypothesis-config">
+{
+  "showHighlights": "whenSidebarOpen"
+}
+</script>
 <script async="" src="https://hypothes.is/embed.js"></script>
 <script>
   window.document.addEventListener("DOMContentLoaded", function (_event) {
@@ -216,7 +221,7 @@ ul.task-list li input[type="checkbox"] {
       <div>
       <div class="quarto-title-meta-heading">Published</div>
       <div class="quarto-title-meta-contents">
-        <p class="date">December 13, 2026</p>
+        <p class="date">December 14, 2026</p>
       </div>
     </div>
     
@@ -261,6 +266,16 @@ ul.task-list li input[type="checkbox"] {
 
 
 
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>An overview of the main results, and links to all four parts of this series can be found in <a href="https://tomslee.net/essays/2026-uberdata-0/">Part 0</a>.</p>
+</div>
+</div>
+</div>
 <section id="introduction" class="level1" data-number="1">
 <h1 data-number="1"><span class="header-section-number">1</span> Introduction</h1>
 <p>If you take a trip on the TTC or many other public transit systems, you pay a flat fare. That is, the fare is the same no matter where your starts, where it ends, or what day of the week it is. Some cities may have zones with different fares for different zones, and you can buy monthly passes, but roughly speaking a trip is a trip is a trip.</p>
@@ -268,7 +283,6 @@ ul.task-list li input[type="checkbox"] {
 <p>Uber also started out with rate card fares, with a simple formula for its own commission, as we saw in <a href="../2026-uberdata-1">Part 1</a>. A trip was a trip. But over the last few years Uber has unbundled the idea of a trip. Depending on a myriad of factors, each trip is charged differently, drivers are paid in ways that don’t follow the passenger fare, and opaque algorithms with unstated optimization goals adjust each trips finances up and down. A trip is no longer a trip. A trip one minute is different from a trip two minutes later, or from a trip 100 metres away.</p>
 <p>One goal of this series of essays was to try to understand how Uber has gone about setting passenger fares and driver pay. It is still very much a work in progress, and there are many questions I’ve not been able to answer. Still, what I’ll do in this and in Part 4 is set out some of the steps Uber has taken to unbundle trips as it moves from rate card pricing to algorithmic pricing.</p>
 <p>Part 4 gets into the trip-by-trip algorithmic pricing, but that doesn’t make sense without first looking at how Uber has changed its “rate card” formulae over the years, so that’s what we cover here.</p>
-<p><em>(If you are an Uber driver and you would be prepared to get your account history from Uber and share it with me, I’ll give you a report to make sense of where the money from your trips has gone. Also, your data would make a valuable addition to solving some of the puzzles set out here. I’d keep it confidential, although I would give you credit as a project contributor if you want. Please email me at info@tomslee.net. )</em></p>
 </section>
 <section id="trip-2016" class="level1 page-columns page-full" data-number="2">
 <h1 data-number="2"><span class="header-section-number">2</span> Unbundling the trip (space)</h1>

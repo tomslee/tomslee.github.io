@@ -8,7 +8,7 @@
 
 <meta name="author" content="Tom Slee">
 <meta name="author" content="Earla Phillips">
-<meta name="dcterms.date" content="2026-12-13">
+<meta name="dcterms.date" content="2026-12-14">
 <meta name="description" content="Part 1 of 4: Untangling Uber driver account records, by looking at a single trip.">
 
 <title>Uber’s Algorithms Part 1: Making Sense of Uber Driver Account Statements – Tom Slee</title>
@@ -80,6 +80,11 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script type="application/json" class="js-hypothesis-config">
+{
+  "showHighlights": "whenSidebarOpen"
+}
+</script>
 <script async="" src="https://hypothes.is/embed.js"></script>
 <script>
   window.document.addEventListener("DOMContentLoaded", function (_event) {
@@ -216,7 +221,7 @@ ul.task-list li input[type="checkbox"] {
       <div>
       <div class="quarto-title-meta-heading">Published</div>
       <div class="quarto-title-meta-contents">
-        <p class="date">December 13, 2026</p>
+        <p class="date">December 14, 2026</p>
       </div>
     </div>
     
@@ -257,16 +262,25 @@ ul.task-list li input[type="checkbox"] {
 
 
 
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>An overview of the main results, and links to all four parts of this series can be found in <a href="https://tomslee.net/essays/2026-uberdata-0/">Part 0</a>.</p>
+</div>
+</div>
+</div>
 <section id="introduction" class="level1" data-number="1">
 <h1 data-number="1"><span class="header-section-number">1</span> Introduction</h1>
-<p>Uber ridehail and delivery drivers can request a copy of their complete account history from Uber, and they should receive a zip file containing several folders, each with several spreadsheets. It turns out you can learn a lot from these account histories, even though they are confusing at first. Thanks to a small number of Uber drivers from Ontario, I’ve spent ages staring at a set of about 50,000 trips, and this is the first of a series of essays in which I unpick the details, and set out some things you can learn from them. I hope to paint a picture of how Uber has paid its drivers over the years, what we can learn about Uber’s “take”, why the variation in the take matters more than the average, how Uber is using its market power to implement “surveillance pricing” and more.</p>
+<p>Uber ridehail drivers can request a copy of their complete account history from Uber, and they should receive a zip file containing several folders, each with several spreadsheets. It turns out you can learn a lot from these account histories, even though they are confusing at first. Thanks to a small number of Uber drivers from Ontario, I’ve spent ages staring at a set of about 50,000 trips, and this is the first of a series of essays in which I unpick the details, and set out some things you can learn from them. I hope to paint a picture of how Uber has paid its drivers over the years, what we can learn about Uber’s “take”, why the variation in the take matters more than the average, how Uber is using its market power to implement “surveillance pricing” and more.</p>
 <p>But this essay is just about the trip records themselves. Two of the spreadsheets, in the Driver folder of the zip file, are particularly important for Uber ridehail drivers.</p>
 <ul>
 <li><p><em>driver_payments-0.csv</em> (“Payments”) contains payment records for each trip. Each trip has a set of line items, one on each row.</p></li>
 <li><p><em>driver_lifetime_trips-0.csv</em> (“Trips”) contains summary information about each trip as a single row.</p></li>
 </ul>
 <p>There is also a <em>driver_app_analytics-0.csv</em> which includes geolocation for the driver over the previous month or so, which I won’t use here but which will make a return in other essays.</p>
-<p><em>(If you are an Uber driver and you would be prepared to get your account history from Uber and share it with me, I’ll give you a report to make sense of where the money from your trips has gone. Also, your data would make a valuable addition to solving some of the puzzles set out here. I’d keep it confidential, although I would give you credit as a project contributor if you want. Please email me at info@tomslee.net. )</em></p>
 </section>
 <section id="trip-2016" class="level1" data-number="2">
 <h1 data-number="2"><span class="header-section-number">2</span> Making sense of a 2016 trip</h1>

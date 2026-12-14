@@ -8,8 +8,8 @@
 
 <meta name="author" content="Tom Slee">
 <meta name="author" content="Earla Phillips">
-<meta name="dcterms.date" content="2026-12-13">
-<meta name="description" content="Part 0 of 4: A summary of the main findings">
+<meta name="dcterms.date" content="2026-12-14">
+<meta name="description" content="Summary of the main findings and links to the individual documents.">
 
 <title>Uber’s Algorithms: A Four-Part Investigation – Tom Slee</title>
 <style>
@@ -77,6 +77,11 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script type="application/json" class="js-hypothesis-config">
+{
+  "showHighlights": "whenSidebarOpen"
+}
+</script>
 <script async="" src="https://hypothes.is/embed.js"></script>
 <script>
   window.document.addEventListener("DOMContentLoaded", function (_event) {
@@ -89,22 +94,21 @@ ul.task-list li input[type="checkbox"] {
         background: DarkCyan;
       }
 </style>
-<meta name="quarto:status" content="draft">
 
 
 <link rel="stylesheet" href="../../styles.css">
 <meta property="og:title" content="Uber’s Algorithms: A Four-Part Investigation – Tom Slee">
-<meta property="og:description" content="Part 0 of 4: A summary of the main findings">
+<meta property="og:description" content="Summary of the main findings and links to the individual documents.">
 <meta property="og:image" content="https://tomslee.net/essays/2026-uberdata-0/img/header.png">
 <meta property="og:site_name" content="Tom Slee">
-<meta property="og:image:height" content="370">
-<meta property="og:image:width" content="1116">
+<meta property="og:image:height" content="390">
+<meta property="og:image:width" content="315">
 </head>
 
 <body class="floating nav-fixed quarto-light">
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top quarto-banner"><div id="quarto-draft-alert" class="alert alert-warning"><i class="bi bi-pencil-square"></i>Draft</div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
@@ -191,7 +195,7 @@ ul.task-list li input[type="checkbox"] {
       <h1 class="title">Uber’s Algorithms: A Four-Part Investigation</h1>
                   <div>
         <div class="description">
-          <p>Part 0 of 4: A summary of the main findings</p>
+          <p>Summary of the main findings and links to the individual documents.</p>
         </div>
       </div>
                           <div class="quarto-categories">
@@ -214,7 +218,7 @@ ul.task-list li input[type="checkbox"] {
       <div>
       <div class="quarto-title-meta-heading">Published</div>
       <div class="quarto-title-meta-contents">
-        <p class="date">December 13, 2026</p>
+        <p class="date">December 14, 2026</p>
       </div>
     </div>
     
@@ -224,7 +228,7 @@ ul.task-list li input[type="checkbox"] {
   <div>
     <div class="abstract">
       <div class="block-title">Summary</div>
-      <p>Uber drivers can request a copy of their complete account history from Uber. This four part investigation uses six driver account histories covering over 60,000 trips to explore Uber’s algorithmic pricing, but here is an overview of the investigation as a whole, and its main findings.</p>
+      <p>This four part investigation uses six driver account histories covering over 60,000 trips to explore Uber’s algorithmic pricing. This page is an overview of the investigation as a whole, and lists the main findings.</p>
     </div>
   </div>
   
@@ -235,8 +239,8 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Contents</h2>
    
   <ul>
-  <li><a href="#links" id="toc-links" class="nav-link active" data-scroll-target="#links"><span class="header-section-number">1</span> Links</a></li>
-  <li><a href="#overview-and-conclusions" id="toc-overview-and-conclusions" class="nav-link" data-scroll-target="#overview-and-conclusions"><span class="header-section-number">2</span> Overview and conclusions</a></li>
+  <li><a href="#algorithmic-pricing" id="toc-algorithmic-pricing" class="nav-link active" data-scroll-target="#algorithmic-pricing"><span class="header-section-number">1</span> Algorithmic pricing</a></li>
+  <li><a href="#driver-pay-and-other-trends" id="toc-driver-pay-and-other-trends" class="nav-link" data-scroll-target="#driver-pay-and-other-trends"><span class="header-section-number">2</span> Driver pay and other trends</a></li>
   <li><a href="#methodology" id="toc-methodology" class="nav-link" data-scroll-target="#methodology"><span class="header-section-number">3</span> Methodology</a></li>
   </ul>
 <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="index.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
@@ -252,33 +256,45 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<section id="links" class="level1" data-number="1">
-<h1 data-number="1"><span class="header-section-number">1</span> Links</h1>
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><em>If you are an Uber driver and you would be prepared to get your account history from Uber and share it, I’ll give you a report to make sense of where the money from your trips has gone. Also, your data could make a valuable addition to solving some of the unsolved puzzles set out here. I’d keep personal details confidential, and would give you credit as a project contributor if you want. Please email me at info@tomslee.net.</em></p>
+</div>
+</div>
+</div>
+<p>The individual parts of this investigation are <a href="../2026-uberdata-1/">Part 1</a>, <a href="../2026-uberdata-2/">Part 2</a>, <a href="../2026-uberdata-3/">Part 3</a>, <a href="../2026-uberdata-4/">Part 4</a>.</p>
+<section id="algorithmic-pricing" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Algorithmic pricing</h1>
+<p>The conclusions about algorithmic fares and driver pay appear at the end of this four-part series, so let’s work backwards from there…</p>
 <ul>
-<li><a href="../2026-uberdata-1/">Part 1</a></li>
-<li><a href="../2026-uberdata-2/">Part 2</a></li>
-<li><a href="../2026-uberdata-3/">Part 3</a></li>
-<li><a href="../2026-uberdata-4/">Part 4</a></li>
-</ul>
-</section>
-<section id="overview-and-conclusions" class="level1" data-number="2">
-<h1 data-number="2"><span class="header-section-number">2</span> Overview and conclusions</h1>
-<p>The conclusions appear at the end, so let’s work backwards from there…</p>
-<ul>
-<li><p><a href="../2026-uberdata-4/">Part 4</a> shows that Uber’s algorithmic pricing changes the fares for essentially identical trips in Toronto up or down by 20%, so riders may be paying fares that differ by around 40% for very similar trips. This provides Uber with valuable information about price sensitivity, telling the company how much riders are willing to pay for a particular trip.</p></li>
-<li><p><a href="../2026-uberdata-4/">Part 4</a> also shows that Uber’s algorithms offer drivers pay that varies by around 30% for essentially identical trips. Again, this provides Uber with valuable information about how much they need to pay drivers to keep them accepting trip requests.</p></li>
-<li><p>Put together, these claims show that Uber is exercising its market power in Toronto to extract as much money as possible from riders and drivers, seeking to charge as much and pay as little as the market will stand.</p></li>
-<li><p>Uber implements its pricing through the use of two “levers” that move fares and driver earnings up or down for individual trips, without disclosing to the rider or driver, in ways that the rider or driver cannot see or anticipate. These levers appear as distinct line items on driver account statements, which we have access to through driver account histories.</p></li>
+<li><p>Uber’s algorithmic strategy extracts as much money as possible from both riders and drivers. The company seeks to charge as much and pay as little as the market will stand, and uses algorithmic pricing to accomplish these goals.</p></li>
+<li><p><a href="../2026-uberdata-4/">Part 4</a> shows that Uber’s algorithms offer drivers pay that often varies by around 30% for essentially identical trips, and increase or decrease the fare for essentially identical trips in Toronto, often by +/-20%. Riders may pay fares that differ by around 40% for very similar trips.</p></li>
+<li><p><a href="../2026-uberdata-4/">Part 4</a> also shows how Uber implements its strategy through the use of two “levers” that increase or decrease fares and driver earnings for individual trips, without disclosing to the rider or driver, and in ways that the rider or driver cannot see or anticipate. These levers appear as distinct line items on driver account statements, which we have access to through driver account histories.</p></li>
 <li><p><a href="../2026-uberdata-3/">Part 3</a> shows that the algorithmic pricing is implemented as adjustments to a “rate card fare” that has itself been unbundled over time. Instead of a simple fare with well-known per-kilometre, per-minute, base fare and commission components across the city, Uber has carved the city into zones: it now sets its standard fare differently for the centre of the city, outside the centre, and for Pearson airport trips. It also sets the fare differently depending on the time of day and day of week. This increasingly variable standard fare is the starting point for trips, on top of which the algorithmic levers in Part 4 add further variation.</p></li>
 <li><p>By varying fares and pay, Uber solves two problems for the company. Uber wants to take as much money per trip as possible, but also wants to have as many trips as possible. If Uber had to set a single price, these two would be in tension: a high fare (and low pay) gives Uber more money per trip, but risks turning away both riders and drivers. A low fare and high pay does the opposite. By algorithmically tuning the fare and driver earnings, Uber achieves both goals.</p></li>
-<li><p><a href="../2026-uberdata-2/">Part 2</a> shows that, over the last several years in Toronto, trips have become cheaper, drivers have earned less per trip, and Uber takes about the same. Other studies have claimed that Uber is increasing its take from each trip, but we don’t see that over the last few years in Toronto. Both tactics would be ways for Uber to use its market power to extract value from riders and drivers: algorithmic variation is more complicated to communicate, but it’s a more effective strategy for Uber, and a worse outcome for many riders and drivers.</p></li>
+<li><p>Among other benefits to the company, algorithmic pricing provides Uber with valuable information they can use to improve their own outcome at a cost to drivers and riders. The responses to different prices and offers tell Uber about price sensitivity – how much riders are willing to pay for a particular trip, and how much they need to pay drivers to keep them accepting trip requests – and they can use this to set prices in the future.</p></li>
+</ul>
+</section>
+<section id="driver-pay-and-other-trends" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Driver pay and other trends</h1>
+<p>Algorithmic pricing affects individual trips, but may have little effect on averages. Nevertheless, the driver account histories tell us about average trends as well.</p>
+<ul>
+<li><p><a href="../2026-uberdata-2/">Part 2</a> shows that, over the last several years in Toronto, trips have become cheaper, drivers have earned less per trip, and Uber takes about the same.</p></li>
+<li><p><a href="../2026-uberdriver-2#fig-earnings">Part 2</a> shows that driver earnings per trip have fallen by 15% to 20% on average over the last four years, after adjusting for inflation. The drop is mainly a result of the lower fares Uber is charging, and is felt more on longer trips than shorter trips.</p></li>
+<li><p>Other studies have claimed that Uber is increasing its take from each trip, but we don’t see that over the last few years in Toronto. Algorithmic variation is more complicated to communicate, but it’s a more effective strategy for Uber, and a worse outcome for many riders and drivers.</p></li>
 <li><p><a href="../2026-uberdata-2/">Part 2</a> also shows that the trends in rider fares from the driver account histories match the overall trends that we can see in the City of Toronto’s open data. Even though this is not a statistical sample of drivers, the result shows that the 60,000 trips display enough variety to capture many facets of the market.</p></li>
 <li><p>But what is a driver account history anyway? And what does an account statement look like? <a href="../2026-uberdata-1/">Part 1</a> walks through a driver account statement for a 2016 trip and a 2025 trip, showing how the various line items reveal information about trip finances.</p></li>
 </ul>
 </section>
 <section id="methodology" class="level1" data-number="3">
 <h1 data-number="3"><span class="header-section-number">3</span> Methodology</h1>
-<p>The driver account histories are loaded into a DuckDB database. The graphs and results are produced by R (tidyverse and ggplot2) and occasionally python code. In the early stages, all work was manual. More recently, Claude Code was used to carry out many of the experiments whose results are displayed. Internal consistency checks as well as manual checks have been used to validate the results. None of the text in this investigation comes from AI. I (Tom Slee) am responsible for any errors remaining.</p>
+<p>The driver account histories were loaded into a DuckDB database. The graphs and results were produced in R (tidyverse and ggplot2) and occasionally python.</p>
+<p>In the early stages, all work was manual. More recently, Claude Code was used to carry out most of the experiments and to draw the graphs. Internal consistency checks and manual checks have been used to validate the results.</p>
+<p>None of the text in this investigation comes from AI. I (Tom Slee) am responsible for any errors remaining.</p>
 
 
 </section>

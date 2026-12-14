@@ -8,7 +8,7 @@
 
 <meta name="author" content="Tom Slee">
 <meta name="author" content="Earla Phillips">
-<meta name="dcterms.date" content="2026-12-13">
+<meta name="dcterms.date" content="2026-12-14">
 <meta name="description" content="Part 2 of 4: a first look at average fares, driver earnings, and Uber’s share, for trips in Toronto.">
 
 <title>Uber’s Algorithms Part 2: Where The Money Goes, On Average – Tom Slee</title>
@@ -80,6 +80,11 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script type="application/json" class="js-hypothesis-config">
+{
+  "showHighlights": "whenSidebarOpen"
+}
+</script>
 <script async="" src="https://hypothes.is/embed.js"></script>
 <script>
   window.document.addEventListener("DOMContentLoaded", function (_event) {
@@ -216,7 +221,7 @@ ul.task-list li input[type="checkbox"] {
       <div>
       <div class="quarto-title-meta-heading">Published</div>
       <div class="quarto-title-meta-contents">
-        <p class="date">December 13, 2026</p>
+        <p class="date">December 14, 2026</p>
       </div>
     </div>
     
@@ -247,6 +252,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#fares" id="toc-fares" class="nav-link" data-scroll-target="#fares"><span class="header-section-number">2</span> Fares</a></li>
   <li><a href="#driver-earnings-per-trip" id="toc-driver-earnings-per-trip" class="nav-link" data-scroll-target="#driver-earnings-per-trip"><span class="header-section-number">3</span> Driver earnings per trip</a></li>
   <li><a href="#ubers-share" id="toc-ubers-share" class="nav-link" data-scroll-target="#ubers-share"><span class="header-section-number">4</span> Uber’s share</a></li>
+  <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion"><span class="header-section-number">5</span> Discussion</a></li>
   </ul>
 <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="index.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
 </nav>
@@ -261,11 +267,20 @@ ul.task-list li input[type="checkbox"] {
 
 
 
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>An overview of the main results, and links to all four parts of this series can be found in <a href="https://tomslee.net/essays/2026-uberdata-0/">Part 0</a>.</p>
+</div>
+</div>
+</div>
 <section id="introduction" class="level1" data-number="1">
 <h1 data-number="1"><span class="header-section-number">1</span> Introduction</h1>
 <p>The previous essay looked at individual trips in the account statements that drivers can request from Uber. Thanks to the generosity of six drivers, I have had access to a data set of over 60,000 trips, from 2016 through to October 2026. It’s not enough for a “statistical sample” but there’s a lot to be learned.</p>
 <p>This essay looks at averages. How have fares changed? How have driver earnings changed? And one of the perennial topics in ridehail systems: how much does Uber (and others, but let’s face it mainly Uber) take from each fare?</p>
-<p><em>(If you are an Uber driver and you would be prepared to get your account history from Uber and share it with me, I’ll give you a report to make sense of where the money from your trips has gone. Also, your data would make a valuable addition to solving some of the puzzles set out here. I’d keep it confidential, although I would give you credit as a project contributor if you want. Please email me at info@tomslee.net. )</em></p>
 </section>
 <section id="fares" class="level1 page-columns page-full" data-number="2">
 <h1 data-number="2"><span class="header-section-number">2</span> Fares</h1>
@@ -328,10 +343,21 @@ Figure&nbsp;4: Driver earnings (with and without extras such as Boost+ bonuses) 
 <div id="fig-earnings-long" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-earnings-long-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="img/earnings_long.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: Earnings per trip over time, compared to what would have been earned under the old rate card, for the one driver in the sample whose records go back to 2016. The lines are"><img src="img/earnings_long.png" class="img-fluid figure-img"></a>
+<a href="img/earnings_long.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;5: Earnings per trip over time, compared to what would have been earned under the old rate card, for the one driver in the sample whose records go back to 2016."><img src="img/earnings_long.png" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-earnings-long-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;5: Earnings per trip over time, compared to what would have been earned under the old rate card, for the one driver in the sample whose records go back to 2016. The lines are
+Figure&nbsp;5: Earnings per trip over time, compared to what would have been earned under the old rate card, for the one driver in the sample whose records go back to 2016.
+</figcaption>
+</figure>
+</div>
+<p><a href="#fig-driver-trip-length" class="quarto-xref">Figure&nbsp;6</a> shows driver earnings per kilometer (of trip length). Earnings for short trips are now essentially the same as they were before 2020, but earnings for longer trips have fallen.</p>
+<div id="fig-driver-trip-length" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-driver-trip-length-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="img/driver_trip_length.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;6: Driver earnings per kilometre on Toronto trips. The dotted lines indicate the introduction of algorithmic pricing."><img src="img/driver_trip_length.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-driver-trip-length-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: Driver earnings per kilometre on Toronto trips. The dotted lines indicate the introduction of algorithmic pricing.
 </figcaption>
 </figure>
 </div>
@@ -339,33 +365,33 @@ Figure&nbsp;5: Earnings per trip over time, compared to what would have been ear
 <section id="ubers-share" class="level1" data-number="4">
 <h1 data-number="4"><span class="header-section-number">4</span> Uber’s share</h1>
 <p>As we saw in <a href="../2026-uberdata-1/">Part 1</a>, Uber’s accounting has become increasingly complex, and Uber no longer takes just a fixed percentage of the trip fare. Parts 3 and 4 will look at how Uber has fine-tuned what it takes from different trips, and how various line items add and subtract from Uber’s take, from the driver pay, and from the passenger fare. The specifics of those adjustments matter a lot, but here we just look at the net result.</p>
-<p><a href="#fig-sankey-2026" class="quarto-xref">Figure&nbsp;6</a> shows how the customer fare has flowed through the system, for 8,000 trips driven by five drivers in 2026. The numbers in the diagram are not exact, but the overall shape of the flow should be reliable. Let’s walk through it.</p>
+<p><a href="#fig-sankey-2026" class="quarto-xref">Figure&nbsp;7</a> shows how the customer fare has flowed through the system, for 8,000 trips driven by five drivers in 2026. The numbers in the diagram are not exact, but the overall shape of the flow should be reliable. Let’s walk through it.</p>
 <p>Of the fare paid by the rider, Uber takes an initial cut of 38.7% (including the base commission and the booking fee), but passes some of that back to drivers in the form of incentives for selected trips. It is the responsibility of the driver to pay the harmonized sales tax (13% of the passenger fare) and Uber has to pay some city fees (typically $0.40 per trip) and there is a charge of $6.75 (?) for trips that start or end at Pearson airport.</p>
 <div id="fig-sankey-2026" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-sankey-2026-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="img/uberdriver_report_2026_0.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Figure&nbsp;6: "><img src="img/uberdriver_report_2026_0.png" id="fig-sankey-2026" class="img-fluid figure-img"></a>
+<a href="img/uberdriver_report_2026_0.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;7: "><img src="img/uberdriver_report_2026_0.png" id="fig-sankey-2026" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig quarto-uncaptioned" id="fig-sankey-2026-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;6
+Figure&nbsp;7
 </figcaption>
 </figure>
 </div>
 <p>The amount that Uber takes from fares has been a topic of continuing dispute. Uber <a href="https://medium.com/uber-under-the-hood/understanding-ubers-share-of-driver-earnings-899d5eb733bd">maintains</a> that its take rate is <a href="https://www.uber.com/us/en/newsroom/uber-comment-consumer-reports/">“around 20% in the U.S. and has remained at that level for years” and that its take has not increased in some time”</a> (see also <a href="https://www.uber.com/us/en/u/weekly-earnings/">Let’s talk about where Uber fares go each week</a>), while <a href="https://len-sherman.medium.com/ubers-long-and-winding-road-to-50-take-rates-1aaf4a574ae0">others</a> have said it is taking increasing amounts, up to 50% of the total.</p>
-<p>Let’s postpone asking “what is the right amount” for a moment and look at some different ways of describing the picture shown in <a href="#fig-sankey-2026" class="quarto-xref">Figure&nbsp;6</a>.</p>
-<p><a href="#fig-take-monthly" class="quarto-xref">Figure&nbsp;7</a> and <a href="#tbl-share-by-year" class="quarto-xref">Table&nbsp;1</a> show how Uber’s take has changed over time, using different measures, for trips in Toronto.</p>
+<p>Let’s postpone asking “what is the right amount” for a moment and look at some different ways of describing the picture shown in <a href="#fig-sankey-2026" class="quarto-xref">Figure&nbsp;7</a>.</p>
+<p><a href="#fig-take-monthly" class="quarto-xref">Figure&nbsp;8</a> and <a href="#tbl-share-by-year" class="quarto-xref">Table&nbsp;1</a> show how Uber’s take has changed over time, using different measures, for trips in Toronto.</p>
 <ul>
 <li><p><em>Share of gross bookings.</em> The numbers shown in the figure are one way to calculate a take rate. The fare is split between the driver, Uber, and third-parties (cities and airports and taxes), and for the trips here Uber’s take rate is 25.9%, with the driver taking just over half of the fare (54.6%). This maps reasonably well to Uber’s claimed take rate.</p></li>
 <li><p><em>Share of net fare.</em> Another approach is to leave the taxes and fees out of the calculation, which leaves Uber with about a third (32%) and the drivers with two-thirds (68%) of the total.</p></li>
 <li><p><em>All but the driver’s share.</em> From the driver’s point of view, the fraction of the passenger fare they get has shrunk from about 80% in 2016, to around 65% or 70% after Uber became part of the normal economy with sales taxes and other obligations, to about 55% now. Calculated this way, Uber’s take is everything but the driver’s 54.6%, which is 45.4% of the total, which is similar to the figure spelled out by Len Sherman.</p>
-<p><a href="#fig-take-monthly" class="quarto-xref">Figure&nbsp;7</a> shows each of these measures over time, and <a href="#tbl-share-by-year" class="quarto-xref">Table&nbsp;1</a> gives numerical values for the net fare and gross bookings measures.</p>
+<p><a href="#fig-take-monthly" class="quarto-xref">Figure&nbsp;8</a> shows each of these measures over time, and <a href="#tbl-share-by-year" class="quarto-xref">Table&nbsp;1</a> gives numerical values for the net fare and gross bookings measures.</p>
 <div id="fig-take-monthly" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-take-monthly-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="img/take_monthly.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Figure&nbsp;7: Uber’s average share of the fare, for each month, from the driver accounts. The three lines show the different measures of “Uber’s share”: see the text for more discussion."><img src="img/take_monthly.png" class="img-fluid figure-img"></a>
+<a href="img/take_monthly.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;8: Uber’s average share of the fare, for each month, from the driver accounts. The three lines show the different measures of “Uber’s share”: see the text for more discussion. The grey band is the time when booking fees were not recorded, but we have added it back at $2.75. The dotted lines show the onset of different algorithmic pricing models: their importance becomes more clear in Parts 3 and 4."><img src="img/take_monthly.png" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-take-monthly-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;7: Uber’s average share of the fare, for each month, from the driver accounts. The three lines show the different measures of “Uber’s share”: see the text for more discussion.
+Figure&nbsp;8: Uber’s average share of the fare, for each month, from the driver accounts. The three lines show the different measures of “Uber’s share”: see the text for more discussion. The grey band is the time when booking fees were not recorded, but we have added it back at $2.75. The dotted lines show the onset of different algorithmic pricing models: their importance becomes more clear in Parts 3 and 4.
 </figcaption>
 </figure>
 </div></li>
@@ -373,14 +399,14 @@ Figure&nbsp;7: Uber’s average share of the fare, for each month, from the driv
 <div id="tbl-share-by-year" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-share-by-year-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;1: Uber’s share of the net fare, of gross bookings, and of everything but the driver’s earnings. The numbers are for a small sample of drivers in Toronto and Ottawa, averaged over each year. The grey band is the time when booking fees were not recorded, but we have added it back at $2.75. The dotted lines show the onset of different algorithmic pricing models: their importance becomes more clear in Parts 3 and 4.
+Table&nbsp;1: Uber’s share of the net fare, of gross bookings, and of everything but the driver’s earnings. The values include the correction for the missing booking fees in 2029 to 2021.
 </figcaption>
 <div aria-describedby="tbl-share-by-year-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
 <colgroup>
-<col style="width: 6%">
+<col style="width: 8%">
 <col style="width: 29%">
-<col style="width: 39%">
+<col style="width: 37%">
 <col style="width: 25%">
 </colgroup>
 <thead>
@@ -394,86 +420,96 @@ Table&nbsp;1: Uber’s share of the net fare, of gross bookings, and of everythi
 <tbody>
 <tr class="odd">
 <td>2019</td>
-<td style="text-align: right;">19.7</td>
+<td style="text-align: right;">36.1</td>
+<td style="text-align: right;">32.0</td>
 <td style="text-align: right;">17.1</td>
-<td style="text-align: right;">30.3</td>
 </tr>
 <tr class="even">
 <td>2020</td>
-<td style="text-align: right;">21.8</td>
-<td style="text-align: right;">18.7</td>
+<td style="text-align: right;">36.9</td>
+<td style="text-align: right;">32.5</td>
 <td style="text-align: right;">32.9</td>
 </tr>
 <tr class="odd">
 <td>2021</td>
-<td style="text-align: right;">37.5</td>
-<td style="text-align: right;">31.2</td>
+<td style="text-align: right;">40.9</td>
+<td style="text-align: right;">34.3</td>
 <td style="text-align: right;">48.0</td>
 </tr>
 <tr class="even">
 <td>2022</td>
 <td style="text-align: right;">37.9</td>
-<td style="text-align: right;">31.2</td>
-<td style="text-align: right;">48.9</td>
+<td style="text-align: right;">31.0</td>
+<td style="text-align: right;">49.1</td>
 </tr>
 <tr class="odd">
 <td>2023</td>
 <td style="text-align: right;">37.5</td>
-<td style="text-align: right;">31.0</td>
+<td style="text-align: right;">30.7</td>
 <td style="text-align: right;">48.3</td>
 </tr>
 <tr class="even">
 <td>2024</td>
 <td style="text-align: right;">33.9</td>
-<td style="text-align: right;">30.7</td>
-<td style="text-align: right;">40.1</td>
+<td style="text-align: right;">27.8</td>
+<td style="text-align: right;">45.8</td>
 </tr>
 <tr class="odd">
 <td>2025</td>
 <td style="text-align: right;">35.3</td>
 <td style="text-align: right;">28.7</td>
-<td style="text-align: right;">47.4</td>
+<td style="text-align: right;">47.6</td>
 </tr>
 <tr class="even">
 <td>2026</td>
 <td style="text-align: right;">33.3</td>
 <td style="text-align: right;">26.7</td>
-<td style="text-align: right;">46.5</td>
+<td style="text-align: right;">46.6</td>
 </tr>
 </tbody>
 </table>
 </div>
 </figure>
 </div>
-<p>Perhaps we should not get too caught up in the proper definition of take rate? Instead, we can make a couple of fairly clear observations:</p>
-<ul>
-<li>In its early years of operation, drivers were able to earn a living from Uber because the company was essentially parasitic on the safe and reliable infrastructure on which it relies, and which is paid for by taxes and city fees.</li>
-<li>Starting during the Covid crisis of 2021, Uber increased its share of the fare (in Toronto, at least) to an average of about a third of the net fare, cutting further into driver earnings.</li>
-</ul>
+<p><a href="#fig-uber-trip-length" class="quarto-xref">Figure&nbsp;9</a> shows that Uber’s take does vary with trip distance. Until the introduction of Upfront Fares in 2024, Uber took more from short trips than from longer trips. The “rebalancing” of fares, to use Uber’s phrase, has ended up with Uber taking more from longer trips. The change is largely due to the change in booking fee, from a fixed amount to an amount that increases with distance.</p>
+<div id="fig-uber-trip-length" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-uber-trip-length-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="img/uber_trip_length.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;9: Uber’s take (as percent of the net fare) for trips of different lengths. While Uber used to take more from short trips than from long trips, the company now takes more from long trips."><img src="img/uber_trip_length.png" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-uber-trip-length-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9: Uber’s take (as percent of the net fare) for trips of different lengths. While Uber used to take more from short trips than from long trips, the company now takes more from long trips.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="discussion" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Discussion</h1>
+<p>Perhaps we should not get too caught up in the proper definition of take rate?</p>
 <p>Of course driver earnings depend not only on the driver’s share of the pie, but also on the size of the pie. And this post has focused on the average, but the average is not the whole story, especially when it comes to algorithmic pricing and upfront fares for drivers.</p>
-<p>For example, <a href="#fig-statement-airport" class="quarto-xref">Figure&nbsp;8</a> and <a href="#fig-sankey-airport" class="quarto-xref">Figure&nbsp;9</a> describe an anonymized 2025 trip with pickup at Pearson airport. Uber takes a lower base commission (18%) for airport trips than for others, but that is compensated for by an additional 3% <em>commission_adjustment</em>, and an “upfront adjustment” to the passenger fare of $4.82. Also, airport trips are longer than most so the distance-based booking fee is a hefty $9.55.</p>
+<p>For example, <a href="#fig-statement-airport" class="quarto-xref">Figure&nbsp;10</a> and <a href="#fig-sankey-airport" class="quarto-xref">Figure&nbsp;11</a> describe an anonymized 2025 trip with pickup at Pearson airport. Uber takes a lower base commission (18%) for airport trips than for others, but that is compensated for by an additional 3% <em>commission_adjustment</em>, and an “upfront adjustment” to the passenger fare of $4.82. Also, airport trips are longer than most so the distance-based booking fee is a hefty $9.55.</p>
 <p>The end result is that, despite an airport surcharge passthrough fee of $5.67 (which has since increased), Uber claims a higher-than average one-third of the gross bookings as revenue, and the driver gets earnings that are less than half of the gross bookings.</p>
 <div id="fig-statement-airport" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-statement-airport-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="img/trip_statement_2025_airport.png" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Figure&nbsp;8: Driver account statement for a single trip in 2025 with pickup at Pearson International Airport."><img src="img/trip_statement_2025_airport.png" class="img-fluid figure-img"></a>
+<a href="img/trip_statement_2025_airport.png" class="lightbox" data-gallery="quarto-lightbox-gallery-10" title="Figure&nbsp;10: Driver account statement for a single trip in 2025 with pickup at Pearson International Airport."><img src="img/trip_statement_2025_airport.png" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-statement-airport-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8: Driver account statement for a single trip in 2025 with pickup at Pearson International Airport.
+Figure&nbsp;10: Driver account statement for a single trip in 2025 with pickup at Pearson International Airport.
 </figcaption>
 </figure>
 </div>
 <div id="fig-sankey-airport" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-sankey-airport-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="img/trip_sankey_2025_airport.png" class="lightbox" data-gallery="quarto-lightbox-gallery-9" title="Figure&nbsp;9: Where the money goes, for a single trip in 2025 with pickup at Pearson International Airport."><img src="img/trip_sankey_2025_airport.png" class="img-fluid figure-img"></a>
+<a href="img/trip_sankey_2025_airport.png" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Figure&nbsp;11: Where the money goes, for a single trip in 2025 with pickup at Pearson International Airport."><img src="img/trip_sankey_2025_airport.png" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sankey-airport-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;9: Where the money goes, for a single trip in 2025 with pickup at Pearson International Airport.
+Figure&nbsp;11: Where the money goes, for a single trip in 2025 with pickup at Pearson International Airport.
 </figcaption>
 </figure>
 </div>
-<p>But further discussion of these topics must wait for later essays…</p>
+<p>Part 3 and Part 4 continue these topics in more detail.</p>
 
 
 </section>

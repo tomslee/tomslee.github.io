@@ -8,7 +8,7 @@
 
 <meta name="author" content="Tom Slee">
 <meta name="author" content="Earla Phillips">
-<meta name="dcterms.date" content="2026-12-13">
+<meta name="dcterms.date" content="2026-12-14">
 <meta name="description" content="Part 4 of 4: Finally, this series gets to trip-by-trip algorithmic pricing.">
 
 <title>Uber’s Algorithms Part 4: How Uber Charges Different Prices for the Same Trip – Tom Slee</title>
@@ -80,6 +80,11 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script type="application/json" class="js-hypothesis-config">
+{
+  "showHighlights": "whenSidebarOpen"
+}
+</script>
 <script async="" src="https://hypothes.is/embed.js"></script>
 <script>
   window.document.addEventListener("DOMContentLoaded", function (_event) {
@@ -243,7 +248,7 @@ window.Quarto = {
       <div>
       <div class="quarto-title-meta-heading">Published</div>
       <div class="quarto-title-meta-contents">
-        <p class="date">December 13, 2026</p>
+        <p class="date">December 14, 2026</p>
       </div>
     </div>
     
@@ -286,7 +291,16 @@ window.Quarto = {
 
 
 
-<p><em>(If you are an Uber driver and you would be prepared to get your account history from Uber and share it with me, I’ll give you a report to make sense of where the money from your trips has gone. Also, your data would make a valuable addition to solving some of the puzzles set out here. I’ll keep it confidential, although I would give you credit as a project contributor if you want. Please email me at info@tomslee.net. )</em></p>
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>An overview of the main results, and links to all four parts of this series can be found in <a href="https://tomslee.net/essays/2026-uberdata-0/">Part 0</a>.</p>
+</div>
+</div>
+</div>
 <section id="different-fares-for-very-similar-trips" class="level1" data-number="1">
 <h1 data-number="1"><span class="header-section-number">1</span> Different fares for very similar trips</h1>
 <p>On a weekday night last spring, the fare for one 1.4 km trip in Toronto was $4.90[^1] while an almost identical trip fifteen minutes later cost $7.24. The erratic pricing is not limited to the rider: the driver earned $3.29 for the first trip and got paid $5.01 for the second, while Uber took $0.61 in the first trip and $2.23 in the second.</p>
@@ -296,10 +310,10 @@ window.Quarto = {
 <p>And it’s not just a few trips that are affected. The table below shows that groups of similar trips have big ranges for the fare, the driver earning, and Uber’s share. In the table, Group 1 trips are downtown trips (1 to 4 km, 5 to 10 minutes, weekday afternoons), Group 2 represents 3-6 km trips outside downtown, on a weekday morning, and Group 3 holds trips that are 7-10 km and 10-15 minutes, outside downtown on a weekday morning.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 24%">
-<col style="width: 26%">
-<col style="width: 24%">
-<col style="width: 24%">
+<col style="width: 10%">
+<col style="width: 34%">
+<col style="width: 32%">
+<col style="width: 22%">
 </colgroup>
 <thead>
 <tr class="header">

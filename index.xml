@@ -10,7 +10,67 @@
 <atom:link href="https://tomslee.net/index.xml" rel="self" type="application/rss+xml"/>
 <description>Personal web site</description>
 <generator>quarto-1.10.18</generator>
-<lastBuildDate>Sun, 15 Nov 2026 15:14:31 GMT</lastBuildDate>
+<lastBuildDate>Mon, 14 Dec 2026 15:30:40 GMT</lastBuildDate>
+<item>
+  <title>Uber’s Algorithms: A Four-Part Investigation</title>
+  <dc:creator>Tom Slee</dc:creator>
+  <dc:creator>Earla Phillips</dc:creator>
+  <link>https://tomslee.net/essays/2026-uberdata-0/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><em>If you are an Uber driver and you would be prepared to get your account history from Uber and share it, I’ll give you a report to make sense of where the money from your trips has gone. Also, your data could make a valuable addition to solving some of the unsolved puzzles set out here. I’d keep personal details confidential, and would give you credit as a project contributor if you want. Please email me at info@tomslee.net.</em></p>
+</div>
+</div>
+</div>
+<p>The individual parts of this investigation are <a href="../2026-uberdata-1/">Part 1</a>, <a href="../2026-uberdata-2/">Part 2</a>, <a href="../2026-uberdata-3/">Part 3</a>, <a href="../2026-uberdata-4/">Part 4</a>.</p>
+<section id="algorithmic-pricing" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Algorithmic pricing</h1>
+<p>The conclusions about algorithmic fares and driver pay appear at the end of this four-part series, so let’s work backwards from there…</p>
+<ul>
+<li><p>Uber’s algorithmic strategy extracts as much money as possible from both riders and drivers. The company seeks to charge as much and pay as little as the market will stand, and uses algorithmic pricing to accomplish these goals.</p></li>
+<li><p><a href="../2026-uberdata-4/">Part 4</a> shows that Uber’s algorithms offer drivers pay that often varies by around 30% for essentially identical trips, and increase or decrease the fare for essentially identical trips in Toronto, often by +/-20%. Riders may pay fares that differ by around 40% for very similar trips.</p></li>
+<li><p><a href="../2026-uberdata-4/">Part 4</a> also shows how Uber implements its strategy through the use of two “levers” that increase or decrease fares and driver earnings for individual trips, without disclosing to the rider or driver, and in ways that the rider or driver cannot see or anticipate. These levers appear as distinct line items on driver account statements, which we have access to through driver account histories.</p></li>
+<li><p><a href="../2026-uberdata-3/">Part 3</a> shows that the algorithmic pricing is implemented as adjustments to a “rate card fare” that has itself been unbundled over time. Instead of a simple fare with well-known per-kilometre, per-minute, base fare and commission components across the city, Uber has carved the city into zones: it now sets its standard fare differently for the centre of the city, outside the centre, and for Pearson airport trips. It also sets the fare differently depending on the time of day and day of week. This increasingly variable standard fare is the starting point for trips, on top of which the algorithmic levers in Part 4 add further variation.</p></li>
+<li><p>By varying fares and pay, Uber solves two problems for the company. Uber wants to take as much money per trip as possible, but also wants to have as many trips as possible. If Uber had to set a single price, these two would be in tension: a high fare (and low pay) gives Uber more money per trip, but risks turning away both riders and drivers. A low fare and high pay does the opposite. By algorithmically tuning the fare and driver earnings, Uber achieves both goals.</p></li>
+<li><p>Among other benefits to the company, algorithmic pricing provides Uber with valuable information they can use to improve their own outcome at a cost to drivers and riders. The responses to different prices and offers tell Uber about price sensitivity – how much riders are willing to pay for a particular trip, and how much they need to pay drivers to keep them accepting trip requests – and they can use this to set prices in the future.</p></li>
+</ul>
+</section>
+<section id="driver-pay-and-other-trends" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Driver pay and other trends</h1>
+<p>Algorithmic pricing affects individual trips, but may have little effect on averages. Nevertheless, the driver account histories tell us about average trends as well.</p>
+<ul>
+<li><p><a href="../2026-uberdata-2/">Part 2</a> shows that, over the last several years in Toronto, trips have become cheaper, drivers have earned less per trip, and Uber takes about the same.</p></li>
+<li><p><a href="../2026-uberdriver-2#fig-earnings">Part 2</a> shows that driver earnings per trip have fallen by 15% to 20% on average over the last four years, after adjusting for inflation. The drop is mainly a result of the lower fares Uber is charging, and is felt more on longer trips than shorter trips.</p></li>
+<li><p>Other studies have claimed that Uber is increasing its take from each trip, but we don’t see that over the last few years in Toronto. Algorithmic variation is more complicated to communicate, but it’s a more effective strategy for Uber, and a worse outcome for many riders and drivers.</p></li>
+<li><p><a href="../2026-uberdata-2/">Part 2</a> also shows that the trends in rider fares from the driver account histories match the overall trends that we can see in the City of Toronto’s open data. Even though this is not a statistical sample of drivers, the result shows that the 60,000 trips display enough variety to capture many facets of the market.</p></li>
+<li><p>But what is a driver account history anyway? And what does an account statement look like? <a href="../2026-uberdata-1/">Part 1</a> walks through a driver account statement for a 2016 trip and a 2025 trip, showing how the various line items reveal information about trip finances.</p></li>
+</ul>
+</section>
+<section id="methodology" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Methodology</h1>
+<p>The driver account histories were loaded into a DuckDB database. The graphs and results were produced in R (tidyverse and ggplot2) and occasionally python.</p>
+<p>In the early stages, all work was manual. More recently, Claude Code was used to carry out most of the experiments and to draw the graphs. Internal consistency checks and manual checks have been used to validate the results.</p>
+<p>None of the text in this investigation comes from AI. I (Tom Slee) am responsible for any errors remaining.</p>
+
+
+</section>
+
+ ]]></description>
+  <category>Uber Data</category>
+  <guid>https://tomslee.net/essays/2026-uberdata-0/</guid>
+  <pubDate>Mon, 14 Dec 2026 15:30:40 GMT</pubDate>
+  <media:content url="https://tomslee.net/essays/2026-uberdata-0/img/header.png" medium="image" type="image/png" height="178" width="144"/>
+</item>
 <item>
   <title>Yet Another Introduction to Quantum Computing</title>
   <dc:creator>Tom Slee</dc:creator>
@@ -359,7 +419,7 @@ Figure&nbsp;8: Are there problems for which quantum computers have an advantage,
   <category>Uncertainties</category>
   <category>Quantum Computing</category>
   <guid>https://tomslee.net/uncertainties/qcintro/</guid>
-  <pubDate>Sun, 15 Nov 2026 15:14:31 GMT</pubDate>
+  <pubDate>Mon, 14 Dec 2026 15:30:03 GMT</pubDate>
   <media:content url="https://tomslee.net/uncertainties/qcintro/images/clipboard-3934556282.png" medium="image" type="image/png" height="186" width="144"/>
 </item>
 <item>
@@ -896,7 +956,7 @@ Young, Mischa, Jeff Allen, and Steven Farber. 2020. <span>“Measuring When Uber
   <category>Uncertainties</category>
   <category>Uber</category>
   <guid>https://tomslee.net/uncertainties/ridehail-simulation/</guid>
-  <pubDate>Sun, 15 Nov 2026 15:14:31 GMT</pubDate>
+  <pubDate>Mon, 14 Dec 2026 15:30:03 GMT</pubDate>
   <media:content url="https://tomslee.net/uncertainties/ridehail-simulation/header.png" medium="image" type="image/png" height="105" width="144"/>
 </item>
 <item>
@@ -3859,52 +3919,6 @@ Note
   <category>blog archive</category>
   <guid>https://tomslee.net/posts/2016-12-31-2016-media/</guid>
   <pubDate>Sat, 31 Dec 2016 23:36:55 GMT</pubDate>
-</item>
-<item>
-  <title>Why is Airbnb offering a bonus for new hosts in Vancouver?</title>
-  <dc:creator>Tom Slee</dc:creator>
-  <link>https://tomslee.net/posts/2016-08-29-why-is-airbnb-offering-a-bonus-for-new-hosts-in-vancouver/</link>
-  <description><![CDATA[ 
-
-
-
-
-
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>This page has been migrated from an earlier version of this site. Links and images may be broken.</p>
-</div>
-</div>
-<pre><code>            Here's an odd thing.&nbsp;Airbnb has a [new program in Vancouver](http://blog.airbnb.com/yvrdeals/), offering $250 cash bonus for first-time hosts. It's odd for two&nbsp;reasons. First,&nbsp;the company has been under pressure for exacerbating the city's housing affordability crisis (Vancouver's housing market is [the most expensive in North America](http://globalnews.ca/news/2477598/vancouver-ranked-3rd-least-affordable-housing-market-in-the-world-survey/)), so this looks like asking for more trouble. Second, Airbnb in Vancouver is already going gangbusters, so why does Airbnb feel the need to pay out to attract new hosts?</code></pre>
-<p>Here is a chart that shows what I mean by&nbsp;“gangbusters”. The y axis is the total&nbsp;reviews&nbsp;per month for a set of North American cities, with Vancouver picked out in bold red. The total number of visits is probably about one-and-a-half times this number, so it’s a measure of overall Airbnb traffic in the city. You can see there is a seasonal trend, with traffic&nbsp;dropping off over winter and picking up again in summer, but it’s pretty clear that this summer’s peak is well above last summer for most of these cities. Vancouver is now&nbsp;running at&nbsp;well over twice the volume of last year. (Click to expand, and hit the back button to return to the post)</p>
-<p><a href="http://whimsley.s3.amazonaws.com/wordpress/wp-content/uploads/2016/08/vancouver_11.png"><img src="http://whimsley.s3.amazonaws.com/wordpress/wp-content/uploads/2016/08/vancouver_11.png" class="img-fluid" alt="vancouver_1"></a>But there’s another way of looking at this growth. Vancouver is again highlighted in bold red in the chart below, which unpacks the overall traffic shown above. The x axis is the number of listings in the city, and the y axis is the average occupancy rate measured as the&nbsp;number of reviews per month per listing. Multiply them together and you get the total traffic for the city.</p>
-<p>For most cities the trend is to more&nbsp;listings, with&nbsp;the occupancy rate&nbsp;going&nbsp;through the same seasonal trend we saw up above. (Although Philadelphia and Chicago&nbsp;are not doing so great, and San Francisco (the curly green line) seems to have&nbsp;hit a limit of listings, probably because of the drastic action Airbnb is taking to legitimize itself in that city. But that’s another story.)</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="http://whimsley.s3.amazonaws.com/wordpress/wp-content/uploads/2016/08/vancouver_2.png"><img src="http://whimsley.s3.amazonaws.com/wordpress/wp-content/uploads/2016/08/vancouver_2.png" class="img-fluid figure-img"></a></p>
-<figcaption>vancouver_2</figcaption>
-</figure>
-</div>
-<p>An increase in traffic can come about two ways: more listings, or higher occupancy, and there’s a bit of a trade-off between the two. So Toronto and Montreal (yellow and brown) have seen a rapid&nbsp;growth in the number of listings and the occupancy rate has grown significantly, but not massively. Meanwhile Vancouver has not seen such a rapid growth in the number of listings, but the occupancy rate is growing like topsy.</p>
-<p>Now if a hotel was counted as a single listing it would be way to the top left of this chart, while Airbnb wants to claim that its hosts are only occasionally renting out the place in which they live – which translates into the bottom right. The fact that Vancouver listings are getting used more often could be bad news for Airbnb in its battle for legitimacy, so if it can attract more hosts they may take up some of the slack and move the&nbsp;line out to the right and down a bit.</p>
-<p>To step back a bit, you do have to wonder if “bottom right” or “top left” makes much of a difference from the actual affordability and neighbourhood impact perspective. If you live in an apartment building and every other person rents out their place once a month, that’s the same impact in terms of traffic, extra utilities and the other things people complain about than a small number of people renting out their places all the time. And thousands of tourists&nbsp;staying in a small neighbourhood will have a similar impact (good and bad) in some ways if they are scattered across many listings or huddled together in a few. And what about the impact on house prices in high-traffic hotspots? It’s not obvious to me that a large number of low-occupancy listings&nbsp;has less of an impact than a small number of high-occupancy listings, though I could be convinced either way.</p>
-<p>Anyway, I feel pretty confident that Airbnb is making its offer to offset the bad image that goes with the high-occupancy rates that Vancouver is now experiencing.&nbsp;And if there’s an offer for Seattle hosts, well that will confirm my suspicions.</p>
-<p><strong>Update:</strong>&nbsp;Thanks to Caroline O’Donovan for pointing me to <a href="https://www.facebook.com/TheMountaineers/photos/a.390506682724.166603.137083717724/10153981442407725/?type=3&amp;theater">this</a>: an Airbnb host promotion in Seattle.&nbsp;Suspicions confirmed!</p>
-
-
-
- ]]></description>
-  <category>blog archive</category>
-  <guid>https://tomslee.net/posts/2016-08-29-why-is-airbnb-offering-a-bonus-for-new-hosts-in-vancouver/</guid>
-  <pubDate>Mon, 29 Aug 2016 05:01:35 GMT</pubDate>
 </item>
 </channel>
 </rss>
