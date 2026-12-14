@@ -28,7 +28,8 @@ callout-appearance: simple
 fig-cap-location: bottom
 image: ./img/header.png
 comments:
-  hypothesis: true
+  hypothesis:
+    showHighlights: whenSidebarOpen
 format:
   html:
     title-block-banner: DarkCyan
