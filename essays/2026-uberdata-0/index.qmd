@@ -62,7 +62,7 @@ format:
           \usepackage{mdframed}
 ---
 
-::: {.callout-note}
+::: callout-note
 *If you are an Uber driver and you would be prepared to get your account history from Uber and share it, I'll give you a report to make sense of where the money from your trips has gone.
 Also, your data could make a valuable addition to solving some of the unsolved puzzles set out here.
 I'd keep personal details confidential, and would give you credit as a project contributor if you want.
@@ -73,19 +73,18 @@ Please email me at info\@tomslee.net.*
 
 The individual parts of this investigation are [Part 1](../2026-uberdata-1/), [Part 2](../2026-uberdata-2/), [Part 3](../2026-uberdata-3/), [Part 4](../2026-uberdata-4/).
 
-The conclusions appear at the end of this four-part series, so let's work backwards from there...
+## Algorithmic pricing
 
-- Uber is exercising its market power in Toronto to extract as much money as possible from riders and drivers.
+The conclusions about algorithmic fares and driver pay appear at the end of this four-part series, so let's work backwards from there...
+
+- Uber's algorithmic strategy extracts as much money as possible from both riders and drivers.
   The company seeks to charge as much and pay as little as the market will stand, and uses algorithmic pricing to accomplish these goals.
 
-- Uber implements its strategy through the use of two "levers" that increase or decrease fares and driver earnings for individual trips, without disclosing to the rider or driver, and in ways that the rider or driver cannot see or anticipate.
+- [Part 4](../2026-uberdata-4/) shows that Uber's algorithms offer drivers pay that often varies by around 30% for essentially identical trips, and increase or decrease the fare for essentially identical trips in Toronto, often by +/-20%.
+  Riders may pay fares that differ by around 40% for very similar trips.
+
+- [Part 4](../2026-uberdata-4/) also shows how Uber implements its strategy through the use of two "levers" that increase or decrease fares and driver earnings for individual trips, without disclosing to the rider or driver, and in ways that the rider or driver cannot see or anticipate.
   These levers appear as distinct line items on driver account statements, which we have access to through driver account histories.
-
-- [Part 4](../2026-uberdata-4/) shows that Uber's algorithmic pricing changes the fares for essentially identical trips in Toronto up or down by 20%, so riders may be paying fares that differ by around 40% for very similar trips.
-  This provides Uber with valuable information about price sensitivity, telling the company how much riders are willing to pay for a particular trip.
-
-- [Part 4](../2026-uberdata-4/) also shows that Uber's algorithms offer drivers pay that varies by around 30% for essentially identical trips.
-  Again, this provides Uber with valuable information about how much they need to pay drivers to keep them accepting trip requests.
 
 - [Part 3](../2026-uberdata-3/) shows that the algorithmic pricing is implemented as adjustments to a "rate card fare" that has itself been unbundled over time.
   Instead of a simple fare with well-known per-kilometre, per-minute, base fare and commission components across the city, Uber has carved the city into zones: it now sets its standard fare differently for the centre of the city, outside the centre, and for Pearson airport trips.
@@ -98,9 +97,21 @@ The conclusions appear at the end of this four-part series, so let's work backwa
   A low fare and high pay does the opposite.
   By algorithmically tuning the fare and driver earnings, Uber achieves both goals.
 
+- Among other benefits to the company, algorithmic pricing provides Uber with valuable information they can use to improve their own outcome at a cost to drivers and riders.
+  The responses to different prices and offers tell Uber about price sensitivity – how much riders are willing to pay for a particular trip, and how much they need to pay drivers to keep them accepting trip requests – and they can use this to set prices in the future.
+
+## Driver pay and other trends
+
+Algorithmic pricing affects individual trips, but may have little effect on averages.
+Nevertheless, the driver account histories tell us about average trends as well.
+
 - [Part 2](../2026-uberdata-2/) shows that, over the last several years in Toronto, trips have become cheaper, drivers have earned less per trip, and Uber takes about the same.
-  Other studies have claimed that Uber is increasing its take from each trip, but we don't see that over the last few years in Toronto.
-  Both tactics would be ways for Uber to use its market power to extract value from riders and drivers: algorithmic variation is more complicated to communicate, but it's a more effective strategy for Uber, and a worse outcome for many riders and drivers.
+
+- [Part 2](../2026-uberdriver-2#fig-earnings) shows that driver earnings per trip have fallen by 15% to 20% on average over the last four years, after adjusting for inflation.
+  The drop is mainly a result of the lower fares Uber is charging, and is felt more on longer trips than shorter trips.
+
+- Other studies have claimed that Uber is increasing its take from each trip, but we don't see that over the last few years in Toronto.
+  Algorithmic variation is more complicated to communicate, but it's a more effective strategy for Uber, and a worse outcome for many riders and drivers.
 
 - [Part 2](../2026-uberdata-2/) also shows that the trends in rider fares from the driver account histories match the overall trends that we can see in the City of Toronto's open data.
   Even though this is not a statistical sample of drivers, the result shows that the 60,000 trips display enough variety to capture many facets of the market.
@@ -111,10 +122,12 @@ The conclusions appear at the end of this four-part series, so let's work backwa
 
 # Methodology
 
-The driver account histories are loaded into a DuckDB database.
-The graphs and results are produced by R (tidyverse and ggplot2) and occasionally python code.
+The driver account histories were loaded into a DuckDB database.
+The graphs and results were produced in R (tidyverse and ggplot2) and occasionally python.
+
 In the early stages, all work was manual.
-More recently, Claude Code was used to carry out many of the experiments whose results are displayed.
-Internal consistency checks as well as manual checks have been used to validate the results.
+More recently, Claude Code was used to carry out most of the experiments and to draw the graphs.
+Internal consistency checks and manual checks have been used to validate the results.
+
 None of the text in this investigation comes from AI.
 I (Tom Slee) am responsible for any errors remaining.

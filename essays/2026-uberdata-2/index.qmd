@@ -71,7 +71,7 @@ format:
           \usepackage{mdframed}
 ---
 
-::: {.callout-note}
+::: callout-note
 An overview of the main results, and links to all four parts of this series can be found in [Part 0](https://tomslee.net/essays/2026-uberdata-0/).
 :::
 
@@ -140,7 +140,12 @@ After a few months Uber changed the algorithms it uses for pricing (more on that
 @fig-earnings-long extends the earnings-per-trip graph for the single driver in the sample whose record goes back further than 2023.
 Any data for a single driver is only suggestive, but if borne out by others it would suggest that the recent trend is part of a continuing fall in driver pay.
 
-![Earnings per trip over time, compared to what would have been earned under the old rate card, for the one driver in the sample whose records go back to 2016. The lines are](img/earnings_long.png){#fig-earnings-long}
+![Earnings per trip over time, compared to what would have been earned under the old rate card, for the one driver in the sample whose records go back to 2016. ](img/earnings_long.png){#fig-earnings-long}
+
+@fig-driver-trip-length shows driver earnings per kilometer (of trip length).
+Earnings for short trips are now essentially the same as they were before 2020, but earnings for longer trips have fallen.
+
+![Driver earnings per kilometre on Toronto trips. The dotted lines indicate the introduction of algorithmic pricing.](img/driver_trip_length.png){#fig-driver-trip-length}
 
 # Uber's share
 
@@ -176,31 +181,34 @@ Let's postpone asking "what is the right amount" for a moment and look at some d
 
   @fig-take-monthly shows each of these measures over time, and @tbl-share-by-year gives numerical values for the net fare and gross bookings measures.
 
-  ![Uber's average share of the fare, for each month, from the driver accounts. The three lines show the different measures of "Uber's share": see the text for more discussion.](img/take_monthly.png){#fig-take-monthly}
+  ![Uber's average share of the fare, for each month, from the driver accounts. The three lines show the different measures of "Uber's share": see the text for more discussion. The grey band is the time when booking fees were not recorded, but we have added it back at \$2.75. The dotted lines show the onset of different algorithmic pricing models: their importance becomes more clear in Parts 3 and 4.](img/take_monthly.png){#fig-take-monthly}
 
 ::: {#tbl-share-by-year}
-  | Year | Percent of net fare | Percent of gross bookings | All but earnings |
-  | ---- | ------------------: | ------------------------: | ---------------: |
-  | 2019 |                19.7 |                      17.1 |             30.3 |
-  | 2020 |                21.8 |                      18.7 |             32.9 |
-  | 2021 |                37.5 |                      31.2 |             48.0 |
-  | 2022 |                37.9 |                      31.2 |             48.9 |
-  | 2023 |                37.5 |                      31.0 |             48.3 |
-  | 2024 |                33.9 |                      30.7 |             40.1 |
-  | 2025 |                35.3 |                      28.7 |             47.4 |
-  | 2026 |                33.3 |                      26.7 |             46.5 |
+  | Year   | Percent of net fare   | Percent of gross bookings   | All but earnings   |
+  | ------ | --------------------: | --------------------------: | -----------------: |
+  | 2019   |                  36.1 |                        32.0 |               17.1 |
+  | 2020   |                  36.9 |                        32.5 |               32.9 |
+  | 2021   |                  40.9 |                        34.3 |               48.0 |
+  | 2022   |                  37.9 |                        31.0 |               49.1 |
+  | 2023   |                  37.5 |                        30.7 |               48.3 |
+  | 2024   |                  33.9 |                        27.8 |               45.8 |
+  | 2025   |                  35.3 |                        28.7 |               47.6 |
+  | 2026   |                  33.3 |                        26.7 |               46.6 |
 
 Uber's share of the net fare, of gross bookings, and of everything but the driver's earnings.
-The numbers are for a small sample of drivers in Toronto and Ottawa, averaged over each year.
-The grey band is the time when booking fees were not recorded, but we have added it back at \$2.75.
-The dotted lines show the onset of different algorithmic pricing models: their importance becomes more clear in Parts 3 and 4.
+The values include the correction for the missing booking fees in 2029 to 2021.
 :::
 
-Perhaps we should not get too caught up in the proper definition of take rate?
-Instead, we can make a couple of fairly clear observations:
+@fig-uber-trip-length shows that Uber's take does vary with trip distance.
+Until the introduction of Upfront Fares in 2024, Uber took more from short trips than from longer trips.
+The "rebalancing" of fares, to use Uber's phrase, has ended up with Uber taking more from longer trips.
+The change is largely due to the change in booking fee, from a fixed amount to an amount that increases with distance.
 
-- In its early years of operation, drivers were able to earn a living from Uber because the company was essentially parasitic on the safe and reliable infrastructure on which it relies, and which is paid for by taxes and city fees.
-- Starting during the Covid crisis of 2021, Uber increased its share of the fare (in Toronto, at least) to an average of about a third of the net fare, cutting further into driver earnings.
+![Uber's take (as percent of the net fare) for trips of different lengths. While Uber used to take more from short trips than from long trips, the company now takes more from long trips.](img/uber_trip_length.png){#fig-uber-trip-length}
+
+# Discussion
+
+Perhaps we should not get too caught up in the proper definition of take rate?
 
 Of course driver earnings depend not only on the driver's share of the pie, but also on the size of the pie.
 And this post has focused on the average, but the average is not the whole story, especially when it comes to algorithmic pricing and upfront fares for drivers.
@@ -215,4 +223,4 @@ The end result is that, despite an airport surcharge passthrough fee of \$5.67 (
 
 ![Where the money goes, for a single trip in 2025 with pickup at Pearson International Airport.](img/trip_sankey_2025_airport.png){#fig-sankey-airport}
 
-But further discussion of these topics must wait for later essays...
+Part 3 and Part 4 continue these topics in more detail.
