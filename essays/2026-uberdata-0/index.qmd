@@ -4,16 +4,15 @@ author:
   - Tom Slee
   - Earla Phillips
 date: last-modified
-draft: true
+draft: false
 categories:
   - Uber Data
 abstract-title: Summary
 abstract: |
-  Uber drivers can request a copy of their complete account history from Uber.
   This four part investigation uses six driver account histories covering over 60,000 trips
   to explore Uber's algorithmic pricing. This page is an overview of the investigation as a whole, and lists the main findings.
 description: |
-  Part 0 of 4: A summary of the main findings
+  Summary of the main findings and links to the individual documents.
 lightbox: true
 toc: true
 toc-title: Contents
@@ -98,7 +97,7 @@ The conclusions about algorithmic fares and driver pay appear at the end of this
   By algorithmically tuning the fare and driver earnings, Uber achieves both goals.
 
 - Among other benefits to the company, algorithmic pricing provides Uber with valuable information they can use to improve their own outcome at a cost to drivers and riders.
-  The responses to different prices and offers tell Uber about price sensitivity – how much riders are willing to pay for a particular trip, and how much they need to pay drivers to keep them accepting trip requests – and they can use this to set prices in the future.
+  The responses to different prices and offers tell Uber about price sensitivity -- how much riders are willing to pay for a particular trip, and how much they need to pay drivers to keep them accepting trip requests -- and they can use this to set prices in the future.
 
 ## Driver pay and other trends
 
