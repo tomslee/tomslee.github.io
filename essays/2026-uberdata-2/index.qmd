@@ -71,6 +71,10 @@ format:
           \usepackage{mdframed}
 ---
 
+::: {.callout-note}
+An overview of the main results, and links to all four parts of this series can be found in [Part 0](https://tomslee.net/essays/2026-uberdata-0/).
+:::
+
 # Introduction
 
 The previous essay looked at individual trips in the account statements that drivers can request from Uber.
@@ -81,12 +85,6 @@ This essay looks at averages.
 How have fares changed?
 How have driver earnings changed?
 And one of the perennial topics in ridehail systems: how much does Uber (and others, but let's face it mainly Uber) take from each fare?
-
-*(If you are an Uber driver and you would be prepared to get your account history from Uber and share it with me, I'll give you a report to make sense of where the money from your trips has gone.
-Also, your data would make a valuable addition to solving some of the puzzles set out here.
-I'd keep it confidential, although I would give you credit as a project contributor if you want.
-Please email me at info\@tomslee.net.
-)*
 
 # Fares
 

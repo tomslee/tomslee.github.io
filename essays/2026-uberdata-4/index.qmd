@@ -61,11 +61,9 @@ format:
           \usepackage{mdframed}
 ---
 
-*(If you are an Uber driver and you would be prepared to get your account history from Uber and share it with me, I'll give you a report to make sense of where the money from your trips has gone.
-Also, your data would make a valuable addition to solving some of the puzzles set out here.
-I'll keep it confidential, although I would give you credit as a project contributor if you want.
-Please email me at info\@tomslee.net.
-)*
+::: {.callout-note}
+An overview of the main results, and links to all four parts of this series can be found in [Part 0](https://tomslee.net/essays/2026-uberdata-0/).
+:::
 
 # Different fares for very similar trips
 
@@ -86,11 +84,11 @@ And it's not just a few trips that are affected.
 The table below shows that groups of similar trips have big ranges for the fare, the driver earning, and Uber's share.
 In the table, Group 1 trips are downtown trips (1 to 4 km, 5 to 10 minutes, weekday afternoons), Group 2 represents 3-6 km trips outside downtown, on a weekday morning, and Group 3 holds trips that are 7-10 km and 10-15 minutes, outside downtown on a weekday morning.
 
-  | Trip               | Rider pays               | Driver earns            | Uber’s share       |
-  | ------------------ | -------------------      | ------------------      | ------------------ |
-  | Group 1            | \$6.89 (\$5.71–\$7.96)   | \$4.69 (\$3.81–\$5.68)  | 34% (17% to 41%)   |
-  | Group 2            | \$10.62 (\$8.09–\$18.24) | \$7.05 (\$5.45–\$10.42) | 30% (17% to 48%)   |
-  | Group 3            | \$11.73 (\$9.92–\$14.92) | \$7.71 (\$7.02–\$10.13) | 30% (17% to 49%)   |
+  | Trip    | Rider pays               | Driver earns            | Uber’s share     |
+  | ------- | ------------------------ | ----------------------- | ---------------- |
+  | Group 1 | \$6.89 (\$5.71–\$7.96)   | \$4.69 (\$3.81–\$5.68)  | 34% (17% to 41%) |
+  | Group 2 | \$10.62 (\$8.09–\$18.24) | \$7.05 (\$5.45–\$10.42) | 30% (17% to 48%) |
+  | Group 3 | \$11.73 (\$9.92–\$14.92) | \$7.71 (\$7.02–\$10.13) | 30% (17% to 49%) |
 
 The trips are not identical, but are similar enough that the per-kilometre and per-minute amounts don't explain the difference.
 The range of the fare (over 99% for Group 2), of driver earnings, and of Uber's share of the fare are very wide.
@@ -195,7 +193,7 @@ Basically, every rider is a guinea pig.
 
 ## The Capitol Forum report
 
-In the Capitol Forum's recent [report on Uber's algorithms](https://thecapitolforum.com/uber-inside-companys-approach-to-estimating-rider-driver-price-sensitivity/), based on internal documents but without driver accounts, a source describes these increases and decreases as "wiggles" and says they "normally don’t raise or lower RSPs or DOPs by more than 10%, and they’re applied to a small subset of all trips".
+In the Capitol Forum's recent [report on Uber's algorithms](https://thecapitolforum.com/uber-inside-companys-approach-to-estimating-rider-driver-price-sensitivity/), based on internal documents but without driver accounts, a source describes these increases and decreases as "wiggles" and says they "normally don't raise or lower RSPs or DOPs by more than 10%, and they're applied to a small subset of all trips".
 The RSP lever here is applied to almost all trips and increases or decreases the fare by more than 20%.
 There is clearly a need for reconciliation between these numbers.
 

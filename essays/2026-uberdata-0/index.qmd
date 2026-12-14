@@ -11,7 +11,7 @@ abstract-title: Summary
 abstract: |
   Uber drivers can request a copy of their complete account history from Uber.
   This four part investigation uses six driver account histories covering over 60,000 trips
-  to explore Uber's algorithmic pricing, but here is an overview of the investigation as a whole, and its main findings.
+  to explore Uber's algorithmic pricing. This page is an overview of the investigation as a whole, and lists the main findings.
 description: |
   Part 0 of 4: A summary of the main findings
 lightbox: true
@@ -62,27 +62,30 @@ format:
           \usepackage{mdframed}
 ---
 
-# Links
-
-- [Part 1](../2026-uberdata-1/)
-- [Part 2](../2026-uberdata-2/)
-- [Part 3](../2026-uberdata-3/)
-- [Part 4](../2026-uberdata-4/)
+::: {.callout-note}
+*If you are an Uber driver and you would be prepared to get your account history from Uber and share it, I'll give you a report to make sense of where the money from your trips has gone.
+Also, your data could make a valuable addition to solving some of the unsolved puzzles set out here.
+I'd keep personal details confidential, and would give you credit as a project contributor if you want.
+Please email me at info\@tomslee.net.*
+:::
 
 # Overview and conclusions
 
-The conclusions appear at the end, so let's work backwards from there...
+The individual parts of this investigation are [Part 1](../2026-uberdata-1/), [Part 2](../2026-uberdata-2/), [Part 3](../2026-uberdata-3/), [Part 4](../2026-uberdata-4/).
+
+The conclusions appear at the end of this four-part series, so let's work backwards from there...
+
+- Uber is exercising its market power in Toronto to extract as much money as possible from riders and drivers.
+  The company seeks to charge as much and pay as little as the market will stand, and uses algorithmic pricing to accomplish these goals.
+
+- Uber implements its strategy through the use of two "levers" that increase or decrease fares and driver earnings for individual trips, without disclosing to the rider or driver, and in ways that the rider or driver cannot see or anticipate.
+  These levers appear as distinct line items on driver account statements, which we have access to through driver account histories.
 
 - [Part 4](../2026-uberdata-4/) shows that Uber's algorithmic pricing changes the fares for essentially identical trips in Toronto up or down by 20%, so riders may be paying fares that differ by around 40% for very similar trips.
   This provides Uber with valuable information about price sensitivity, telling the company how much riders are willing to pay for a particular trip.
 
 - [Part 4](../2026-uberdata-4/) also shows that Uber's algorithms offer drivers pay that varies by around 30% for essentially identical trips.
   Again, this provides Uber with valuable information about how much they need to pay drivers to keep them accepting trip requests.
-
-- Put together, these claims show that Uber is exercising its market power in Toronto to extract as much money as possible from riders and drivers, seeking to charge as much and pay as little as the market will stand.
-
-- Uber implements its pricing through the use of two "levers" that move fares and driver earnings up or down for individual trips, without disclosing to the rider or driver, in ways that the rider or driver cannot see or anticipate.
-  These levers appear as distinct line items on driver account statements, which we have access to through driver account histories.
 
 - [Part 3](../2026-uberdata-3/) shows that the algorithmic pricing is implemented as adjustments to a "rate card fare" that has itself been unbundled over time.
   Instead of a simple fare with well-known per-kilometre, per-minute, base fare and commission components across the city, Uber has carved the city into zones: it now sets its standard fare differently for the centre of the city, outside the centre, and for Pearson airport trips.
