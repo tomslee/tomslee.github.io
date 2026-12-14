@@ -19,7 +19,8 @@ fig-cap-location: bottom
 image: monthly_trips.png
 bibliography: bibliography.bib
 comments:
-    hypothesis: true
+    hypothesis:
+      showHighlights: whenSidebarOpen
 format:
     html:
         title-block-banner: DarkCyan

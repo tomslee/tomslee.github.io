@@ -26,7 +26,8 @@ format-links: pdf
 image: images/clipboard-3934556282.png
 bibliography: references.bib
 comments:
-    hypothesis: true
+    hypothesis:
+      showHighlights: whenSidebarOpen
 format:
     html:
       title-block-banner: DarkCyan

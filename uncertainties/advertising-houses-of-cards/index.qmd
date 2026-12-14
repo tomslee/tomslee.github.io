@@ -25,7 +25,8 @@ format:
     title-block-banner: DarkCyan
     published-title: Last updated
 comments:
-  hypothesis: true
+  hypothesis:
+    showHighlights: whenSidebarOpen
 ---
 
 ::: {.callout-note appearance="simple"}

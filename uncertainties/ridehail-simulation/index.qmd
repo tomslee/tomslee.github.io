@@ -30,7 +30,8 @@ fig-cap-location: bottom
 # reference-location: margin
 image: header.png
 comments:
-    hypothesis: true
+    hypothesis:
+      showHighlights: whenSidebarOpen
 format:
     html:
         title-block-banner: DarkCyan

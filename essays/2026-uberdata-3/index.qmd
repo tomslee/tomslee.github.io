@@ -26,7 +26,8 @@ callout-appearance: simple
 # bibliography: ./references.bib
 fig-cap-location: bottom
 comments:
-  hypothesis: true
+  hypothesis:
+    showHighlights: whenSidebarOpen
 format:
   html:
     title-block-banner: DarkCyan
