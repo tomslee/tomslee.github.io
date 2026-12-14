@@ -69,11 +69,9 @@ I'd keep personal details confidential, and would give you credit as a project c
 Please email me at info\@tomslee.net.*
 :::
 
-# Overview and conclusions
-
 The individual parts of this investigation are [Part 1](../2026-uberdata-1/), [Part 2](../2026-uberdata-2/), [Part 3](../2026-uberdata-3/), [Part 4](../2026-uberdata-4/).
 
-## Algorithmic pricing
+# Algorithmic pricing
 
 The conclusions about algorithmic fares and driver pay appear at the end of this four-part series, so let's work backwards from there...
 
@@ -100,7 +98,7 @@ The conclusions about algorithmic fares and driver pay appear at the end of this
 - Among other benefits to the company, algorithmic pricing provides Uber with valuable information they can use to improve their own outcome at a cost to drivers and riders.
   The responses to different prices and offers tell Uber about price sensitivity -- how much riders are willing to pay for a particular trip, and how much they need to pay drivers to keep them accepting trip requests -- and they can use this to set prices in the future.
 
-## Driver pay and other trends
+# Driver pay and other trends
 
 Algorithmic pricing affects individual trips, but may have little effect on averages.
 Nevertheless, the driver account histories tell us about average trends as well.
