@@ -1,0 +1,195 @@
+---
+title: "Algorithmic Pricing in Practice: The Case of Uber"
+description: "A brief to the House of Commons Standing Committee on Access to Information, Privacy and Ethics re: Use of Artificial Intelligence in Algorithmic Pricing"
+author: Tom Slee, for RideFair
+date: 2026-12-21
+draft: false
+categories:
+  - Uber Data
+  # abstract-title: Summary
+  # abstract: |
+  # How Uber's algorithmic pricing works in practice, based on driver account histories covering over 60,000 trips.
+image: ./img/trip_sankey.png
+lightbox: true
+toc: true
+toc-title: Contents
+toc-location: left
+title-block-banner: true
+reading-time: true
+number-sections: false
+callout-appearance: simple
+fig-cap-location: bottom
+comments:
+  hypothesis:
+    showHighlights: whenSidebarOpen
+format:
+  html:
+    title-block-banner: DarkCyan
+    crossrefs-hover: false
+    reference-location: margin
+  pdf:
+    documentclass: scrartcl
+    papersize: letter
+    toc: true
+    number-sections: false
+    colorlinks: true
+    mainfont: "XCharter"
+    fontsize: 12pt
+    linestretch: 1.1
+    template-partials:
+      - ../../title.tex
+    geometry:
+      - top=30mm
+      - left=30mm
+      - heightrounded
+    include-in-header:
+      text: |
+          \newfontfamily\sectionfont[Color=MidnightBlue]{RobotoCondensed-Regular}
+          \newfontfamily\subsectionfont[Color=MidnightBlue]{RobotoCondensed-Regular}
+          \newfontfamily\subsubsectionfont[Color=MidnightBlue]{RobotoCondensed-Regular}
+          \addtokomafont{section}{\sectionfont}
+          \addtokomafont{subsection}{\subsectionfont}
+          \addtokomafont{subsubsection}{\subsubsectionfont}
+          \usepackage{mdframed}
+---
+
+*For [RideFair](https://ridefair.ca) by Tom Slee, Ph.D. ([slee.tom@gmail.com](mailto:slee.tom@gmail.com)), December 21, 2026*
+
+::: {.callout-note}
+This is a brief submitted on behalf of [RideFair](https://ridefair.ca) to the Standing Committee on Access to Information, Privacy and Ethics (ETHI), concerning the [Use of Artificial Intelligence in Algorithmic Pricing](https://www.ourcommons.ca/committees/en/ETHI/StudyActivity?studyActivityId=13322734), on December 21.
+
+A few typos and formatting issues have been changed in this version, to correct mistakes and to better fit the web site design.
+:::
+
+# Summary
+
+Recently, a group of Uber drivers voluntarily shared their Uber account histories with us.
+The histories cover over 60,000 trips, mainly in Toronto.
+They reveal how the company's algorithmic pricing works in practice today, and how it is applied to both consumers (riders) and to labour (drivers).
+We believe that specific case studies of current real-world practices are important for this committee to consider.
+
+The trip records show that Uber adjusts fares paid by riders by as much as 40% for almost identical trips, and driver earnings by as much as 30%, in ways which are hidden from both drivers and riders.
+The account statements show that these adjustments are the result of specific "levers" (Uber's word) that Uber applies as part of its algorithmic pricing decisions.
+
+Uber is using algorithmic pricing combined with its market power to probe how much riders are willing to pay before they turn down a trip, to test how little they can pay drivers without them leaving the platform (the "reservation wage"), and to capture all of what economists call the "consumer surplus" from the ridehail market.
+We believe this practice demands attention in competition law and in consumer protection law.
+
+# Driver account records
+
+Uber drivers can request a complete account history from the company, in which each trip they drive is recorded as a set of line items.
+Until 2021, these trip records were fairly simple, with four or five line-items (base fare, distance, and duration fare components, and Uber's commission) but by 2025, each trip in a driver's account history is represented by about 20 line-items.
+
+@fig-trip-record is a typical trip record, arranged to show how the various line items contribute to the rider's fare and the driver's earnings.
+
+![A spreadsheet showing a single trip record, which includes 20 separate line-items.](img/trip_record.png){#fig-trip-record}
+
+@fig-trip-sankey is a visualization to show where the money goes: read from the rider at left through to the driver, Uber, and taxes and city fees at right.
+
+![A diagram showing the flow of money from the rider to Uber, the driver, and to taxes and fees.](img/trip_sankey.png){#fig-trip-sankey}
+
+We have analyzed 60,000 of these trip records, and they reveal enough consistency to make some firm conclusions.
+The complete investigation is [available](../2026-uberdata-0/); here we summarize the main findings that are relevant to the committee's work.
+
+# Dynamic and algorithmic pricing
+
+Uber has unbundled the idea of a standard fare using two approaches: "dynamic pricing" applies to groups of trips, and "algorithmic pricing" adjusts prices for individual trips.
+The focus of this brief is algorithmic pricing for fares and driver earnings, but it is important to understand dynamic pricing too.
+
+Until March 2025, all Uber trips in Toronto used a common fare schedule, using a single "base + distance + duration + booking fee" formula that is commonly called a rate card.
+As part of dynamic pricing, Uber then divided trips into three sets, each of which has a distinct schedule of rate cards throughout the week.
+The city centre, trips to or from Pearson airport, and the remainder of the city are treated distinctly.
+To the best of our knowledge, Uber has not made this change in pricing scheme public.
+
+Surge pricing, which changes the fare for all trips in a particular area, is also part of Uber's dynamic pricing initiatives.
+
+@fig-time-of-week, based on the driver histories, shows how the schedule affects the fare in summer 2026, before algorithmic trip adjustments.
+The prices are for a trip of 8 km and 15 minutes.
+Uber continues to change the various components of the rate cards.
+
+![The fare, and the driver earnings, for a sample trip, which now depends on the time of the week and the location.](img/time_of_week.png){#fig-time-of-week}
+
+# Uber's algorithmic levers
+
+Two line-items that appear on many recent trips are labelled *transport.fare.rsp_lever* and *transport.fare.dop*.
+Here, *rsp* stands for "rider service price" and *dop* is "driver offer price" (the terms are Uber's).
+These are "levers" that Uber uses to algorithmically adjust pricing for individual trips.
+
+The rider lever *transport.fare.rsp_lever* is a transfer between the rider and Uber.
+89% of trips since July 1 2026 had *transport.fare.rsp_lever* line items.
+Of these, 19% raised the fare by exactly 20% and 21% lowered it by exactly 20%, with the other 59% spread mostly between −20% and +20%.
+
+![The distribution of "rider lever" fare adjustments, showing that most trips have an adjustment of 20% of the fare, as either an increase or decrease.](img/rider_lever.png){#fig-rider-lever}
+
+A much smaller number of trips (8%) had *transport.fare.rider_px_lever* line items instead of *transport.fare.rsp_lever*.
+These are also set to specific values, but are a bit more scattered.
+While we do not know the reason for this separate pricing scheme, which is also not disclosed to riders, it seems likely that it is a pricing experiment.
+
+These variations are for individual trips.
+Tests show that they are not applied to groups of trips based on the time of day, the location, the distance, how busy the service is or other obvious factors.
+
+The driver lever is the line item *transport.fare.dop*.
+It tunes how the fare is shared between Uber and the driver.
+88% of trips since July 1, 2026 had a *transport.fare.dop* line-item.
+Unlike the rider lever, there is a spectrum of values, and the explanation is a bit more complex: see [our investigation details](../2026-uberdata-4/#the-driver-lever) for more.
+However, discarding 5% of trips as outliers, the range is 34% of the standard fare with 64% lowering the driver's earnings and 36% raising them.
+
+This too is a lever that is applied on individual trips, separate from any dynamic or surge pricing.
+One factor that does influence it is the distance to the pickup point, but this explains less than half of the variation.
+If the adjustments were made to balance supply (drivers) and demand (riders), the rider and driver levers would be correlated, but they are not.
+In short, the driver lever has a significant effect on driver earnings, is applied for individual trips, has not been explained by Uber, and drivers cannot anticipate the value.
+
+To pick out a single example of how algorithmic pricing plays out: on a weekday night last spring, one rider paid \$4.90 for a 1.4 km trip[^1], while a second rider paid \$7.24 for an almost identical trip fifteen minutes later.
+The driver earned \$3.29 for the first trip and \$5.01 for the second, while Uber took \$0.61 in the first trip and \$2.23 in the second.
+These go beyond the "minor variations" that have been reported in some articles.
+
+# Uber's claims
+
+In [its brief](https://www.ourcommons.ca/committees/en/ETHI/StudyActivity?studyActivityId=13322734), Uber describes two forms of "algorithmic pricing".
+
+On fares, the company discusses only "surge pricing".
+This is part of the company's dynamic pricing efforts described above.
+The company does not discuss, or mention, the significant algorithmic price adjustments it is making to almost every trip in Toronto.
+
+In discussing driver earnings, Uber says it uses "trip-specific factors, such as how far the matched driver must travel to the pickup".
+The phrase "such as" is, as they say, doing a lot of work here.
+Our analysis does confirm that the driver lever increases pay with pickup distance, but also shows that it leaves the majority unexplained.
+
+Uber does not adequately address the fact that riders are subjected to large hidden fare adjustments, and drivers are subjected to large hidden earnings adjustments, which they cannot anticipate or influence.
+In the drivers' case, they have a short time (a few seconds, possibly while driving) to decide whether to accept the trip offer: there is no time for a detailed analysis!
+
+# Discussion
+
+Perhaps surprisingly, neither of Uber's two levers significantly affects the *average* fare for riders or the *average* earnings for drivers.
+In the absence of a clear "price increase" message, it is more difficult to communicate the damage this form of algorithmic pricing inflicts, but damage there is.
+
+Uber is using its black-box trip-by-trip adjustments and experiments to probe how it can take as much of the value from each and every trip opportunity as possible, leaving riders and drivers with just enough to keep them on the platform.
+Uber can only use this strategy because of its market power as provider of most ridehail trips in the city, and because of the information asymmetry between platform and user.
+
+Algorithmic pricing is commonly phrased in terms of two concepts: "personalized information" and "market conditions", but these are not separate.
+The problem that algorithmic pricing addresses for companies is segregation: which groups to offer what prices.
+"Market conditions" often refer to large groups of people or trips, and personalized information is one path to segregation to a group of one, but as [Teresa Scassa's brief](https://www.ourcommons.ca/committees/en/ETHI/StudyActivity?studyActivityId=13322734) to this committee describes, "inference" can be used to segregate consumers and product prices into groups of one without knowing personal characteristics.
+
+Uber is using dynamic pricing (city zones, weekly schedules, surge pricing) and algorithmic pricing (driver and rider levers) in tandem.
+Each assists the other as Uber seeks to extract as much of the money in the ridehail market as possible.
+
+# Recommendations
+
+Drawing on other briefs to this committee, we recommend that the committee consider the following.
+
+1. Bill C-36's "right to explanation" should apply to algorithmic pricing.
+   Our evidence here shows that Uber is explicitly using specific line items in each transaction to make decisions about rider fares and driver earnings.
+   Uber's current practice of giving overly broad, frankly handwaving explanations ("factors including", "such as") is insufficient as an explanation and is not available to riders or drivers when it matters.
+
+2. The Consumer Protection Act should protect consumers (in this case riders and drivers) from prices that also act as experiments to probe willingness to pay and reservation wage.
+
+3. More broadly, "surveillance pricing" as a concept should apply to any pricing algorithm that segments products, service offerings, or consumers individually, regardless of whether that algorithm draws on personal characteristics or not.
+
+RideFair is a non-profit group based in southern Ontario with these goals:
+
+- To address the impact of ride-hailing apps on workers, existing transportation systems, climate change, public health and the public realm;
+
+- To articulate a vision for future mobility systems that can support sustainable, resilient, healthy cities and create quality jobs; and,
+
+- To assert democratic, public control over our shared mobility systems.
+
+[^1]: The figures are slightly altered for privacy reasons, but the changes do not affect the magnitudes involved.
