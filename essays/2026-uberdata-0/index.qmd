@@ -9,7 +9,7 @@ categories:
   - Uber Data
 abstract-title: Summary
 abstract: |
-  This four part investigation uses six driver account histories covering over 60,000 trips
+  This four part investigation uses six driver account histories covering over 60,000 trips in Ontario
   to explore Uber's algorithmic pricing. This page is an overview of the investigation as a whole, and lists the main findings.
 description: |
   Summary of the main findings and links to the individual documents.
@@ -63,13 +63,21 @@ format:
 ---
 
 ::: callout-note
-*If you are an Uber driver and you would be prepared to get your account history from Uber and share it, I'll give you a report to make sense of where the money from your trips has gone.
+Thank you to those drivers who shared their Uber account histories with us.
+This investigation would not be possible without them.
+
+If you are an Uber driver and you would be prepared to get your account history from Uber and share it, I'll give you a report to make sense of where the money from your trips has gone.
 Also, your data could make a valuable addition to solving some of the unsolved puzzles set out here.
 I'd keep personal details confidential, and would give you credit as a project contributor if you want.
-Please email me at info\@tomslee.net.*
+Please email me at info\@tomslee.net.
 :::
 
-The individual parts of this investigation are [Part 1](../2026-uberdata-1/), [Part 2](../2026-uberdata-2/), [Part 3](../2026-uberdata-3/), [Part 4](../2026-uberdata-4/).
+The individual parts of this investigation are:
+
+- [Part 1: Making Sense of Uber Driver Account Statements](../2026-uberdata-1/)
+- [Part 2: Where the Money Goes, On Average](../2026-uberdata-2/)
+- [Part 3: When a Trip is Not Just a Trip](../2026-uberdata-3/)
+- [Part 4: How Uber Charges Different Prices for the Same Trip](../2026-uberdata-4/).
 
 # Algorithmic pricing
 
@@ -77,11 +85,13 @@ The conclusions about algorithmic fares and driver pay appear at the end of this
 
 - Uber's algorithmic strategy extracts as much money as possible from both riders and drivers.
   The company seeks to charge as much and pay as little as the market will stand, and uses algorithmic pricing to accomplish these goals.
+  Data from Toronto backs this claim up in several ways.
 
-- [Part 4](../2026-uberdata-4/) shows that Uber's algorithms offer drivers pay that often varies by around 30% for essentially identical trips, and increase or decrease the fare for essentially identical trips in Toronto, often by +/-20%.
-  Riders may pay fares that differ by around 40% for very similar trips.
+- [Part 4](../2026-uberdata-4/) shows that driver pay often varies by around 30% for essentially identical trips in Toronto.
+  Also, riders pay fares that often differ by around 40% for very similar trips.
 
-- [Part 4](../2026-uberdata-4/) also shows how Uber implements its strategy through the use of two "levers" that increase or decrease fares and driver earnings for individual trips, without disclosing to the rider or driver, and in ways that the rider or driver cannot see or anticipate.
+- [Part 4](../2026-uberdata-4/) also shows how Uber implements this strategy.
+  It uses two "levers" that increase or decrease fares and driver earnings for individual trips, without disclosure to the rider or driver, and in ways that the rider or driver cannot see or anticipate.
   These levers appear as distinct line items on driver account statements, which we have access to through driver account histories.
 
 - [Part 3](../2026-uberdata-3/) shows that the algorithmic pricing is implemented as adjustments to a "rate card fare" that has itself been unbundled over time.
@@ -89,23 +99,23 @@ The conclusions about algorithmic fares and driver pay appear at the end of this
   It also sets the fare differently depending on the time of day and day of week.
   This increasingly variable standard fare is the starting point for trips, on top of which the algorithmic levers in Part 4 add further variation.
 
-- By varying fares and pay, Uber solves two problems for the company.
+- Varying fares and pay solves two problems for the company.
   Uber wants to take as much money per trip as possible, but also wants to have as many trips as possible.
   If Uber had to set a single price, these two would be in tension: a high fare (and low pay) gives Uber more money per trip, but risks turning away both riders and drivers.
   A low fare and high pay does the opposite.
   By algorithmically tuning the fare and driver earnings, Uber achieves both goals.
 
-- Among other benefits to the company, algorithmic pricing provides Uber with valuable information they can use to improve their own outcome at a cost to drivers and riders.
+- Among other benefits to the company, algorithmic pricing provides Uber with valuable information they can use to improve their own outcome, at a cost to drivers and riders.
   The responses to different prices and offers tell Uber about price sensitivity -- how much riders are willing to pay for a particular trip, and how much they need to pay drivers to keep them accepting trip requests -- and they can use this to set prices in the future.
 
 # Driver pay and other trends
 
 Algorithmic pricing affects individual trips, but may have little effect on averages.
-Nevertheless, the driver account histories tell us about average trends as well.
+Nevertheless, the driver account histories tell us about average trends in Toronto as well.
 
 - [Part 2](../2026-uberdata-2/) shows that, over the last several years in Toronto, trips have become cheaper, drivers have earned less per trip, and Uber takes about the same.
 
-- [Part 2](../2026-uberdriver-2#fig-earnings) shows that driver earnings per trip have fallen by 15% to 20% on average over the last four years, after adjusting for inflation.
+- [Part 2](../2026-uberdata-2#fig-earnings) shows that driver earnings per trip have fallen by 15% to 20% on average over the last four years, after adjusting for inflation.
   The drop is mainly a result of the lower fares Uber is charging, and is felt more on longer trips than shorter trips.
 
 - Other studies have claimed that Uber is increasing its take from each trip, but we don't see that over the last few years in Toronto.

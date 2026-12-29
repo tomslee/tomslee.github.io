@@ -148,7 +148,7 @@ Each of these levers is applied after the standard fare is calculated and Uber's
 - *Passenger Lever:* This lever adjusts the fare the passenger pays.
   It it's an increase, that amount is passed straight through to Uber; if it's a decrease then Uber's take is reduced by that amount.
   Either way, it appears as a pair of line items in the driver's account statement, one positive (the payment from the passenger), and one negative (Uber's deduction), to it has no overall effect on the driver's earnings (although it does affect the share of the fare that goes to the driver).
-  Since July 2026 this lever mostly appears in driver account statements with classification *rsp_lever*.
+  Since July 2026 this lever mostly appears in driver account statements with classification *transport.fare.rsp_lever*.
   The Capitol Forum recently released a valuable study [*Uber: Inside Company's Approach to Estimating Rider, Driver Price Sensitivity*](https://thecapitolforum.com/uber-inside-companys-approach-to-estimating-rider-driver-price-sensitivity/)which discusses a concept Uber uses called Rider Session Pricing, and *rsp_lever* seems to correspond to that.
   Much more about the Capitol Forum report below.
 - *Driver Lever:* This is an adjustment to the sharing between Uber and the driver.

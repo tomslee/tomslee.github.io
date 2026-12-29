@@ -73,7 +73,7 @@ format:
 ---
 
 ::: callout-note
-An overview of the main results, and links to all four parts of this series can be found in [Part 0](https://tomslee.net/essays/2026-uberdata-0/).
+An overview of the main results, and links to all four parts of this series can be found in [Part 0](https://tomslee.net/essays/2026-uberdata-0).
 :::
 
 # Introduction
@@ -185,16 +185,16 @@ Let's postpone asking "what is the right amount" for a moment and look at some d
   ![Uber's average share of the fare, for each month, from the driver accounts. The three lines show the different measures of "Uber's share": see the text for more discussion. The grey band is the time when booking fees were not recorded, but we have added it back at \$2.75. The dotted lines show the onset of different algorithmic pricing models: their importance becomes more clear in Parts 3 and 4.](img/take_monthly.png){#fig-take-monthly}
 
 ::: {#tbl-share-by-year}
-  | Year   | Percent of net fare   | Percent of gross bookings   | All but earnings   |
-  | ------ | --------------------: | --------------------------: | -----------------: |
-  | 2019   |                  36.1 |                        32.0 |               17.1 |
-  | 2020   |                  36.9 |                        32.5 |               32.9 |
-  | 2021   |                  40.9 |                        34.3 |               48.0 |
-  | 2022   |                  37.9 |                        31.0 |               49.1 |
-  | 2023   |                  37.5 |                        30.7 |               48.3 |
-  | 2024   |                  33.9 |                        27.8 |               45.8 |
-  | 2025   |                  35.3 |                        28.7 |               47.6 |
-  | 2026   |                  33.3 |                        26.7 |               46.6 |
+  | Year | Percent of net fare | Percent of gross bookings | All but earnings |
+  | ---- | ------------------: | ------------------------: | ---------------: |
+  | 2019 |                36.1 |                      32.0 |             17.1 |
+  | 2020 |                36.9 |                      32.5 |             32.9 |
+  | 2021 |                40.9 |                      34.3 |             48.0 |
+  | 2022 |                37.9 |                      31.0 |             49.1 |
+  | 2023 |                37.5 |                      30.7 |             48.3 |
+  | 2024 |                33.9 |                      27.8 |             45.8 |
+  | 2025 |                35.3 |                      28.7 |             47.6 |
+  | 2026 |                33.3 |                      26.7 |             46.6 |
 
 Uber's share of the net fare, of gross bookings, and of everything but the driver's earnings.
 The values include the correction for the missing booking fees in 2029 to 2021.
