@@ -52,6 +52,7 @@ format:
     theme: cosmo
     css: styles.css
     toc: true
+    fontsize: 1.1em
 execute:
   freeze: auto
   cache: true
